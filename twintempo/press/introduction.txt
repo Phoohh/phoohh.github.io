@@ -1,9 +1,9 @@
 AlphaPoké
 AlphaPoké
 
-AlphaPoké improves its battle harness through replay, revision and retesting with a frozen GPT-6.2 Sol. ChampBot reached No. 1 on Pokémon Showdown’s Gen 9 Doubles OU ladder at 1948 Elo with zero additional training.
+AlphaPoké is a general-purpose harness that uses recorded decisions to improve how a fixed language model uses tools and experience. Its first test agent, ChampBot, reached No. 1 at 1948 Elo on the Gen 9 Doubles OU ladder with zero additional model training.
 
-AlphaPoké 让对战框架在实战复盘中自进化，保持 GPT-6.2 Sol 权重冻结。ChampBot 以零额外训练登上 Pokémon Showdown 朱紫双打 OU 天梯第一，积分 1948。
+AlphaPoké 是一个通用自进化智能体框架。它复用决策记录，改进固定语言模型使用的工具和经验。在首个实验环境中，ChampBot 以零额外训练登上朱紫双打 OU 天梯第一，积分 1948。
 
 To our knowledge as of 5 December 2026, AlphaPoké is the first publicly reported project to reach No. 1 on Pokémon Showdown’s Gen 9 Doubles OU ladder using a frozen general-purpose language model and a battle harness alone, with zero task-specific training. ChampBot is its playing agent.
 据我们所知（截至 2026 年 12 月 5 日），AlphaPoké 是首个使用冻结的通用语言模型、仅改进对战程序，便登上 Pokémon Showdown 朱紫双打 OU 天梯第一的公开项目，全程零额外训练。
