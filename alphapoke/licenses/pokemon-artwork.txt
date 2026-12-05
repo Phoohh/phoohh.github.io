@@ -28,3 +28,9 @@ Source PNG SHA-256 0711a486bf76284aac7317736275cf43085883db2c8868a8ea6d09a090b9b
 diancie #719
 https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/other/official-artwork/719.png
 Source PNG SHA-256 098efcbc65f7b9e66373312b288cd3145f94937140c83287e4e145b6e92bf493
+
+AlphaPoké team portraits (rain-duo and sun-duo)
+Original AI-assisted editorial illustrations created for this website. The portraits depict the recorded doubles partners. Official battle records and leaderboard captures are archived separately on the evidence pages.
+Form references: Gholdengo #1000, Ogerpon (Wellspring Mask) #10273, Whimsicott #547, Mega Charizard Y #10035.
+https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/other/official-artwork/10273.png
+https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/other/official-artwork/10035.png

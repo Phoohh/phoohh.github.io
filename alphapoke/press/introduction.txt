@@ -2,12 +2,12 @@ AlphaPoké
 
 AlphaPoké trains the software around a language model using its own decisions, battle outcomes and replay tests. Its first testbed was competitive Pokémon, where it reached No. 1 on two doubles ladders.
 
-我们用实战与回放训练 AlphaPoké 的决策框架，让每场比赛积累的经验进入下一版。宝可梦是第一个试验场，两个双打赛制的公开积分榜都留下了它的榜首记录。
+AlphaPoké 用实战记录训练决策框架。2026 年 12 月 5 日，它在 Pokémon Showdown 的两个双打赛制中登上积分榜首。
 
-AlphaPoké makes the decision harness the object of training. We link what the model chose, what the software actually sent and what happened in battle. That record lets us locate a failure and test whether the next version fixes it.
-AlphaPoké 把模型周围的决策框架作为训练对象。我们把真实对局中的选择、实发动作和结果连在一起，让团队既能定位一次失误，也能检验下一版是否修好了它。
-The team can test two versions of the harness on the same choice. In one revision, we changed how it saves a plan after sending a move. Replaying nine recorded choices recovered all nine missing plans.
-团队可以拿同一个选招局面检验两版框架。比如程序曾在出招后丢掉整局计划，修订后重放九次当时的选择，九份计划全部恢复。这是一项能够单独核验的改进。
+We train AlphaPoké’s decision harness on its own matches. Each turn’s record pairs the model’s choice with the commands sent to the game and the outcome.
+我们用对局记录训练 AlphaPoké 的决策框架。模型选过的动作、程序实际发送的指令和公开赛果都按回合保存。
+A rain-team build lost its plan on nine occasions. After revising how the sender saved a plan, we replayed all nine choices. The next turn received its plan each time.
+雨队有九次出招后丢失了整局计划。我们修订了保存计划的程序，用原来的九次选择重测，下一回合都读到了对应计划。
 
 https://phoohh.github.io/alphapoke/
 alphapoke.official@gmail.com
