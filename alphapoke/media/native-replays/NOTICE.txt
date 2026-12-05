@@ -1,0 +1,1 @@
+Replay client and original battle animations: Pokémon Showdown / Pokémon Showdown Client contributors (https://github.com/smogon/pokemon-showdown-client). Included client source retains upstream notices. Pokémon, character designs, and game artwork belong to their respective owners. The compact viewer controls and anonymized match selection are part of AlphaPoké.

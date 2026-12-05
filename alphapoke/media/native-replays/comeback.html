@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; connect-src 'none'; media-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>AlphaPoké · 对局回放</title>
+<link rel="stylesheet" href="player/style/battle.css"><link rel="stylesheet" href="screen.css">
+</head><body>
+<main id="viewer" data-total="10" data-seed="27">
+  <div id="stage"><div id="field"><div class="battle"></div></div></div>
+  <div class="toolbar" aria-label="回放控制">
+    <button class="toggle" id="play" type="button" disabled>播放</button>
+    <button id="previous" type="button" aria-label="上一回合" disabled>‹</button>
+    <output id="current">赛前预览</output>
+    <button id="next" type="button" aria-label="下一回合" disabled>›</button>
+    <label class="jump"><span class="sr" id="jump-label">跳转回合</span><select id="jump" aria-labelledby="jump-label" disabled></select></label>
+    <button type="button" id="rate" aria-label="播放速度" disabled>1×</button>
+  </div>
+  <div id="outcome" role="status"></div>
+  <div class="battle-log" aria-hidden="true"></div>
+</main>
+<script type="text/plain" class="battle-log-data">|gametype|doubles
+|player|p1|Opponent|nate
+|player|p2|QingChampBot|101
+|gen|9
+|tier|[Gen 9] Doubles OU
+|rated|
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Endless Battle Clause: Forcing endless battles is banned
+|rule|Species Clause: Limit one of each Pokemon
+|rule|OHKO Clause: OHKO moves are banned
+|rule|Evasion Moves Clause: Evasion moves are banned
+|rule|Gravity Sleep Clause: The combination of sleep-inducing moves with imperfect accuracy and Gravity or Gigantamax Orbeetle are banned
+|rule|Evasion Abilities Clause: Evasion abilities are banned
+|clearpoke
+|poke|p1|Regidrago|
+|poke|p1|Gholdengo|
+|poke|p1|Ursaluna, F|
+|poke|p1|Diancie|
+|poke|p1|Chi-Yu|
+|poke|p1|Tornadus, M|
+|poke|p2|Dragonite, F|
+|poke|p2|Chien-Pao|
+|poke|p2|Gholdengo|
+|poke|p2|Landorus, M|
+|poke|p2|Ogerpon-Wellspring, F|
+|poke|p2|Pelipper, F|
+|teampreview
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Chi-Yu|Chi-Yu, shiny|100/100
+|switch|p1b: Tornadus|Tornadus, M, shiny|100/100
+|switch|p2a: Landorus|Landorus, M|100/100
+|switch|p2b: Ogerpon|Ogerpon-Wellspring, F|100/100
+|-ability|p1a: Chi-Yu|Beads of Ruin
+|turn|1
+|-terastallize|p2b: Ogerpon|Water
+|detailschange|p2b: Ogerpon|Ogerpon-Wellspring-Tera, F, tera:Water
+|-ability|p2b: Ogerpon|Embody Aspect (Wellspring)|boost
+|-boost|p2b: Ogerpon|spd|1
+|move|p1b: Tornadus|Icy Wind|p2a: Landorus|[spread] p2a,p2b
+|-supereffective|p2a: Landorus
+|-resisted|p2b: Ogerpon
+|-damage|p2a: Landorus|5/100
+|-damage|p2b: Ogerpon|95/100
+|-unboost|p2a: Landorus|spe|1
+|-unboost|p2b: Ogerpon|spe|1
+|move|p1a: Chi-Yu|Heat Wave|p2a: Landorus|[spread] p2a,p2b
+|-resisted|p2b: Ogerpon
+|-damage|p2a: Landorus|0 fnt
+|-damage|p2b: Ogerpon|77/100
+|faint|p2a: Landorus
+|move|p2b: Ogerpon|Ivy Cudgel|p1a: Chi-Yu|[anim] Ivy Cudgel Water
+|-supereffective|p1a: Chi-Yu
+|-crit|p1a: Chi-Yu
+|-enditem|p1a: Chi-Yu|Focus Sash
+|-damage|p1a: Chi-Yu|1/100
+|upkeep
+|switch|p2a: Dragonite|Dragonite, F|100/100
+|turn|2
+|switch|p1a: Gholdengo|Gholdengo, shiny|100/100
+|move|p2a: Dragonite|Extreme Speed|p1a: Gholdengo
+|-immune|p1a: Gholdengo
+|move|p1b: Tornadus|Tailwind|p1b: Tornadus
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Ogerpon|Ivy Cudgel|p1b: Tornadus|[anim] Ivy Cudgel Water
+|-enditem|p1b: Tornadus|Focus Sash
+|-damage|p1b: Tornadus|1/100
+|upkeep
+|turn|3
+|move|p2a: Dragonite|Extreme Speed|p1b: Tornadus
+|-damage|p1b: Tornadus|0 fnt
+|faint|p1b: Tornadus
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|move|p2b: Ogerpon|Ivy Cudgel|p1a: Gholdengo|[anim] Ivy Cudgel Water
+|-damage|p1a: Gholdengo|30/100
+|-heal|p1a: Gholdengo|37/100|[from] item: Leftovers
+|upkeep
+|switch|p1b: Regidrago|Regidrago, shiny|100/100
+|turn|4
+|-terastallize|p1b: Regidrago|Ghost
+|move|p2a: Dragonite|Extreme Speed|p1b: Regidrago
+|-immune|p1b: Regidrago
+|move|p1b: Regidrago|Dragon Energy|p2b: Ogerpon|[spread] p2a,p2b
+|-supereffective|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|-damage|p2b: Ogerpon|12/100
+|faint|p2a: Dragonite
+|move|p1a: Gholdengo|Shadow Ball|p2b: Ogerpon
+|-damage|p2b: Ogerpon|0 fnt
+|faint|p2b: Ogerpon
+|detailschange|p2: Ogerpon|Ogerpon-Wellspring, F|[silent]
+|-heal|p1a: Gholdengo|43/100|[from] item: Leftovers
+|upkeep
+|switch|p2b: Pelipper|Pelipper, F|100/100
+|switch|p2a: Chien-Pao|Chien-Pao|100/100
+|-ability|p2a: Chien-Pao|Sword of Ruin
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|5
+|move|p2b: Pelipper|Wide Guard|p2b: Pelipper
+|-singleturn|p2b: Pelipper|Wide Guard
+|move|p2a: Chien-Pao|Sucker Punch|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|move|p1b: Regidrago|Dragon Pulse|p2a: Chien-Pao
+|-enditem|p2a: Chien-Pao|Focus Sash
+|-damage|p2a: Chien-Pao|1/100
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|switch|p1a: Chi-Yu|Chi-Yu, shiny|1/100
+|-ability|p1a: Chi-Yu|Beads of Ruin
+|turn|6
+|move|p1a: Chi-Yu|Protect|p1a: Chi-Yu
+|-singleturn|p1a: Chi-Yu|Protect
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Chien-Pao|Throat Chop|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p2b: Pelipper|Weather Ball|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|move|p2a: Chien-Pao|Throat Chop|p1b: Regidrago
+|-supereffective|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p1a: Chi-Yu|Dark Pulse|p2a: Chien-Pao
+|-resisted|p2a: Chien-Pao
+|-damage|p2a: Chien-Pao|0 fnt
+|faint|p2a: Chien-Pao
+|move|p2b: Pelipper|Weather Ball|p1a: Chi-Yu
+|-supereffective|p1a: Chi-Yu
+|-damage|p1a: Chi-Yu|0 fnt
+|faint|p1a: Chi-Yu
+|-weather|RainDance|[upkeep]
+|upkeep
+|switch|p2a: Gholdengo|Gholdengo|100/100
+|switch|p1a: Ursaluna|Ursaluna, F, shiny|100/100
+|switch|p1b: Diancie|Diancie, shiny|100/100
+|turn|8
+|move|p1a: Ursaluna|Protect|p1a: Ursaluna
+|-singleturn|p1a: Ursaluna|Protect
+|move|p1b: Diancie|Protect|p1b: Diancie
+|-singleturn|p1b: Diancie|Protect
+|move|p2a: Gholdengo|Make It Rain|p1b: Diancie|[spread] 
+|-activate|p1a: Ursaluna|move: Protect
+|-activate|p1b: Diancie|move: Protect
+|move|p2b: Pelipper|Weather Ball|p1a: Ursaluna
+|-activate|p1a: Ursaluna|move: Protect
+|-weather|RainDance|[upkeep]
+|-status|p1a: Ursaluna|brn|[from] item: Flame Orb
+|upkeep
+|turn|9
+|move|p1b: Diancie|Protect|p1b: Diancie
+|-singleturn|p1b: Diancie|Protect
+|move|p2a: Gholdengo|Make It Rain|p1b: Diancie|[spread] p1a
+|-activate|p1b: Diancie|move: Protect
+|-damage|p1a: Ursaluna|53/100 brn
+|-unboost|p2a: Gholdengo|spa|1
+|move|p1a: Ursaluna|Facade|p2b: Pelipper
+|-damage|p2b: Pelipper|11/100
+|-enditem|p2b: Pelipper|Sitrus Berry|[eat]
+|-heal|p2b: Pelipper|36/100|[from] item: Sitrus Berry
+|move|p2b: Pelipper|Weather Ball|p1a: Ursaluna
+|-supereffective|p1a: Ursaluna
+|-damage|p1a: Ursaluna|0 fnt
+|faint|p1a: Ursaluna
+|-weather|none
+|upkeep
+|turn|10
+|-message|Opponent forfeited.
+|win|QingChampBot</script>
+<script>window.exports=window;window.Config={routes:{client:location.host,users:location.host},whitelist:[]};</script>
+<script src="player/js/lib/ps-polyfill.js"></script><script src="player/js/lib/jquery-1.11.0.min.js"></script>
+<script src="player/js/lib/html-sanitizer-minified.js"></script><script src="player/js/battle-sound.js"></script>
+<script src="player/js/battledata.js"></script><script>Dex.resourcePrefix=new URL('player/',document.baseURI).href;Dex.fxPrefix=new URL('player/fx/',document.baseURI).href;</script>
+<script src="player/data/pokedex-mini.js"></script><script src="player/data/pokedex-mini-bw.js"></script>
+<script src="player/data/graphics.js"></script><script src="player/data/pokedex.js"></script>
+<script src="player/data/moves.js"></script><script src="player/data/items.js"></script><script src="player/data/abilities.js"></script>
+<script src="player/js/battle-tooltips.js"></script><script src="player/js/battle.js"></script>
+<script src="viewer.js"></script>
+</body></html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; connect-src 'none'; media-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>AlphaPoké · 对局回放</title>
+<link rel="stylesheet" href="player/style/battle.css"><link rel="stylesheet" href="screen.css">
+</head><body>
+<main id="viewer" data-total="10" data-seed="26">
+  <div id="stage"><div id="field"><div class="battle"></div></div></div>
+  <div class="toolbar" aria-label="回放控制">
+    <button class="toggle" id="play" type="button" disabled>播放</button>
+    <button id="previous" type="button" aria-label="上一回合" disabled>‹</button>
+    <output id="current">赛前预览</output>
+    <button id="next" type="button" aria-label="下一回合" disabled>›</button>
+    <label class="jump"><span class="sr" id="jump-label">跳转回合</span><select id="jump" aria-labelledby="jump-label" disabled></select></label>
+    <button type="button" id="rate" aria-label="播放速度" disabled>1×</button>
+  </div>
+  <div id="outcome" role="status"></div>
+  <div class="battle-log" aria-hidden="true"></div>
+</main>
+<script type="text/plain" class="battle-log-data">|gametype|doubles
+|player|p1|Opponent|nate
+|player|p2|QingChampBot|101
+|gen|9
+|tier|[Gen 9] Doubles OU
+|rated|
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Endless Battle Clause: Forcing endless battles is banned
+|rule|Species Clause: Limit one of each Pokemon
+|rule|OHKO Clause: OHKO moves are banned
+|rule|Evasion Moves Clause: Evasion moves are banned
+|rule|Gravity Sleep Clause: The combination of sleep-inducing moves with imperfect accuracy and Gravity or Gigantamax Orbeetle are banned
+|rule|Evasion Abilities Clause: Evasion abilities are banned
+|clearpoke
+|poke|p1|Incineroar, F|
+|poke|p1|Weezing-Galar, M|
+|poke|p1|Dragapult, F|
+|poke|p1|Ursaluna-Bloodmoon, M|
+|poke|p1|Cresselia, F|
+|poke|p1|Corviknight, F|
+|poke|p2|Dragonite, F|
+|poke|p2|Chien-Pao|
+|poke|p2|Gholdengo|
+|poke|p2|Landorus, M|
+|poke|p2|Ogerpon-Wellspring, F|
+|poke|p2|Pelipper, F|
+|teampreview
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Incineroar|Incineroar, F|100/100
+|switch|p1b: Weezing-Galar|Weezing-Galar, M|100/100
+|switch|p2a: Landorus|Landorus, M|100/100
+|switch|p2b: Ogerpon|Ogerpon-Wellspring, F|100/100
+|-ability|p1b: Weezing-Galar|Neutralizing Gas
+|turn|1
+|-terastallize|p2b: Ogerpon|Water
+|detailschange|p2b: Ogerpon|Ogerpon-Wellspring-Tera, F, tera:Water
+|move|p1a: Incineroar|Fake Out|p2a: Landorus
+|-damage|p2a: Landorus|85/100
+|move|p2b: Ogerpon|Ivy Cudgel|p1a: Incineroar|[anim] Ivy Cudgel Water
+|-supereffective|p1a: Incineroar
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|cant|p2a: Landorus|flinch
+|move|p1b: Weezing-Galar|Sludge Bomb|p2b: Ogerpon
+|-damage|p2b: Ogerpon|74/100
+|-status|p2b: Ogerpon|psn
+|-damage|p2b: Ogerpon|62/100 psn|[from] psn
+|upkeep
+|switch|p1a: Dragapult|Dragapult, F|100/100
+|turn|2
+|switch|p2b: Gholdengo|Gholdengo|100/100
+|-end|p1b: Weezing-Galar|ability: Neutralizing Gas
+|switch|p1b: Cresselia|Cresselia, F|100/100
+|-terastallize|p1a: Dragapult|Dragon
+|move|p1a: Dragapult|Dragon Darts|p2a: Landorus
+|-damage|p2a: Landorus|24/100
+|-anim|p1a: Dragapult|Dragon Darts|p2b: Gholdengo
+|-resisted|p2b: Gholdengo
+|-damage|p2b: Gholdengo|76/100
+|move|p2a: Landorus|Earth Power|p1b: Cresselia
+|-immune|p1b: Cresselia|[from] ability: Levitate
+|upkeep
+|turn|3
+|switch|p2a: Pelipper|Pelipper, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|move|p1b: Cresselia|Ally Switch|p1b: Cresselia
+|swap|p1b: Cresselia|0|[from] move: Ally Switch
+|move|p1b: Dragapult|Dragon Darts|p2a: Pelipper
+|-damage|p2a: Pelipper|64/100
+|-anim|p1b: Dragapult|Dragon Darts|p2b: Gholdengo
+|-resisted|p2b: Gholdengo
+|-crit|p2b: Gholdengo
+|-damage|p2b: Gholdengo|36/100
+|move|p2b: Gholdengo|Shadow Ball|p1a: Cresselia
+|-supereffective|p1a: Cresselia
+|-damage|p1a: Cresselia|57/100
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|move|p1b: Dragapult|Dragon Darts|p2a: Pelipper
+|-damage|p2a: Pelipper|27/100
+|-enditem|p2a: Pelipper|Sitrus Berry|[eat]
+|-heal|p2a: Pelipper|52/100|[from] item: Sitrus Berry
+|-anim|p1b: Dragapult|Dragon Darts|p2b: Gholdengo
+|-resisted|p2b: Gholdengo
+|-damage|p2b: Gholdengo|11/100
+|move|p2b: Gholdengo|Make It Rain|p1b: Dragapult|[spread] p1a,p1b
+|-damage|p1a: Cresselia|32/100
+|-damage|p1b: Dragapult|36/100
+|-unboost|p2b: Gholdengo|spa|1
+|move|p1a: Cresselia|Psychic|p2b: Gholdengo
+|-resisted|p2b: Gholdengo
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p2a: Pelipper|Hurricane|p1b: Dragapult
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|-weather|RainDance|[upkeep]
+|upkeep
+|switch|p1b: Ursaluna-Bloodmoon|Ursaluna-Bloodmoon, M|100/100
+|switch|p2b: Chien-Pao|Chien-Pao|100/100
+|-ability|p2b: Chien-Pao|Sword of Ruin
+|turn|5
+|move|p1b: Ursaluna-Bloodmoon|Protect|p1b: Ursaluna-Bloodmoon
+|-singleturn|p1b: Ursaluna-Bloodmoon|Protect
+|move|p2b: Chien-Pao|Ice Spinner|p1a: Cresselia
+|-damage|p1a: Cresselia|0 fnt
+|faint|p1a: Cresselia
+|move|p2a: Pelipper|Weather Ball|p1b: Ursaluna-Bloodmoon
+|-activate|p1b: Ursaluna-Bloodmoon|move: Protect
+|-weather|RainDance|[upkeep]
+|upkeep
+|switch|p1a: Weezing-Galar|Weezing-Galar, M|100/100
+|-ability|p1a: Weezing-Galar|Neutralizing Gas
+|turn|6
+|move|p2b: Chien-Pao|Ice Spinner|p1b: Ursaluna-Bloodmoon
+|-supereffective|p1b: Ursaluna-Bloodmoon
+|-damage|p1b: Ursaluna-Bloodmoon|51/100
+|move|p2a: Pelipper|Weather Ball|p1b: Ursaluna-Bloodmoon
+|-supereffective|p1b: Ursaluna-Bloodmoon
+|-damage|p1b: Ursaluna-Bloodmoon|0 fnt
+|faint|p1b: Ursaluna-Bloodmoon
+|move|p1a: Weezing-Galar|Dazzling Gleam|p2b: Chien-Pao|[spread] p2a,p2b
+|-supereffective|p2b: Chien-Pao
+|-damage|p2a: Pelipper|27/100
+|-damage|p2b: Chien-Pao|44/100
+|-weather|RainDance|[upkeep]
+|upkeep
+|switch|p1b: Corviknight|Corviknight, F|100/100
+|turn|7
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p2b: Chien-Pao|Ice Spinner|p1a: Weezing-Galar
+|-damage|p1a: Weezing-Galar|67/100
+|move|p1b: Corviknight|Bulk Up|p1b: Corviknight
+|-boost|p1b: Corviknight|atk|1
+|-boost|p1b: Corviknight|def|1
+|move|p1a: Weezing-Galar|Sludge Bomb|p2a: Pelipper
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|-weather|none
+|-heal|p1a: Weezing-Galar|73/100|[from] item: Leftovers
+|upkeep
+|switch|p2a: Landorus|Landorus, M|24/100
+|turn|8
+|move|p2b: Chien-Pao|Throat Chop|p1b: Corviknight
+|-damage|p1b: Corviknight|78/100
+|-start|p1b: Corviknight|Throat Chop|[silent]
+|move|p2a: Landorus|Earth Power|p1a: Weezing-Galar
+|-supereffective|p1a: Weezing-Galar
+|-damage|p1a: Weezing-Galar|0 fnt
+|faint|p1a: Weezing-Galar
+|-end|p1a: Weezing-Galar|ability: Neutralizing Gas
+|-ability|p2b: Chien-Pao|Sword of Ruin
+|-damage|p2a: Landorus|14/100|[from] item: Life Orb
+|move|p1b: Corviknight|Bulk Up|p1b: Corviknight
+|-boost|p1b: Corviknight|atk|1
+|-boost|p1b: Corviknight|def|1
+|-heal|p1b: Corviknight|84/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|switch|p2a: Ogerpon|Ogerpon-Wellspring-Tera, F, tera:Water|62/100 psn
+|-ability|p2a: Ogerpon|Embody Aspect (Wellspring)|boost
+|-boost|p2a: Ogerpon|spd|1
+|move|p2b: Chien-Pao|Throat Chop|p1b: Corviknight
+|-damage|p1b: Corviknight|63/100
+|move|p1b: Corviknight|Bulk Up|p1b: Corviknight
+|-boost|p1b: Corviknight|atk|1
+|-boost|p1b: Corviknight|def|1
+|-heal|p1b: Corviknight|69/100|[from] item: Leftovers
+|-damage|p2a: Ogerpon|50/100 psn|[from] psn
+|-end|p1b: Corviknight|Throat Chop|[silent]
+|upkeep
+|turn|10
+|move|p2b: Chien-Pao|Throat Chop|p1b: Corviknight
+|-damage|p1b: Corviknight|52/100
+|-start|p1b: Corviknight|Throat Chop|[silent]
+|move|p2a: Ogerpon|Ivy Cudgel|p1b: Corviknight|[anim] Ivy Cudgel Water
+|-crit|p1b: Corviknight
+|-damage|p1b: Corviknight|0 fnt
+|faint|p1b: Corviknight
+|win|QingChampBot</script>
+<script>window.exports=window;window.Config={routes:{client:location.host,users:location.host},whitelist:[]};</script>
+<script src="player/js/lib/ps-polyfill.js"></script><script src="player/js/lib/jquery-1.11.0.min.js"></script>
+<script src="player/js/lib/html-sanitizer-minified.js"></script><script src="player/js/battle-sound.js"></script>
+<script src="player/js/battledata.js"></script><script>Dex.resourcePrefix=new URL('player/',document.baseURI).href;Dex.fxPrefix=new URL('player/fx/',document.baseURI).href;</script>
+<script src="player/data/pokedex-mini.js"></script><script src="player/data/pokedex-mini-bw.js"></script>
+<script src="player/data/graphics.js"></script><script src="player/data/pokedex.js"></script>
+<script src="player/data/moves.js"></script><script src="player/data/items.js"></script><script src="player/data/abilities.js"></script>
+<script src="player/js/battle-tooltips.js"></script><script src="player/js/battle.js"></script>
+<script src="viewer.js"></script>
+</body></html>

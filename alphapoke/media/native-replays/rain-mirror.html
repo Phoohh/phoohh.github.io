@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; connect-src 'none'; media-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>AlphaPoké · 对局回放</title>
+<link rel="stylesheet" href="player/style/battle.css"><link rel="stylesheet" href="screen.css">
+</head><body>
+<main id="viewer" data-total="9" data-seed="19">
+  <div id="stage"><div id="field"><div class="battle"></div></div></div>
+  <div class="toolbar" aria-label="回放控制">
+    <button class="toggle" id="play" type="button" disabled>播放</button>
+    <button id="previous" type="button" aria-label="上一回合" disabled>‹</button>
+    <output id="current">赛前预览</output>
+    <button id="next" type="button" aria-label="下一回合" disabled>›</button>
+    <label class="jump"><span class="sr" id="jump-label">跳转回合</span><select id="jump" aria-labelledby="jump-label" disabled></select></label>
+    <button type="button" id="rate" aria-label="播放速度" disabled>1×</button>
+  </div>
+  <div id="outcome" role="status"></div>
+  <div class="battle-log" aria-hidden="true"></div>
+</main>
+<script type="text/plain" class="battle-log-data">|gametype|doubles
+|player|p1|Opponent|nate
+|player|p2|QingChampBot|101
+|gen|9
+|tier|[Gen 9] Doubles OU
+|rated|
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Endless Battle Clause: Forcing endless battles is banned
+|rule|Species Clause: Limit one of each Pokemon
+|rule|OHKO Clause: OHKO moves are banned
+|rule|Evasion Moves Clause: Evasion moves are banned
+|rule|Gravity Sleep Clause: The combination of sleep-inducing moves with imperfect accuracy and Gravity or Gigantamax Orbeetle are banned
+|rule|Evasion Abilities Clause: Evasion abilities are banned
+|clearpoke
+|poke|p1|Scizor, F|
+|poke|p1|Pelipper, F|
+|poke|p1|Whimsicott, M|
+|poke|p1|Kingdra, F|
+|poke|p1|Iron Hands|
+|poke|p1|Espeon, M|
+|poke|p2|Dragonite, M|
+|poke|p2|Chien-Pao|
+|poke|p2|Gholdengo|
+|poke|p2|Landorus, M|
+|poke|p2|Ogerpon-Wellspring, F|
+|poke|p2|Pelipper, F|
+|teampreview
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Pelipper|Pelipper, F|100/100
+|switch|p1b: Kingdra|Kingdra, F, shiny|100/100
+|switch|p2a: Landorus|Landorus, M|100/100
+|switch|p2b: Ogerpon|Ogerpon-Wellspring, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|move|p2a: Landorus|Protect|p2a: Landorus
+|-singleturn|p2a: Landorus|Protect
+|move|p1b: Kingdra|Scald|p2a: Landorus
+|-activate|p2a: Landorus|move: Protect
+|move|p2b: Ogerpon|Power Whip|p1b: Kingdra
+|-damage|p1b: Kingdra|25/100
+|move|p1a: Pelipper|Hurricane|p2b: Ogerpon
+|-supereffective|p2b: Ogerpon
+|-damage|p2b: Ogerpon|14/100
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|move|p2b: Ogerpon|Follow Me|p2b: Ogerpon
+|-singleturn|p2b: Ogerpon|move: Follow Me
+|move|p1b: Kingdra|Scald|p2b: Ogerpon
+|-heal|p2b: Ogerpon|39/100|[from] ability: Water Absorb|[of] p1b: Kingdra
+|move|p2a: Landorus|Earth Power|p1b: Kingdra
+|-damage|p1b: Kingdra|0 fnt
+|faint|p1b: Kingdra
+|move|p1a: Pelipper|Hurricane|p2b: Ogerpon
+|-supereffective|p2b: Ogerpon
+|-damage|p2b: Ogerpon|0 fnt
+|faint|p2b: Ogerpon
+|-weather|RainDance|[upkeep]
+|upkeep
+|switch|p2b: Chien-Pao|Chien-Pao|100/100
+|switch|p1b: Scizor|Scizor, F|100/100
+|-ability|p2b: Chien-Pao|Sword of Ruin
+|turn|3
+|move|p1b: Scizor|Bullet Punch|p2b: Chien-Pao
+|-supereffective|p2b: Chien-Pao
+|-damage|p2b: Chien-Pao|7/100
+|move|p2b: Chien-Pao|Ice Spinner|p1a: Pelipper
+|-damage|p1a: Pelipper|33/100
+|-enditem|p1a: Pelipper|Sitrus Berry|[eat]
+|-heal|p1a: Pelipper|58/100|[from] item: Sitrus Berry
+|move|p2a: Landorus|Sludge Bomb|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|-weather|RainDance|[upkeep]
+|upkeep
+|switch|p1a: Espeon|Espeon, M|100/100
+|turn|4
+|move|p2b: Chien-Pao|Sucker Punch|p1a: Espeon
+|-supereffective|p1a: Espeon
+|-enditem|p1a: Espeon|Focus Sash
+|-damage|p1a: Espeon|1/100
+|move|p1b: Scizor|Bullet Punch|p2b: Chien-Pao
+|-supereffective|p2b: Chien-Pao
+|-damage|p2b: Chien-Pao|0 fnt
+|faint|p2b: Chien-Pao
+|move|p1a: Espeon|Weather Ball|p2a: Landorus
+|-supereffective|p2a: Landorus
+|-damage|p2a: Landorus|0 fnt
+|faint|p2a: Landorus
+|-weather|RainDance|[upkeep]
+|upkeep
+|switch|p2b: Gholdengo|Gholdengo|100/100
+|switch|p2a: Dragonite|Dragonite, M|100/100
+|turn|5
+|move|p2a: Dragonite|Extreme Speed|p1a: Espeon
+|-crit|p1a: Espeon
+|-damage|p1a: Espeon|0 fnt
+|faint|p1a: Espeon
+|move|p2b: Gholdengo|Shadow Ball|p1b: Scizor
+|-damage|p1b: Scizor|64/100
+|move|p1b: Scizor|Knock Off|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo
+|-damage|p2b: Gholdengo|28/100
+|-enditem|p2b: Gholdengo|Shuca Berry|[from] move: Knock Off|[of] p1b: Scizor
+|-weather|none
+|upkeep
+|switch|p1a: Iron Hands|Iron Hands|100/100
+|-enditem|p1a: Iron Hands|Booster Energy
+|-activate|p1a: Iron Hands|ability: Quark Drive|[fromitem]
+|-start|p1a: Iron Hands|quarkdriveatk
+|turn|6
+|move|p1a: Iron Hands|Fake Out|p2a: Dragonite
+|-damage|p2a: Dragonite|82/100
+|move|p2a: Dragonite|Extreme Speed|p1b: Scizor
+|-resisted|p1b: Scizor
+|-damage|p1b: Scizor|40/100
+|move|p2b: Gholdengo|Shadow Ball|p1b: Scizor
+|-damage|p1b: Scizor|4/100
+|move|p1b: Scizor|Knock Off|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|upkeep
+|switch|p2b: Pelipper|Pelipper, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|7
+|-terastallize|p2b: Pelipper|Grass
+|-terastallize|p1a: Iron Hands|Flying
+|move|p2a: Dragonite|Extreme Speed|p1b: Scizor
+|-resisted|p1b: Scizor
+|-damage|p1b: Scizor|0 fnt
+|faint|p1b: Scizor
+|move|p2b: Pelipper|Weather Ball|p1a: Iron Hands
+|-damage|p1a: Iron Hands|53/100
+|move|p1a: Iron Hands|Body Slam|p2a: Dragonite
+|-damage|p2a: Dragonite|46/100
+|-weather|RainDance|[upkeep]
+|upkeep
+|switch|p1b: Whimsicott|Whimsicott, M|100/100
+|turn|8
+|move|p2a: Dragonite|Extreme Speed|p1a: Iron Hands
+|-damage|p1a: Iron Hands|24/100
+|move|p1b: Whimsicott|Dazzling Gleam|p2a: Dragonite|[spread] p2a,p2b
+|-supereffective|p2a: Dragonite
+|-damage|p2a: Dragonite|4/100
+|-damage|p2b: Pelipper|69/100
+|move|p2b: Pelipper|Weather Ball|p1a: Iron Hands
+|-damage|p1a: Iron Hands|0 fnt
+|faint|p1a: Iron Hands
+|-end|p1a: Iron Hands|Quark Drive|[silent]
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|9
+|move|p2a: Dragonite|Extreme Speed|p1b: Whimsicott
+|-damage|p1b: Whimsicott|48/100
+|move|p1b: Whimsicott|Dazzling Gleam|p2a: Dragonite|[spread] p2a,p2b
+|-supereffective|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|-damage|p2b: Pelipper|37/100
+|-enditem|p2b: Pelipper|Sitrus Berry|[eat]
+|-heal|p2b: Pelipper|62/100|[from] item: Sitrus Berry
+|faint|p2a: Dragonite
+|move|p2b: Pelipper|Hurricane|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|win|QingChampBot</script>
+<script>window.exports=window;window.Config={routes:{client:location.host,users:location.host},whitelist:[]};</script>
+<script src="player/js/lib/ps-polyfill.js"></script><script src="player/js/lib/jquery-1.11.0.min.js"></script>
+<script src="player/js/lib/html-sanitizer-minified.js"></script><script src="player/js/battle-sound.js"></script>
+<script src="player/js/battledata.js"></script><script>Dex.resourcePrefix=new URL('player/',document.baseURI).href;Dex.fxPrefix=new URL('player/fx/',document.baseURI).href;</script>
+<script src="player/data/pokedex-mini.js"></script><script src="player/data/pokedex-mini-bw.js"></script>
+<script src="player/data/graphics.js"></script><script src="player/data/pokedex.js"></script>
+<script src="player/data/moves.js"></script><script src="player/data/items.js"></script><script src="player/data/abilities.js"></script>
+<script src="player/js/battle-tooltips.js"></script><script src="player/js/battle.js"></script>
+<script src="viewer.js"></script>
+</body></html>

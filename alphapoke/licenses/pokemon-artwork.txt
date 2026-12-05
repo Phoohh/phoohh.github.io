@@ -1,0 +1,30 @@
+Pokémon character illustrations. Pokémon © Nintendo, Creatures Inc. and GAME FREAK inc.
+Source: PokéAPI sprites catalogue, official-artwork. Images served locally, losslessly converted to WebP.
+
+pelipper #279
+https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/other/official-artwork/279.png
+Source PNG SHA-256 fcfd21fd7c13cae911b888cef149d2f6c76c81624efaa2db7ec00b34ade1d14e
+
+dragonite #149
+https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/other/official-artwork/149.png
+Source PNG SHA-256 4bd7549caa15eac43a8197ba53e843a95f2b56c71b1121829ea76764fbf26f9c
+
+whimsicott #547
+https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/other/official-artwork/547.png
+Source PNG SHA-256 1d6c01ad624a6e7ca2095331d49280e1eb0facbb5228513da08101d3de98f3e0
+
+corviknight #823
+https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/other/official-artwork/823.png
+Source PNG SHA-256 f6bc05f08b586cac13883360232a5369c9e0873dee6f9cb83fba27e62cf76ab9
+
+chien-pao #1002
+https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/other/official-artwork/1002.png
+Source PNG SHA-256 4b45094d59ac3396330061a19ddfd868011de86485e69b144c4067c428b599e6
+
+gholdengo #1000
+https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/other/official-artwork/1000.png
+Source PNG SHA-256 0711a486bf76284aac7317736275cf43085883db2c8868a8ea6d09a090b9b70b
+
+diancie #719
+https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/other/official-artwork/719.png
+Source PNG SHA-256 098efcbc65f7b9e66373312b288cd3145f94937140c83287e4e145b6e92bf493

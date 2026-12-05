@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; connect-src 'none'; media-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>AlphaPoké · 对局回放</title>
+<link rel="stylesheet" href="player/style/battle.css"><link rel="stylesheet" href="screen.css">
+</head><body>
+<main id="viewer" data-total="13" data-seed="33">
+  <div id="stage"><div id="field"><div class="battle"></div></div></div>
+  <div class="toolbar" aria-label="回放控制">
+    <button class="toggle" id="play" type="button" disabled>播放</button>
+    <button id="previous" type="button" aria-label="上一回合" disabled>‹</button>
+    <output id="current">赛前预览</output>
+    <button id="next" type="button" aria-label="下一回合" disabled>›</button>
+    <label class="jump"><span class="sr" id="jump-label">跳转回合</span><select id="jump" aria-labelledby="jump-label" disabled></select></label>
+    <button type="button" id="rate" aria-label="播放速度" disabled>1×</button>
+  </div>
+  <div id="outcome" role="status"></div>
+  <div class="battle-log" aria-hidden="true"></div>
+</main>
+<script type="text/plain" class="battle-log-data">|gametype|doubles
+|player|p1|Opponent|nate
+|player|p2|QingChampBot|101
+|gen|9
+|tier|[Gen 9] Doubles OU
+|rated|
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Endless Battle Clause: Forcing endless battles is banned
+|rule|Species Clause: Limit one of each Pokemon
+|rule|OHKO Clause: OHKO moves are banned
+|rule|Evasion Moves Clause: Evasion moves are banned
+|rule|Gravity Sleep Clause: The combination of sleep-inducing moves with imperfect accuracy and Gravity or Gigantamax Orbeetle are banned
+|rule|Evasion Abilities Clause: Evasion abilities are banned
+|clearpoke
+|poke|p1|Tyranitar, F|
+|poke|p1|Diancie|
+|poke|p1|Thundurus, M|
+|poke|p1|Rillaboom, F|
+|poke|p1|Sneasler, F|
+|poke|p1|Landorus, M|
+|poke|p2|Dragonite, F|
+|poke|p2|Chien-Pao|
+|poke|p2|Gholdengo|
+|poke|p2|Landorus, M|
+|poke|p2|Ogerpon-Wellspring, F|
+|poke|p2|Pelipper, F|
+|teampreview
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Thundurus|Thundurus, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, F|100/100
+|switch|p2a: Gholdengo|Gholdengo|100/100
+|switch|p2b: Landorus|Landorus, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|move|p1a: Thundurus|Eerie Impulse|p2b: Landorus
+|-unboost|p2b: Landorus|spa|2
+|move|p2b: Landorus|Sludge Bomb|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom
+|-damage|p1b: Rillaboom|67/100
+|move|p2a: Gholdengo|Make It Rain|p1a: Thundurus|[spread] p1a,p1b
+|-resisted|p1a: Thundurus
+|-damage|p1a: Thundurus|73/100
+|-damage|p1b: Rillaboom|28/100
+|-unboost|p2a: Gholdengo|spa|1
+|move|p1b: Rillaboom|High Horsepower|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo
+|-enditem|p2a: Gholdengo|Shuca Berry|[eat]
+|-enditem|p2a: Gholdengo|Shuca Berry|[weaken]
+|-damage|p2a: Gholdengo|67/100
+|-heal|p1a: Thundurus|79/100|[from] item: Leftovers
+|-heal|p2a: Gholdengo|73/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|34/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|switch|p1b: Tyranitar|Tyranitar, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p1a: Thundurus|Substitute|p1a: Thundurus
+|-start|p1a: Thundurus|Substitute
+|-damage|p1a: Thundurus|54/100
+|move|p2b: Landorus|Sludge Bomb|p1b: Tyranitar
+|-resisted|p1b: Tyranitar
+|-damage|p1b: Tyranitar|97/100
+|move|p2a: Gholdengo|Make It Rain|p1b: Tyranitar|[spread] p1a,p1b
+|-resisted|p1a: Thundurus
+|-activate|p1a: Thundurus|move: Substitute|[damage]
+|-supereffective|p1b: Tyranitar
+|-crit|p1b: Tyranitar
+|-damage|p1b: Tyranitar|58/100
+|-unboost|p2a: Gholdengo|spa|1
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Thundurus|48/100|[from] Sandstorm
+|-heal|p1a: Thundurus|54/100|[from] item: Leftovers
+|-heal|p2a: Gholdengo|79/100|[from] Grassy Terrain
+|-heal|p1b: Tyranitar|64/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|switch|p2a: Ogerpon|Ogerpon-Wellspring, F|100/100
+|move|p2b: Landorus|Sludge Bomb|p1a: Thundurus
+|-end|p1a: Thundurus|Substitute
+|move|p1a: Thundurus|Wildbolt Storm|p2b: Landorus|[spread] p2a
+|-immune|p2b: Landorus
+|-damage|p2a: Ogerpon|67/100
+|move|p1b: Tyranitar|Ice Punch|p2b: Landorus
+|-supereffective|p2b: Landorus
+|-damage|p2b: Landorus|0 fnt
+|faint|p2b: Landorus
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Ogerpon|61/100|[from] Sandstorm
+|-damage|p1a: Thundurus|48/100|[from] Sandstorm
+|-heal|p2a: Ogerpon|67/100|[from] Grassy Terrain
+|-heal|p1a: Thundurus|54/100|[from] item: Leftovers
+|-heal|p1b: Tyranitar|70/100|[from] Grassy Terrain
+|upkeep
+|switch|p2b: Chien-Pao|Chien-Pao|100/100
+|-ability|p2b: Chien-Pao|Sword of Ruin
+|turn|4
+|-terastallize|p2a: Ogerpon|Water
+|detailschange|p2a: Ogerpon|Ogerpon-Wellspring-Tera, F, tera:Water
+|-ability|p2a: Ogerpon|Embody Aspect (Wellspring)|boost
+|-boost|p2a: Ogerpon|spd|1
+|move|p2b: Chien-Pao|Ice Spinner|p1a: Thundurus
+|-supereffective|p1a: Thundurus
+|-damage|p1a: Thundurus|0 fnt
+|-fieldend|move: Grassy Terrain
+|faint|p1a: Thundurus
+|move|p2a: Ogerpon|Ivy Cudgel|p1b: Tyranitar|[anim] Ivy Cudgel Water
+|-supereffective|p1b: Tyranitar
+|-damage|p1b: Tyranitar|0 fnt
+|faint|p1b: Tyranitar
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Chien-Pao|95/100|[from] Sandstorm
+|-damage|p2a: Ogerpon|61/100|[from] Sandstorm
+|upkeep
+|switch|p1a: Rillaboom|Rillaboom, F|34/100
+|switch|p1b: Sneasler|Sneasler, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|5
+|switch|p2b: Gholdengo|Gholdengo|79/100
+|move|p2a: Ogerpon|Spiky Shield|p2a: Ogerpon
+|-singleturn|p2a: Ogerpon|move: Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Gholdengo
+|-immune|p2b: Gholdengo
+|move|p1b: Sneasler|Dire Claw|p2a: Ogerpon
+|-activate|p2a: Ogerpon|move: Protect
+|-damage|p1b: Sneasler|88/100|[from] Spiky Shield|[of] p2a: Ogerpon
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sneasler|82/100|[from] Sandstorm
+|-damage|p2a: Ogerpon|55/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|28/100|[from] Sandstorm
+|-heal|p1b: Sneasler|88/100|[from] Grassy Terrain
+|-heal|p2a: Ogerpon|61/100|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|85/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|34/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|move|p1b: Sneasler|Dire Claw|p2a: Ogerpon
+|-damage|p2a: Ogerpon|3/100
+|-status|p2a: Ogerpon|par
+|move|p2b: Gholdengo|Make It Rain|p1a: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Sneasler|21/100
+|-unboost|p2b: Gholdengo|spa|1
+|faint|p1a: Rillaboom
+|move|p2a: Ogerpon|Ivy Cudgel|p1b: Sneasler|[anim] Ivy Cudgel Water
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-weather|none
+|-heal|p2b: Gholdengo|91/100|[from] Grassy Terrain
+|-heal|p2a: Ogerpon|9/100 par|[from] Grassy Terrain
+|upkeep
+|switch|p1b: Landorus|Landorus, M|100/100
+|switch|p1a: Diancie|Diancie|100/100
+|turn|7
+|move|p1a: Diancie|Protect|p1a: Diancie
+|-singleturn|p1a: Diancie|Protect
+|move|p2a: Ogerpon|Follow Me|p2a: Ogerpon
+|-singleturn|p2a: Ogerpon|move: Follow Me
+|move|p1b: Landorus|Sandsear Storm|p2b: Gholdengo|[spread] p2a,p2b
+|-supereffective|p2b: Gholdengo
+|-damage|p2a: Ogerpon|0 fnt
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2a: Ogerpon
+|detailschange|p2: Ogerpon|Ogerpon-Wellspring, F|[silent]
+|faint|p2b: Gholdengo
+|upkeep
+|switch|p2a: Chien-Pao|Chien-Pao|95/100
+|switch|p2b: Pelipper|Pelipper, F|100/100
+|-ability|p2a: Chien-Pao|Sword of Ruin
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|8
+|-terastallize|p1a: Diancie|Fairy
+|move|p1b: Landorus|Protect|p1b: Landorus
+|-singleturn|p1b: Landorus|Protect
+|move|p2b: Pelipper|Wide Guard|p2b: Pelipper
+|-singleturn|p2b: Pelipper|Wide Guard
+|move|p2a: Chien-Pao|Ice Spinner|p1b: Landorus
+|-activate|p1b: Landorus|move: Protect
+|move|p1a: Diancie|Diamond Storm|p2a: Chien-Pao|[spread] 
+|-activate|p2a: Chien-Pao|move: Wide Guard
+|-activate|p2b: Pelipper|move: Wide Guard
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Chien-Pao|100/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|move|p2b: Pelipper|Wide Guard|p2b: Pelipper
+|-singleturn|p2b: Pelipper|Wide Guard
+|move|p2a: Chien-Pao|Ice Spinner|p1b: Landorus
+|-supereffective|p1b: Landorus
+|-damage|p1b: Landorus|0 fnt
+|-fieldend|move: Grassy Terrain
+|faint|p1b: Landorus
+|move|p1a: Diancie|Draining Kiss|p2a: Chien-Pao
+|-supereffective|p2a: Chien-Pao
+|-damage|p2a: Chien-Pao|3/100
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|10
+|move|p1a: Diancie|Protect|p1a: Diancie
+|-singleturn|p1a: Diancie|Protect
+|move|p2a: Chien-Pao|Ice Spinner|p1a: Diancie
+|-activate|p1a: Diancie|move: Protect
+|move|p2b: Pelipper|Weather Ball|p1a: Diancie
+|-activate|p1a: Diancie|move: Protect
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|11
+|move|p2a: Chien-Pao|Ice Spinner|p1a: Diancie
+|-damage|p1a: Diancie|56/100
+|move|p2b: Pelipper|Weather Ball|p1a: Diancie
+|-damage|p1a: Diancie|16/100
+|move|p1a: Diancie|Draining Kiss|p2b: Pelipper
+|-damage|p2b: Pelipper|61/100
+|-heal|p1a: Diancie|47/100|[from] drain|[of] p2b: Pelipper
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Diancie|53/100|[from] item: Leftovers
+|upkeep
+|turn|12
+|move|p1a: Diancie|Protect|p1a: Diancie
+|-singleturn|p1a: Diancie|Protect
+|move|p2a: Chien-Pao|Ice Spinner|p1a: Diancie
+|-activate|p1a: Diancie|move: Protect
+|move|p2b: Pelipper|Weather Ball|p1a: Diancie
+|-activate|p1a: Diancie|move: Protect
+|-weather|none
+|-heal|p1a: Diancie|59/100|[from] item: Leftovers
+|upkeep
+|turn|13
+|move|p2a: Chien-Pao|Ice Spinner|p1a: Diancie
+|-damage|p1a: Diancie|19/100
+|move|p2b: Pelipper|Hurricane|p1a: Diancie
+|-damage|p1a: Diancie|0 fnt
+|faint|p1a: Diancie
+|win|QingChampBot</script>
+<script>window.exports=window;window.Config={routes:{client:location.host,users:location.host},whitelist:[]};</script>
+<script src="player/js/lib/ps-polyfill.js"></script><script src="player/js/lib/jquery-1.11.0.min.js"></script>
+<script src="player/js/lib/html-sanitizer-minified.js"></script><script src="player/js/battle-sound.js"></script>
+<script src="player/js/battledata.js"></script><script>Dex.resourcePrefix=new URL('player/',document.baseURI).href;Dex.fxPrefix=new URL('player/fx/',document.baseURI).href;</script>
+<script src="player/data/pokedex-mini.js"></script><script src="player/data/pokedex-mini-bw.js"></script>
+<script src="player/data/graphics.js"></script><script src="player/data/pokedex.js"></script>
+<script src="player/data/moves.js"></script><script src="player/data/items.js"></script><script src="player/data/abilities.js"></script>
+<script src="player/js/battle-tooltips.js"></script><script src="player/js/battle.js"></script>
+<script src="viewer.js"></script>
+</body></html>
