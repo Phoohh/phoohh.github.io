@@ -11,6 +11,7 @@ This saves training compute. After changing how ChampBot evaluates a switch, we 
 省下的是训练算力。比如调整换人判断后，只需用原来的局面再测一次，就可以检查新规则怎样改变选招。整个改版过程无需重新训练模型，计算花在出招时的推理、规则工具和回放复验上。
 
 https://phoohh.github.io/alphapoke/
+alphapoke.official@gmail.com
 
 ChampBot competes under the name QingChampBot. The standings images and scores come from the saved observations on 5 December 2026.
 ChampBot 的天梯账号名为 QingChampBot。榜单图与积分均来自 2026 年 12 月 5 日保存的记录。
