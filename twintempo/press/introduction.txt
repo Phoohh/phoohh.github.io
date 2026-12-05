@@ -1,0 +1,16 @@
+TwinTempo
+双弈 TwinTempo
+
+An opponent has a plan you cannot see, and the clock is running. TwinTempo studies how ChampBot chooses its next move. We improve the tools around an existing language model while keeping its weights fixed.
+
+对手有自己的打算，留给你的时间也有限。双弈研究 ChampBot 怎样选下一步。我们直接使用现成的语言模型，保持权重冻结，只改它观察、比较和行动的方式。
+
+To our knowledge as of 5 December 2026, TwinTempo is the first publicly reported project to reach No. 1 on Pokémon Showdown’s Gen 9 Doubles OU ladder using a frozen general-purpose language model and a battle harness alone, with zero task-specific training. ChampBot is its playing agent.
+据我们截至 2026 年 12 月 5 日查到的公开报告，双弈是首个凭冻结的通用语言模型、零额外训练、仅靠对战 harness 登上 Pokémon Showdown 朱紫双打 OU 总榜第一的项目。ChampBot 是它的对战智能体。
+This saves training compute. After changing how ChampBot evaluates a switch, we can replay the original position to see how its choice changes. Each revision uses inference, rules tools and replay checks with the same model weights.
+省下的是训练算力。比如调整换人判断后，只需用原来的局面再测一次，就可以检查新规则怎样改变选招。整个改版过程无需重新训练模型，计算花在出招时的推理、规则工具和回放复验上。
+
+https://phoohh.github.io/twintempo/
+
+ChampBot competes under the name QingChampBot. The standings images and scores come from the saved observations on 5 December 2026.
+ChampBot 的天梯账号名为 QingChampBot。榜单图与积分均来自 2026 年 12 月 5 日保存的记录。

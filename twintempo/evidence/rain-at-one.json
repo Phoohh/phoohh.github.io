@@ -1,0 +1,79 @@
+{
+  "account": "QingChampBot",
+  "format": "Gen 9 Doubles OU",
+  "rank": 1,
+  "observedAt": "2026-12-05T03:24:01.255Z",
+  "screenshotTakenAt": null,
+  "elo": 1948,
+  "gxe": 87.9,
+  "glicko": "1873 ± 25",
+  "games": 1233,
+  "standings": [
+    {
+      "rank": 1,
+      "account": "QingChampBot",
+      "elo": 1948,
+      "gxe": 87.9,
+      "glicko": "1873 ± 25"
+    }
+  ],
+  "trajectory": [
+    {
+      "time": "2026-11-28T17:15:01.289Z",
+      "elo": 1729,
+      "rank": 36
+    },
+    {
+      "time": "2026-11-29T00:04:50.375Z",
+      "elo": 1803,
+      "rank": 8
+    },
+    {
+      "time": "2026-11-30T00:06:42.529Z",
+      "elo": 1770,
+      "rank": 20
+    },
+    {
+      "time": "2026-12-01T02:41:01.156Z",
+      "elo": 1659,
+      "rank": 102
+    },
+    {
+      "time": "2026-12-02T00:08:23.919Z",
+      "elo": 1546,
+      "rank": 435
+    },
+    {
+      "time": "2026-12-03T00:07:38.051Z",
+      "elo": 1599,
+      "rank": 193
+    },
+    {
+      "time": "2026-12-04T00:00:29.503Z",
+      "elo": 1667,
+      "rank": 85
+    },
+    {
+      "time": "2026-12-05T00:09:14.441Z",
+      "elo": 1869,
+      "rank": 5
+    },
+    {
+      "time": "2026-12-05T02:12:41.923Z",
+      "elo": 1926,
+      "rank": 1
+    },
+    {
+      "time": "2026-12-05T03:24:01.255Z",
+      "elo": 1948,
+      "rank": 1
+    }
+  ],
+  "recordNote": {
+    "en": "The 1948 Elo entry for QingChampBot matches the official leaderboard saved at 03:24:01 UTC on 5 December 2026. The image shows the account row from the team screenshot. The official response also records 846 wins, 387 losses and no ties.",
+    "zh": "截图中的 QingChampBot 一行与 2026 年 12 月 5 日北京时间 11:24:01 保存的官方总榜相符。截取的原图没有标注拍摄时刻。同期官方记录为 846 胜、387 负、0 和。"
+  },
+  "wins": 846,
+  "losses": 387,
+  "ties": 0
+}
