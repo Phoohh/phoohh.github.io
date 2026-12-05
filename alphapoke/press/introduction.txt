@@ -1,9 +1,9 @@
 AlphaPoké
 AlphaPoké
 
-AlphaPoké studies how agents can improve with a fixed language model. Our PokéHarness framework brought memory, tools and replay-tested revisions to ChampBot’s climb from 1000 Elo to the No. 1 spot at 1948 on the Gen 9 Doubles OU ladder, with zero additional model training.
+AlphaPoké studies how agents can improve with a fixed language model. ChampBot reached No. 1 on two separate Pokémon Showdown ladders, Gen 9 Doubles OU and Champions Doubles OU. Its rain-team climb began at 1000 Elo.
 
-AlphaPoké 研究模型权重固定时，智能体如何从实战中进步。我们用自研的 PokéHarness 为 ChampBot 接入记忆、计算工具和经过重放验证的修订，记录它从 1000 分起步、历经回撤，到 1948 分位居朱紫双打 OU 榜首的过程。模型全程零额外训练。
+AlphaPoké 研究模型权重固定时，智能体如何从实战中进步。自研 PokéHarness 为 ChampBot 提供记忆、计算工具与复验流程。它从朱紫双打 OU 的 1000 分起步，先后拿下朱紫双打 OU 和冠军双打 OU 两个天梯的第一。
 
 To our knowledge as of 5 December 2026, AlphaPoké is the first publicly reported project to reach No. 1 on Pokémon Showdown’s Gen 9 Doubles OU ladder using a frozen general-purpose language model and a battle harness alone, with zero task-specific training. ChampBot is its playing agent.
 据我们所知（截至 2026 年 12 月 5 日），AlphaPoké 是首个使用冻结的通用语言模型、仅改进对战程序，便登上 Pokémon Showdown 朱紫双打 OU 天梯第一的公开项目，全程零额外训练。
