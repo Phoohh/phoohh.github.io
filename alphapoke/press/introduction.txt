@@ -1,8 +1,8 @@
 AlphaPoké
 
-AlphaPoké trains the software around a language model using its own decisions, battle outcomes and replay tests. Its first testbed was competitive Pokémon, where it reached No. 1 on two doubles ladders.
+AlphaPoké plays competitive Pokémon with a language model. We train its decision harness on battle replays. On 5 December 2026 it reached No. 1 on two Pokémon Showdown doubles ladders.
 
-AlphaPoké 用实战记录训练决策框架。2026 年 12 月 5 日，它在 Pokémon Showdown 的两个双打赛制中登上积分榜首。
+AlphaPoké 用语言模型指挥宝可梦对战，通过实战复盘训练它的决策框架。2026 年 12 月 5 日，它在 Pokémon Showdown 的两个双打天梯登顶。
 
 We train AlphaPoké’s decision harness on its own matches. Each turn’s record pairs the model’s choice with the commands sent to the game and the outcome.
 我们用对局记录训练 AlphaPoké 的决策框架。模型选过的动作、程序实际发送的指令和公开赛果都按回合保存。

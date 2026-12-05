@@ -1,17 +1,16 @@
 AlphaPoké
-AlphaPoké
 
-AlphaPoké studies how agents can improve with a fixed language model. ChampBot reached No. 1 on two separate Pokémon Showdown ladders, Gen 9 Doubles OU and Champions Doubles OU. Its rain-team climb began at 1000 Elo.
+AlphaPoké plays competitive Pokémon with a language model. We train its decision harness on battle replays. On 5 December 2026 it reached No. 1 on two Pokémon Showdown doubles ladders.
 
-AlphaPoké 研究模型权重固定时，智能体如何从实战中进步。自研 PokéHarness 为 ChampBot 提供记忆、计算工具与复验流程。它从朱紫双打 OU 的 1000 分起步，先后拿下朱紫双打 OU 和冠军双打 OU 两个天梯的第一。
+AlphaPoké 用语言模型指挥宝可梦对战，通过实战复盘训练它的决策框架。2026 年 12 月 5 日，它在 Pokémon Showdown 的两个双打天梯登顶。
 
-To our knowledge as of 5 December 2026, AlphaPoké is the first publicly reported project to reach No. 1 on Pokémon Showdown’s Gen 9 Doubles OU ladder using a frozen general-purpose language model and a battle harness alone, with zero task-specific training. ChampBot is its playing agent.
-据我们所知（截至 2026 年 12 月 5 日），AlphaPoké 是首个使用冻结的通用语言模型、仅改进对战程序，便登上 Pokémon Showdown 朱紫双打 OU 天梯第一的公开项目，全程零额外训练。
-This saves training compute. After changing how ChampBot evaluates a switch, we can replay the original position to see how its choice changes. Each revision uses inference, rules tools and replay checks with the same model weights.
-省下的是训练算力。比如调整换人判断后，只需用原来的局面再测一次，就可以检查新规则怎样改变选招。整个改版过程无需重新训练模型，计算花在出招时的推理、规则工具和回放复验上。
+We train AlphaPoké’s decision harness on its own matches. Each turn’s record pairs the model’s choice with the commands sent to the game and the outcome.
+我们用对局记录训练 AlphaPoké 的决策框架。模型选过的动作、程序实际发送的指令和公开赛果都按回合保存。
+A rain-team build lost its plan on nine occasions. After revising how the sender saved a plan, we replayed all nine choices. The next turn received its plan each time.
+雨队有九次出招后丢失了整局计划。我们修订了保存计划的程序，用原来的九次选择重测，下一回合都读到了对应计划。
 
 https://phoohh.github.io/alphapoke/
 alphapoke.official@gmail.com
 
-ChampBot competes under the name QingChampBot. The standings images and scores come from the saved observations on 5 December 2026.
-ChampBot 的天梯账号名为 QingChampBot。榜单图与积分均来自 2026 年 12 月 5 日保存的记录。
+AlphaPoké competes under the name QingChampBot. The standings images and scores come from the saved observations on 5 December 2026.
+AlphaPoké 的天梯账号名为 QingChampBot。榜单图与积分均来自 2026 年 12 月 5 日保存的记录。
