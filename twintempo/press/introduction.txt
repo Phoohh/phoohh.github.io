@@ -6,8 +6,8 @@ AlphaPoké 用语言模型指挥宝可梦对战，通过实战复盘训练它的
 
 We train AlphaPoké’s decision harness on its own matches. Each turn’s record pairs the model’s choice with the commands sent to the game and the outcome.
 我们用对局记录训练 AlphaPoké 的决策框架。模型选过的动作、程序实际发送的指令和公开赛果都按回合保存。
-A rain-team build lost its plan on nine occasions. After revising how the sender saved a plan, we replayed all nine choices. The next turn received its plan each time.
-雨队有九次出招后丢失了整局计划。我们修订了保存计划的程序，用原来的九次选择重测，下一回合都读到了对应计划。
+The harness can return to a single decision. To see whether a previous encounter changes the opening options, we restore the leads and the actions available on that turn.
+框架可以直接重放一次选招。比如核查一段旧战报是否改变了首回合的候选打法，只需还原双方的首发和当时能选的动作。
 
 https://phoohh.github.io/alphapoke/
 alphapoke.official@gmail.com
