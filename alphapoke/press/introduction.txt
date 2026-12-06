@@ -1,11 +1,11 @@
 AlphaPoké
 
-A rain team in the morning, a sun team that evening. On 5 December 2026, AlphaPoké’s account QingChampBot led two Pokémon Showdown doubles ladders. We used its games to train its prompts and skills while the language model’s weights stayed fixed.
+A rain team in the morning, a sun team that evening. On 5 December 2026, AlphaPoké’s account QingChampBot led two Pokémon Showdown doubles ladders. We used recursive self-improvement (RSI) to train its prompts and skills on its own games while keeping the language model fixed.
 
-上午雨队，傍晚晴队。2026 年 12 月 5 日，AlphaPoké 的账号 QingChampBot 在 Pokémon Showdown 同日登顶两项双打天梯。我们用实战训练智能体的提示词和技能，底层语言模型的权重保持固定。
+上午雨队，傍晚晴队。2026 年 12 月 5 日，AlphaPoké 的账号 QingChampBot 在 Pokémon Showdown 同日登顶两项双打天梯。我们用递归自我改进（RSI）在实战中训练提示词和技能，底层语言模型的权重保持固定。
 
-We train AlphaPoké’s decision harness on its own matches. Each turn’s record pairs the model’s choice with the commands sent to the game and the outcome.
-我们用对局记录训练 AlphaPoké 的决策框架。模型选过的动作、程序实际发送的指令和公开赛果都按回合保存。
+AlphaPoké uses recursive self-improvement (RSI) to train its prompts, skills and scheduling code on its own matches. Each turn’s record pairs the model’s choice with the commands sent to the game and the outcome.
+AlphaPoké 通过递归自我改进（RSI）训练提示词、技能和调度程序。模型选过的动作、程序实际发送的指令和公开赛果都按回合保存。
 The harness can return to a single decision. To see whether a previous encounter changes the opening options, we restore the leads and the actions available on that turn.
 框架可以直接重放一次选招。比如核查一段旧战报是否改变了首回合的候选打法，只需还原双方的首发和当时能选的动作。
 
