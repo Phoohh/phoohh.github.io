@@ -1,8 +1,8 @@
 AlphaPoké
 
-We developed AlphaPoké to play competitive Pokémon. We use its battles to train the prompts and skills behind its decisions. On 5 December 2026 its account QingChampBot reached No. 1 on two Pokémon Showdown doubles ladders.
+A rain team in the morning, a sun team that evening. On 5 December 2026, AlphaPoké’s account QingChampBot led two Pokémon Showdown doubles ladders. We used its games to train its prompts and skills while the language model’s weights stayed fixed.
 
-AlphaPoké 是我们开发的宝可梦对战智能体。我们用它打过的比赛训练选招用的提示词和技能。2026 年 12 月 5 日，它的账号 QingChampBot 在 Pokémon Showdown 的两个双打天梯登顶。
+上午雨队，傍晚晴队。2026 年 12 月 5 日，AlphaPoké 的账号 QingChampBot 在 Pokémon Showdown 同日登顶两项双打天梯。我们用实战训练智能体的提示词和技能，底层语言模型的权重保持固定。
 
 We train AlphaPoké’s decision harness on its own matches. Each turn’s record pairs the model’s choice with the commands sent to the game and the outcome.
 我们用对局记录训练 AlphaPoké 的决策框架。模型选过的动作、程序实际发送的指令和公开赛果都按回合保存。
