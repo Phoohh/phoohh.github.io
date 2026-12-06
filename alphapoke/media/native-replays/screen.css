@@ -1,4 +1,4 @@
-*{box-sizing:border-box}
+.toolbar,.toolbar *,#outcome{box-sizing:border-box}
 :root{font:500 14px/1.3 system-ui,-apple-system,sans-serif;color:#252b30;background:#fffdf8;color-scheme:light}
 body{margin:0}
 #viewer{width:100%;overflow:hidden;position:relative}
@@ -7,6 +7,70 @@ body{margin:0}
 .battle{top:0;left:0;width:640px;height:360px;border:0}
 .battle .playbutton{display:none}
 .battle-log{display:none}
+
+/* Showdown animates these layers above the room's own backdrop. The terrain
+   texture can be opaque, while the weather layer also carries turn counts. */
+.battle .backdrop + .weather{
+  filter:opacity(.22);
+  background-color:transparent;
+}
+.battle .weather + .weather{background-color:transparent}
+
+/* The renderer measures HP against a 150px content box. Keep its native
+   width, animation and colour thresholds, and group the label with its bar. */
+.battle .statbar{
+  width:155px;
+  min-height:0;
+  padding:0;
+  font-family:system-ui,-apple-system,sans-serif;
+}
+.battle .statbar strong{
+  box-sizing:border-box;
+  width:155px;
+  min-height:16px;
+  margin:0;
+  padding:1px 39px 1px 5px;
+  color:#172529;
+  background:rgba(255,255,252,.94);
+  border-radius:4px 4px 0 0;
+  text-align:left;
+  text-shadow:none;
+  font-size:12px;
+  line-height:15px;
+  overflow-wrap:anywhere;
+}
+.battle .statbar strong img{vertical-align:middle}
+.battle .statbar .hpbar{
+  border-color:#6d7774;
+  border-radius:0 0 4px 4px;
+  background:#e4e9e4;
+}
+.battle .statbar .hpbar .prevhp{background:#c9d1ce}
+.battle .statbar .hptext{
+  inset:-17px 3px auto auto;
+  width:auto;
+  height:16px;
+  color:#213033;
+  background:transparent;
+  font:700 11px/16px system-ui,-apple-system,sans-serif;
+  font-variant-numeric:tabular-nums;
+  text-align:right;
+  text-shadow:none;
+}
+.battle .statbar .hptextborder{display:none}
+.battle .statbar .status{margin-top:3px;line-height:12px}
+/* The public collection is doubles. Anchor each pair inside the field and
+   leave the native vertical entry and exit animations on each Pokémon. */
+.battle .lstatbar.rightstatbar{left:215px!important;translate:0 5px}
+.battle .lstatbar.leftstatbar{left:378px!important;translate:0 -17px}
+.battle .rstatbar.leftstatbar{left:103px!important}
+.battle .rstatbar.rightstatbar{left:151px!important;translate:0 23px}
+@media(max-width:480px){
+  .battle .statbar strong{font-size:15.5px;line-height:18px;padding-right:48px}
+  .battle .statbar strong img[height="16"]{width:13px;height:13px}
+  .battle .statbar .hptext{font-size:14px;line-height:19px;height:19px;top:-20px}
+}
+
 .toolbar{display:flex;align-items:center;gap:clamp(3px,1.2vw,10px);padding:7px clamp(6px,2vw,16px);min-height:52px;background:#fffdf8;border-top:1px solid #dedcd6}
 button,select{min-height:36px;min-width:32px;border:0;color:inherit;background:transparent;border-radius:7px;font:inherit;cursor:pointer;padding:4px 6px}
 button:focus-visible,select:focus-visible{outline:2px solid #a6342a;outline-offset:0}
