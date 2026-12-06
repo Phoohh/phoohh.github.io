@@ -55,3 +55,8 @@ Source PNG SHA-256 67765e304fa030422abc88e4b1f5eae21cb558e9b6dc0f1a43656f0f1daf6
 indeedee.webp
 https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/other/official-artwork/876.png
 Source PNG SHA-256 55bdbe3c3f9651f79b885ed3e80b8840995d6479eea035cfcae45501cef97818
+
+Featured battles cover (dragonite-flight.webp). Dragonite uses Extreme Speed against Scizor on turn seven of the third featured game.
+Pokémon Dream World character art, distributed in the PokéAPI sprites catalogue. Source illustration rendered in its native aspect ratio.
+https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/other/dream-world/149.svg
+Source SVG SHA-256 e9368aa704db518b97ba3fbdbc4ba4cba9c7878553cfff88411514f1d6b65e8d
