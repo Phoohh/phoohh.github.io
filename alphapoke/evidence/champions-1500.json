@@ -1,0 +1,29 @@
+{
+  "account": "QingChampBot",
+  "formatId": "gen9championsdoublesou",
+  "observedAt": "2026-12-06T05:42:51.487Z",
+  "officialLadder": "https://pokemonshowdown.com/ladder/gen9championsdoublesou.json?includebots&prefix=",
+  "includesBots": true,
+  "usernameFilter": "",
+  "rank": 1,
+  "elo": 1504.2317550496323,
+  "displayElo": 1504,
+  "runnerUpElo": 1469.8059480906707,
+  "gxe": 79.4,
+  "glicko": "1755 ± 40",
+  "wins": 69,
+  "losses": 15,
+  "ties": 0,
+  "sourceSHA256": "82777aa0c9a68e25346873dd88d46b6c77232fe533f4b40abe55e05080f868d9",
+  "image": {
+    "file": "champions-doubles-1504.png",
+    "originalSHA256": "cbbec996b4d4014bb5b9bde943e6101031aa545ebb1dc781e72ae767ec58077e",
+    "cropPixels": {
+      "left": 14,
+      "top": 137,
+      "width": 414,
+      "height": 159
+    },
+    "cropSHA256": "8e5b3a7a820a42a572bbccff3dd63ead94a3b3320f5cdb5a7e8a1aedf6dc797e"
+  }
+}

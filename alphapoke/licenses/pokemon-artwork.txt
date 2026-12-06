@@ -41,3 +41,17 @@ public/media/native-replays/player/sprites/ani/pelipper.gif
 public/media/native-replays/player/sprites/ani-shiny/regidrago.gif
 public/media/native-replays/player/sprites/ani-shiny/chiyu.gif
 Credits and source notices are in /media/native-replays/NOTICE.txt.
+
+Research notebook portraits. Official artwork resized to 256 × 256 and encoded as static WebP (quality 88, alpha quality 100).
+raging-bolt.webp
+https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/other/official-artwork/1021.png
+Source PNG SHA-256 83c1e54856917a448462a5848c1d98073652b9b907b34ae8d2a61079bc2013bf
+kyurem.webp
+https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/other/official-artwork/646.png
+Source PNG SHA-256 419015e5cb6b62f703d9d4a390d918e262d4ee90a7225b5124058b1b8aea91a7
+scizor.webp
+https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/other/official-artwork/212.png
+Source PNG SHA-256 67765e304fa030422abc88e4b1f5eae21cb558e9b6dc0f1a43656f0f1daf6434
+indeedee.webp
+https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/other/official-artwork/876.png
+Source PNG SHA-256 55bdbe3c3f9651f79b885ed3e80b8840995d6479eea035cfcae45501cef97818

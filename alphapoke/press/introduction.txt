@@ -12,5 +12,5 @@ The harness can return to a single decision. To see whether a previous encounter
 https://phoohh.github.io/alphapoke/
 alphapoke.official@gmail.com
 
-AlphaPoké competes under the name QingChampBot. The standings images and scores come from the saved observations on 5 December 2026.
-AlphaPoké 的天梯账号名为 QingChampBot。榜单图与积分均来自 2026 年 12 月 5 日保存的记录。
+AlphaPoké competes under the name QingChampBot. The two titles were recorded on 5 December 2026. A separate Champions Doubles OU snapshot on 6 December shows QingChampBot first with 1504 Elo.
+AlphaPoké 的天梯账号名为 QingChampBot。两项登顶记录均来自 2026 年 12 月 5 日。12 月 6 日另存的冠军双打 OU 总榜显示，QingChampBot 以 1504 分列第一。
