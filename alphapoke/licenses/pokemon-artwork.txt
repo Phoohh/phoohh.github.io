@@ -34,3 +34,23 @@ Original AI-assisted editorial illustrations created for this website. The portr
 Form references: Gholdengo #1000, Ogerpon (Wellspring Mask) #10273, Whimsicott #547, Mega Charizard Y #10035.
 https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/other/official-artwork/10273.png
 https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/other/official-artwork/10035.png
+
+Regulation H doubles field illustration. Transparent edges trimmed for the field layout.
+archaludon #1018
+https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/other/official-artwork/1018.png
+Source PNG SHA-256 00dc356abdfec19f9dd9a687397d41740f1f32501c60f17c5ed7a225b73b44a8
+
+torkoal #324
+https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/other/official-artwork/324.png
+Source PNG SHA-256 74cd3c62884521ee44ca87e24c044cdac17a4cb5fb78b064a42fdfeaf087940f
+
+lilligant-hisui #10237
+https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/other/official-artwork/10237.png
+Source PNG SHA-256 68e6fed47dc7b096d743d97315d9e8e627a18f1b4504a35100c63b08ba03fe6f
+
+Interactive target study for turns 6 and 7 of the Comeback replay. The locally served WebP images use the first frame of each archived replay sprite, cropped to the artwork.
+public/media/native-replays/player/sprites/ani/chienpao.gif
+public/media/native-replays/player/sprites/ani/pelipper.gif
+public/media/native-replays/player/sprites/ani-shiny/regidrago.gif
+public/media/native-replays/player/sprites/ani-shiny/chiyu.gif
+Credits and source notices are in /media/native-replays/NOTICE.txt.
