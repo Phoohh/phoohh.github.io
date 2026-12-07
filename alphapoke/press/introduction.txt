@@ -7,8 +7,8 @@ AlphaPoké 没有微调模型权重，靠自我递归改进（RSI）训练提示
 
 AlphaPoké uses recursive self-improvement (RSI) to train its prompts, skills and scheduling code on its own matches. Each turn’s record pairs the model’s choice with the commands sent to the game and the outcome.
 AlphaPoké 通过自我递归改进（RSI）训练提示词、技能和调度程序。模型选过的动作、程序实际发送的指令和公开赛果都按回合保存。
-The harness can return to a single decision. To see whether a previous encounter changes the opening options, we restore the leads and the actions available on that turn.
-框架可以直接重放一次选招。比如核查一段旧战报是否改变了首回合的候选打法，只需还原双方的首发和当时能选的动作。
+AlphaPoké can replay a single decision. To test whether an earlier encounter changes its opening choices, it restores the leads and the moves available on that turn.
+AlphaPoké 可以直接重放一次选招。比如要检验一段旧战报是否改变了首回合的候选打法，它只需还原双方的首发和当时能选的动作。
 
 https://phoohh.github.io/alphapoke/
 alphapoke.official@gmail.com
