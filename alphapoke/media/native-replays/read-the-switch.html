@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; connect-src 'none'; media-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>AlphaPoké · 对局回放</title>
+<link rel="stylesheet" href="player/style/battle.css"><link rel="stylesheet" href="screen.css?v=2">
+</head><body>
+<main id="viewer" data-total="13" data-seed="21">
+  <div id="stage"><div id="field"><div class="battle"></div></div></div>
+  <div class="toolbar" aria-label="回放控制">
+    <button class="toggle" id="play" type="button" disabled>播放</button>
+    <button id="previous" type="button" aria-label="上一回合" disabled>‹</button>
+    <output id="current">赛前预览</output>
+    <button id="next" type="button" aria-label="下一回合" disabled>›</button>
+    <label class="jump"><span class="sr" id="jump-label">跳转回合</span><select id="jump" aria-labelledby="jump-label" disabled></select></label>
+    <button type="button" id="rate" aria-label="播放速度" disabled>1×</button>
+  </div>
+  <div id="outcome" role="status"></div>
+  <div class="battle-log" aria-hidden="true"></div>
+</main>
+<script type="text/plain" class="battle-log-data">|gametype|doubles
+|player|p1|Opponent|nate
+|player|p2|QingChampBot|101
+|gen|9
+|tier|[Gen 9 Champions] Doubles OU
+|rated|
+|rule|Endless Battle Clause: Forcing endless battles is banned
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|rule|OHKO Clause: OHKO moves are banned
+|rule|Evasion Moves Clause: Evasion moves are banned
+|rule|Gravity Sleep Clause: The combination of sleep-inducing moves with imperfect accuracy and Gravity or Gigantamax Orbeetle are banned
+|rule|Evasion Abilities Clause: Evasion abilities are banned
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Politoed, L50, M, shiny|
+|poke|p1|Hydreigon, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Incineroar, L50, F|
+|teampreview
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|turn|1
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p2a: Sneasler|Fake Out|p1b: Whimsicott
+|-damage|p1b: Whimsicott|78/100
+|move|p2b: Garchomp|Dragon Claw|p1a: Incineroar
+|-damage|p1a: Incineroar|72/100
+|cant|p1b: Whimsicott|flinch
+|upkeep
+|turn|2
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p1a: Incineroar|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|82/100
+|cant|p2a: Sneasler|flinch
+|upkeep
+|turn|3
+|move|p2b: Whimsicott|Encore|p1b: Whimsicott
+|-start|p1b: Whimsicott|Encore
+|move|p1b: Whimsicott|Protect||[still]
+|-fail|p1b: Whimsicott
+|move|p2a: Sneasler|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Incineroar
+|upkeep
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|turn|4
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Charizard|Heat Wave|p2a: Sneasler|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-resisted|p2b: Garchomp|1
+|-damage|p2b: Garchomp|59/100
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Garchomp
+|-damage|p1b: Garchomp|31/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-damage|p2a: Sneasler|70/100|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p2b: Garchomp|Dragon Claw|p1b: Garchomp
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|0 fnt
+|-damage|p2b: Garchomp|46/100|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|switch|p1b: Whimsicott|Whimsicott, L50, F|78/100
+|turn|6
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Charizard|Heat Wave|p2b: Charizard|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-resisted|p2b: Charizard|1
+|-damage|p2a: Incineroar|72/100
+|-damage|p2b: Charizard|61/100
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|switch|p1b: Politoed|Politoed, L50, M, shiny|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p2a: Incineroar|Fake Out|p1a: Charizard
+|-damage|p1a: Charizard|85/100
+|cant|p1a: Charizard|flinch
+|move|p2b: Charizard|Weather Ball|p1b: Politoed
+|-resisted|p1b: Politoed|1
+|-damage|p1b: Politoed|54/100
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|move|p1b: Politoed|Protect|p1b: Politoed
+|-singleturn|p1b: Politoed|Protect
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Charizard|Heat Wave|p2b: Charizard|[spread] p2a
+|-activate|p2b: Charizard|move: Protect
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|45/100
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|70/100|[from] item: Sitrus Berry
+|move|p2a: Incineroar|Roar|p1a: Charizard
+|drag|p1a: Hydreigon|Hydreigon, L50, F|100/100
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|9
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|move|p1a: Hydreigon|Draco Meteor|p2b: Whimsicott
+|-immune|p2b: Whimsicott
+|move|p1b: Politoed|Muddy Water|p2b: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2a: Incineroar|1
+|-resisted|p2b: Whimsicott|1
+|-damage|p2a: Incineroar|49/100
+|-damage|p2b: Whimsicott|89/100
+|-unboost|p2b: Whimsicott|accuracy|1
+|move|p2a: Incineroar|Throat Chop|p1b: Politoed
+|-damage|p1b: Politoed|23/100
+|-start|p1b: Politoed|Throat Chop|[silent]
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|10
+|move|p1a: Hydreigon|Protect|p1a: Hydreigon
+|-singleturn|p1a: Hydreigon|Protect
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: QingChampBot|move: Tailwind
+|move|p2a: Incineroar|Throat Chop|p1b: Politoed
+|-damage|p1b: Politoed|0 fnt
+|faint|p1b: Politoed
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|switch|p1b: Charizard|Charizard-Mega-Y, L50, F|85/100
+|turn|11
+|switch|p1a: Whimsicott|Whimsicott, L50, F|78/100
+|move|p2b: Whimsicott|Moonblast|p1a: Whimsicott
+|-damage|p1a: Whimsicott|23/100
+|move|p2a: Incineroar|Flare Blitz|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|-damage|p2a: Incineroar|44/100|[from] Recoil
+|move|p1b: Charizard|Heat Wave|p2a: Incineroar|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Incineroar|18/100
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|-weather|none
+|upkeep
+|switch|p1a: Hydreigon|Hydreigon, L50, F|100/100
+|switch|p2b: Garchomp|Garchomp, L50, M|46/100
+|turn|12
+|move|p1a: Hydreigon|Protect|p1a: Hydreigon
+|-singleturn|p1a: Hydreigon|Protect
+|move|p2b: Garchomp|Rock Slide|p1b: Charizard|[spread] p1b
+|-activate|p1a: Hydreigon|move: Protect
+|-supereffective|p1b: Charizard|2
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|move|p2a: Incineroar|Flare Blitz|p1a: Hydreigon
+|-activate|p1a: Hydreigon|move: Protect
+|upkeep
+|turn|13
+|-message|Opponent forfeited.
+|win|QingChampBot</script>
+<script>window.exports=window;window.Config={routes:{client:location.host,users:location.host},whitelist:[]};</script>
+<script src="player/js/lib/ps-polyfill.js"></script><script src="player/js/lib/jquery-1.11.0.min.js"></script>
+<script src="player/js/lib/html-sanitizer-minified.js"></script><script src="player/js/battle-sound.js"></script>
+<script src="player/js/battledata.js"></script><script>Dex.resourcePrefix=new URL('player/',document.baseURI).href;Dex.fxPrefix=new URL('player/fx/',document.baseURI).href;</script>
+<script src="player/data/pokedex-mini.js"></script><script src="player/data/pokedex-mini-bw.js"></script>
+<script src="player/data/graphics.js"></script><script src="player/data/pokedex.js"></script>
+<script src="player/data/moves.js"></script><script src="player/data/items.js"></script><script src="player/data/abilities.js"></script>
+<script src="player/js/battle-tooltips.js"></script><script src="player/js/battle.js"></script>
+<script src="viewer.js"></script>
+</body></html>

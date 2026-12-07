@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; connect-src 'none'; media-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>AlphaPoké · 对局回放</title>
+<link rel="stylesheet" href="player/style/battle.css"><link rel="stylesheet" href="screen.css?v=2">
+</head><body>
+<main id="viewer" data-total="13" data-seed="35">
+  <div id="stage"><div id="field"><div class="battle"></div></div></div>
+  <div class="toolbar" aria-label="回放控制">
+    <button class="toggle" id="play" type="button" disabled>播放</button>
+    <button id="previous" type="button" aria-label="上一回合" disabled>‹</button>
+    <output id="current">赛前预览</output>
+    <button id="next" type="button" aria-label="下一回合" disabled>›</button>
+    <label class="jump"><span class="sr" id="jump-label">跳转回合</span><select id="jump" aria-labelledby="jump-label" disabled></select></label>
+    <button type="button" id="rate" aria-label="播放速度" disabled>1×</button>
+  </div>
+  <div id="outcome" role="status"></div>
+  <div class="battle-log" aria-hidden="true"></div>
+</main>
+<script type="text/plain" class="battle-log-data">|gametype|doubles
+|player|p1|Opponent|nate
+|player|p2|QingChampBot|101
+|gen|9
+|tier|[Gen 9] Doubles OU
+|rated|
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Endless Battle Clause: Forcing endless battles is banned
+|rule|Species Clause: Limit one of each Pokemon
+|rule|OHKO Clause: OHKO moves are banned
+|rule|Evasion Moves Clause: Evasion moves are banned
+|rule|Gravity Sleep Clause: The combination of sleep-inducing moves with imperfect accuracy and Gravity or Gigantamax Orbeetle are banned
+|rule|Evasion Abilities Clause: Evasion abilities are banned
+|clearpoke
+|poke|p1|Flamigo, F|
+|poke|p1|Coalossal, M|
+|poke|p1|Iron Bundle|
+|poke|p1|Farigiraf, F|
+|poke|p1|Blastoise, M|
+|poke|p1|Latios, M|
+|poke|p2|Dragonite, F|
+|poke|p2|Chien-Pao|
+|poke|p2|Scizor, F|
+|poke|p2|Landorus, M|
+|poke|p2|Raging Bolt|
+|poke|p2|Pelipper, F|
+|teampreview
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Iron Bundle|Iron Bundle, shiny|100/100
+|switch|p1b: Coalossal|Coalossal, M, shiny|100/100
+|switch|p2a: Pelipper|Pelipper, F|100/100
+|switch|p2b: Raging Bolt|Raging Bolt|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|-enditem|p1a: Iron Bundle|Booster Energy
+|-activate|p1a: Iron Bundle|ability: Quark Drive|[fromitem]
+|-start|p1a: Iron Bundle|quarkdrivespe
+|turn|1
+|-terastallize|p1a: Iron Bundle|Ghost
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p2b: Raging Bolt|Thunderclap|p1a: Iron Bundle
+|-damage|p1a: Iron Bundle|26/100
+|move|p1a: Iron Bundle|Flip Turn|p1b: Coalossal
+|-supereffective|p1b: Coalossal
+|-damage|p1b: Coalossal|47/100
+|-ability|p1b: Coalossal|Steam Engine|boost
+|-boost|p1b: Coalossal|spe|6
+|-enditem|p1b: Coalossal|Weakness Policy
+|-boost|p1b: Coalossal|atk|2|[from] item: Weakness Policy
+|-boost|p1b: Coalossal|spa|2|[from] item: Weakness Policy
+|-end|p1a: Iron Bundle|Quark Drive|[silent]
+|switch|p1a: Flamigo|Flamigo, F, shiny|100/100|[from] Flip Turn
+|-copyboost|p1a: Flamigo|p1b: Coalossal|[from] ability: Costar
+|move|p1b: Coalossal|Rock Slide|p2b: Raging Bolt|[spread] 
+|-activate|p2a: Pelipper|move: Wide Guard
+|-activate|p2b: Raging Bolt|move: Wide Guard
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|-terastallize|p2b: Raging Bolt|Electric
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p2b: Raging Bolt|Thunderclap|p1a: Flamigo
+|-supereffective|p1a: Flamigo
+|-enditem|p1a: Flamigo|Focus Sash
+|-damage|p1a: Flamigo|1/100
+|move|p1a: Flamigo|Close Combat|p2b: Raging Bolt
+|-damage|p2b: Raging Bolt|0 fnt
+|-unboost|p1a: Flamigo|def|1
+|-unboost|p1a: Flamigo|spd|1
+|faint|p2b: Raging Bolt
+|-end|p2b: Raging Bolt|Protosynthesis|[silent]
+|move|p1b: Coalossal|Rock Slide|p2a: Pelipper
+|-activate|p2a: Pelipper|move: Wide Guard
+|-weather|RainDance|[upkeep]
+|upkeep
+|switch|p2b: Dragonite|Dragonite, F|100/100
+|turn|3
+|move|p1a: Flamigo|Protect|p1a: Flamigo
+|-singleturn|p1a: Flamigo|Protect
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p2b: Dragonite|Extreme Speed|p1a: Flamigo
+|-activate|p1a: Flamigo|move: Protect
+|move|p1b: Coalossal|Rock Slide|p2a: Pelipper|[spread] 
+|-activate|p2a: Pelipper|move: Wide Guard
+|-activate|p2b: Dragonite|move: Wide Guard
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p2b: Dragonite|Extreme Speed|p1a: Flamigo
+|-damage|p1a: Flamigo|0 fnt
+|faint|p1a: Flamigo
+|move|p1b: Coalossal|Rock Slide|p2a: Pelipper|[spread] 
+|-activate|p2a: Pelipper|move: Wide Guard
+|-activate|p2b: Dragonite|move: Wide Guard
+|-weather|RainDance|[upkeep]
+|upkeep
+|switch|p1a: Latios|Latios, M, shiny|100/100
+|turn|5
+|move|p2b: Dragonite|Extreme Speed|p1a: Latios
+|-damage|p1a: Latios|59/100
+|move|p1b: Coalossal|Heat Crash|p2b: Dragonite
+|-resisted|p2b: Dragonite
+|-damage|p2b: Dragonite|93/100
+|move|p1a: Latios|Psych Up|p1b: Coalossal
+|-copyboost|p1a: Latios|p1b: Coalossal|[from] move: Psych Up
+|move|p2a: Pelipper|Weather Ball|p1b: Coalossal
+|-supereffective|p1b: Coalossal
+|-damage|p1b: Coalossal|0 fnt
+|faint|p1b: Coalossal
+|-weather|none
+|upkeep
+|switch|p1b: Blastoise|Blastoise, M, shiny|100/100
+|turn|6
+|move|p2b: Dragonite|Extreme Speed|p1a: Latios
+|-damage|p1a: Latios|13/100
+|move|p1a: Latios|Stored Power|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p1b: Blastoise|Shell Smash|p1b: Blastoise
+|-unboost|p1b: Blastoise|def|1
+|-unboost|p1b: Blastoise|spd|1
+|-boost|p1b: Blastoise|atk|2
+|-boost|p1b: Blastoise|spa|2
+|-boost|p1b: Blastoise|spe|2
+|-enditem|p1b: Blastoise|White Herb
+|-clearnegativeboost|p1b: Blastoise|[silent]
+|move|p2a: Pelipper|Hurricane|p1a: Latios|[miss]
+|-miss|p2a: Pelipper|p1a: Latios
+|upkeep
+|switch|p2b: Scizor|Scizor, F|100/100
+|turn|7
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p2b: Scizor|Bullet Punch|p1a: Latios
+|-crit|p1a: Latios
+|-damage|p1a: Latios|0 fnt
+|faint|p1a: Latios
+|move|p1b: Blastoise|Surf|p2a: Pelipper|[spread] 
+|-activate|p2a: Pelipper|move: Wide Guard
+|-activate|p2b: Scizor|move: Wide Guard
+|upkeep
+|switch|p1a: Farigiraf|Farigiraf, F, shiny|100/100
+|turn|8
+|switch|p2b: Chien-Pao|Chien-Pao|100/100
+|-ability|p2b: Chien-Pao|Sword of Ruin
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p1b: Blastoise|Ice Beam|p2b: Chien-Pao
+|-resisted|p2b: Chien-Pao
+|-damage|p2b: Chien-Pao|60/100
+|move|p1a: Farigiraf|Psych Up|p1b: Blastoise
+|-copyboost|p1a: Farigiraf|p1b: Blastoise|[from] move: Psych Up
+|upkeep
+|turn|9
+|move|p2b: Chien-Pao|Throat Chop|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|move|p1b: Blastoise|Aura Sphere|p2b: Chien-Pao
+|-supereffective|p2b: Chien-Pao
+|-damage|p2b: Chien-Pao|0 fnt
+|faint|p2b: Chien-Pao
+|move|p2a: Pelipper|Hurricane|p1b: Blastoise
+|-damage|p1b: Blastoise|70/100
+|upkeep
+|switch|p2b: Scizor|Scizor, F|100/100
+|switch|p1a: Iron Bundle|Iron Bundle, shiny, tera:Ghost|26/100
+|turn|10
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p2b: Scizor|Bullet Punch|p1a: Iron Bundle
+|-damage|p1a: Iron Bundle|0 fnt
+|faint|p1a: Iron Bundle
+|-end|p1a: Iron Bundle|Quark Drive|[silent]
+|move|p1b: Blastoise|Surf|p2a: Pelipper|[spread] 
+|-activate|p2a: Pelipper|move: Wide Guard
+|-activate|p2b: Scizor|move: Wide Guard
+|upkeep
+|turn|11
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p2b: Scizor|Bullet Punch|p1b: Blastoise
+|-resisted|p1b: Blastoise
+|-damage|p1b: Blastoise|45/100
+|move|p1b: Blastoise|Aura Sphere|p2b: Scizor
+|-crit|p2b: Scizor
+|-damage|p2b: Scizor|6/100
+|upkeep
+|turn|12
+|move|p2b: Scizor|Bullet Punch|p1b: Blastoise
+|-resisted|p1b: Blastoise
+|-damage|p1b: Blastoise|20/100
+|move|p1b: Blastoise|Aura Sphere|p2b: Scizor
+|-damage|p2b: Scizor|0 fnt
+|faint|p2b: Scizor
+|move|p2a: Pelipper|Hurricane|p1b: Blastoise|[miss]
+|-miss|p2a: Pelipper|p1b: Blastoise
+|upkeep
+|switch|p2b: Landorus|Landorus, M|100/100
+|turn|13
+|move|p2b: Landorus|Protect|p2b: Landorus
+|-singleturn|p2b: Landorus|Protect
+|move|p1b: Blastoise|Ice Beam|p2b: Landorus
+|-activate|p2b: Landorus|move: Protect
+|move|p2a: Pelipper|Hurricane|p1b: Blastoise
+|-damage|p1b: Blastoise|0 fnt
+|faint|p1b: Blastoise
+|win|QingChampBot</script>
+<script>window.exports=window;window.Config={routes:{client:location.host,users:location.host},whitelist:[]};</script>
+<script src="player/js/lib/ps-polyfill.js"></script><script src="player/js/lib/jquery-1.11.0.min.js"></script>
+<script src="player/js/lib/html-sanitizer-minified.js"></script><script src="player/js/battle-sound.js"></script>
+<script src="player/js/battledata.js"></script><script>Dex.resourcePrefix=new URL('player/',document.baseURI).href;Dex.fxPrefix=new URL('player/fx/',document.baseURI).href;</script>
+<script src="player/data/pokedex-mini.js"></script><script src="player/data/pokedex-mini-bw.js"></script>
+<script src="player/data/graphics.js"></script><script src="player/data/pokedex.js"></script>
+<script src="player/data/moves.js"></script><script src="player/data/items.js"></script><script src="player/data/abilities.js"></script>
+<script src="player/js/battle-tooltips.js"></script><script src="player/js/battle.js"></script>
+<script src="viewer.js"></script>
+</body></html>

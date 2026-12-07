@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; connect-src 'none'; media-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>AlphaPoké · 对局回放</title>
+<link rel="stylesheet" href="player/style/battle.css"><link rel="stylesheet" href="screen.css?v=2">
+</head><body>
+<main id="viewer" data-total="22" data-seed="35">
+  <div id="stage"><div id="field"><div class="battle"></div></div></div>
+  <div class="toolbar" aria-label="回放控制">
+    <button class="toggle" id="play" type="button" disabled>播放</button>
+    <button id="previous" type="button" aria-label="上一回合" disabled>‹</button>
+    <output id="current">赛前预览</output>
+    <button id="next" type="button" aria-label="下一回合" disabled>›</button>
+    <label class="jump"><span class="sr" id="jump-label">跳转回合</span><select id="jump" aria-labelledby="jump-label" disabled></select></label>
+    <button type="button" id="rate" aria-label="播放速度" disabled>1×</button>
+  </div>
+  <div id="outcome" role="status"></div>
+  <div class="battle-log" aria-hidden="true"></div>
+</main>
+<script type="text/plain" class="battle-log-data">|gametype|doubles
+|player|p1|Opponent|nate
+|player|p2|QingChampBot|101
+|gen|9
+|tier|[Gen 9] Doubles OU
+|rated|
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Endless Battle Clause: Forcing endless battles is banned
+|rule|Species Clause: Limit one of each Pokemon
+|rule|OHKO Clause: OHKO moves are banned
+|rule|Evasion Moves Clause: Evasion moves are banned
+|rule|Gravity Sleep Clause: The combination of sleep-inducing moves with imperfect accuracy and Gravity or Gigantamax Orbeetle are banned
+|rule|Evasion Abilities Clause: Evasion abilities are banned
+|clearpoke
+|poke|p1|Lucario, M|
+|poke|p1|Sylveon, F|
+|poke|p1|Rotom-Wash|
+|poke|p1|Whimsicott, F|
+|poke|p1|Dragonite, F|
+|poke|p1|Pikachu, M|
+|poke|p2|Dragonite, F|
+|poke|p2|Chien-Pao|
+|poke|p2|Scizor, M|
+|poke|p2|Landorus, M|
+|poke|p2|Raging Bolt|
+|poke|p2|Pelipper, F|
+|teampreview
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Pikachu|Pikachu, M|100/100
+|switch|p1b: Whimsicott|Whimsicott, F|100/100
+|switch|p2a: Landorus|Landorus, M|100/100
+|switch|p2b: Scizor|Scizor, M|100/100
+|turn|1
+|move|p1a: Pikachu|Fake Out|p2b: Scizor
+|-resisted|p2b: Scizor
+|-damage|p2b: Scizor|92/100
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|cant|p2b: Scizor|flinch
+|move|p2a: Landorus|Earth Power|p1a: Pikachu
+|-supereffective|p1a: Pikachu
+|-crit|p1a: Pikachu
+|-damage|p1a: Pikachu|0 fnt
+|faint|p1a: Pikachu
+|upkeep
+|switch|p1a: Lucario|Lucario, M|100/100
+|turn|2
+|-terastallize|p1a: Lucario|Ground
+|move|p2b: Scizor|Bullet Punch|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|move|p1b: Whimsicott|Beat Up|p1a: Lucario
+|-damage|p1a: Lucario|96/100
+|-ability|p1a: Lucario|Justified|boost
+|-boost|p1a: Lucario|atk|1
+|-damage|p1a: Lucario|93/100
+|-ability|p1a: Lucario|Justified|boost
+|-boost|p1a: Lucario|atk|1
+|-damage|p1a: Lucario|90/100
+|-ability|p1a: Lucario|Justified|boost
+|-boost|p1a: Lucario|atk|1
+|-damage|p1a: Lucario|87/100
+|-ability|p1a: Lucario|Justified|boost
+|-boost|p1a: Lucario|atk|1
+|-damage|p1a: Lucario|82/100
+|-ability|p1a: Lucario|Justified|boost
+|-boost|p1a: Lucario|atk|1
+|-hitcount|p1a: Lucario|5
+|move|p1a: Lucario|Ice Punch|p2a: Landorus
+|-supereffective|p2a: Landorus
+|-damage|p2a: Landorus|0 fnt
+|faint|p2a: Landorus
+|upkeep
+|switch|p2a: Pelipper|Pelipper, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|3
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Scizor|Bullet Punch|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|move|p1a: Lucario|Ice Punch|p2a: Pelipper
+|-damage|p2a: Pelipper|38/100
+|-enditem|p2a: Pelipper|Sitrus Berry|[eat]
+|-heal|p2a: Pelipper|63/100|[from] item: Sitrus Berry
+|move|p2a: Pelipper|Weather Ball|p1a: Lucario
+|-supereffective|p1a: Lucario
+|-damage|p1a: Lucario|0 fnt
+|faint|p1a: Lucario
+|-weather|RainDance|[upkeep]
+|upkeep
+|switch|p1a: Dragonite|Dragonite, F|100/100
+|turn|4
+|switch|p1b: Rotom-Wash|Rotom-Wash|100/100
+|move|p2b: Scizor|Bullet Punch|p1b: Rotom-Wash
+|-resisted|p1b: Rotom-Wash
+|-damage|p1b: Rotom-Wash|87/100
+|move|p1a: Dragonite|Dragon Dance|p1a: Dragonite
+|-boost|p1a: Dragonite|atk|1
+|-boost|p1a: Dragonite|spe|1
+|move|p2a: Pelipper|Hurricane|p1a: Dragonite
+|-damage|p1a: Dragonite|81/100
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Rotom-Wash|94/100|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|switch|p2a: Raging Bolt|Raging Bolt|100/100
+|move|p2b: Scizor|Bullet Punch|p1a: Dragonite
+|-damage|p1a: Dragonite|21/100
+|move|p1a: Dragonite|Outrage|p2a: Raging Bolt
+|-supereffective|p2a: Raging Bolt
+|-crit|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|0 fnt
+|faint|p2a: Raging Bolt
+|-end|p2a: Raging Bolt|Protosynthesis|[silent]
+|-damage|p1a: Dragonite|11/100|[from] item: Life Orb
+|move|p1b: Rotom-Wash|Will-O-Wisp|p2b: Scizor
+|-status|p2b: Scizor|brn
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Rotom-Wash|99/100|[from] item: Leftovers
+|-damage|p2b: Scizor|86/100 brn|[from] brn
+|upkeep
+|switch|p2a: Pelipper|Pelipper, F|63/100
+|turn|6
+|move|p2a: Pelipper|Protect|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Protect
+|move|p2b: Scizor|Bullet Punch|p1a: Dragonite
+|-crit|p1a: Dragonite
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|move|p1b: Rotom-Wash|Volt Switch|p2a: Pelipper
+|-activate|p2a: Pelipper|move: Protect
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Rotom-Wash|100/100|[from] item: Leftovers
+|-damage|p2b: Scizor|80/100 brn|[from] brn
+|upkeep
+|switch|p1a: Sylveon|Sylveon, F|100/100
+|turn|7
+|-terastallize|p2a: Pelipper|Grass
+|move|p1a: Sylveon|Protect|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Protect
+|move|p2b: Scizor|Bullet Punch|p1a: Sylveon
+|-activate|p1a: Sylveon|move: Protect
+|move|p1b: Rotom-Wash|Volt Switch|p2a: Pelipper
+|-resisted|p2a: Pelipper
+|-damage|p2a: Pelipper|46/100
+|switch|p1b: Whimsicott|Whimsicott, F|1/100|[from] Volt Switch
+|move|p2a: Pelipper|Weather Ball|p1a: Sylveon
+|-activate|p1a: Sylveon|move: Protect
+|-weather|none
+|-damage|p2b: Scizor|73/100 brn|[from] brn
+|upkeep
+|turn|8
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Scizor|Bullet Punch|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|move|p1a: Sylveon|Calm Mind|p1a: Sylveon
+|-boost|p1a: Sylveon|spa|1
+|-boost|p1a: Sylveon|spd|1
+|-damage|p2b: Scizor|67/100 brn|[from] brn
+|upkeep
+|switch|p1b: Rotom-Wash|Rotom-Wash|100/100
+|turn|9
+|move|p1a: Sylveon|Protect|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Protect
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p2b: Scizor|Bullet Punch|p1a: Sylveon
+|-activate|p1a: Sylveon|move: Protect
+|move|p1b: Rotom-Wash|Hydro Pump|p2b: Scizor
+|-damage|p2b: Scizor|11/100 brn
+|-damage|p2b: Scizor|5/100 brn|[from] brn
+|upkeep
+|turn|10
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p2b: Scizor|Bullet Punch|p1a: Sylveon
+|-supereffective|p1a: Sylveon
+|-damage|p1a: Sylveon|38/100
+|move|p1b: Rotom-Wash|Hydro Pump|p2b: Scizor
+|-damage|p2b: Scizor|0 fnt
+|faint|p2b: Scizor
+|move|p1a: Sylveon|Wish|p1a: Sylveon
+|-heal|p1a: Sylveon|44/100|[from] item: Leftovers
+|upkeep
+|switch|p2b: Dragonite|Dragonite, F|100/100
+|turn|11
+|move|p1a: Sylveon|Protect|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Protect
+|move|p2b: Dragonite|Extreme Speed|p1b: Rotom-Wash
+|-damage|p1b: Rotom-Wash|58/100
+|move|p1b: Rotom-Wash|Will-O-Wisp|p2b: Dragonite
+|-status|p2b: Dragonite|brn
+|move|p2a: Pelipper|Weather Ball|p1b: Rotom-Wash
+|-damage|p1b: Rotom-Wash|49/100
+|-heal|p1a: Sylveon|94/100|[from] move: Wish|[wisher] Sylveon
+|-heal|p1b: Rotom-Wash|55/100|[from] item: Leftovers
+|-heal|p1a: Sylveon|99/100|[from] item: Leftovers
+|-damage|p2b: Dragonite|94/100 brn|[from] brn
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|12
+|move|p1b: Rotom-Wash|Helping Hand|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Helping Hand|[of] p1b: Rotom-Wash
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p2b: Dragonite|Extreme Speed|p1b: Rotom-Wash
+|-damage|p1b: Rotom-Wash|32/100
+|move|p1a: Sylveon|Hyper Voice|p2b: Dragonite|[spread] 
+|-activate|p2a: Pelipper|move: Wide Guard
+|-activate|p2b: Dragonite|move: Wide Guard
+|-heal|p1b: Rotom-Wash|39/100|[from] item: Leftovers
+|-heal|p1a: Sylveon|100/100|[from] item: Leftovers
+|-damage|p2b: Dragonite|88/100 brn|[from] brn
+|upkeep
+|turn|13
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p2b: Dragonite|Extreme Speed|p1b: Rotom-Wash
+|-damage|p1b: Rotom-Wash|15/100
+|move|p1b: Rotom-Wash|Volt Switch|p2b: Dragonite
+|-damage|p2b: Dragonite|65/100 brn
+|move|p1a: Sylveon|Calm Mind|p1a: Sylveon
+|-boost|p1a: Sylveon|spa|1
+|-boost|p1a: Sylveon|spd|1
+|-heal|p1b: Rotom-Wash|21/100|[from] item: Leftovers
+|-damage|p2b: Dragonite|59/100 brn|[from] brn
+|upkeep
+|turn|14
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p2b: Dragonite|Extreme Speed|p1b: Rotom-Wash
+|-damage|p1b: Rotom-Wash|0 fnt
+|faint|p1b: Rotom-Wash
+|move|p1a: Sylveon|Calm Mind|p1a: Sylveon
+|-boost|p1a: Sylveon|spa|1
+|-boost|p1a: Sylveon|spd|1
+|-damage|p2b: Dragonite|53/100 brn|[from] brn
+|upkeep
+|turn|15
+|switch|p2b: Chien-Pao|Chien-Pao|100/100
+|-ability|p2b: Chien-Pao|Sword of Ruin
+|move|p1a: Sylveon|Protect|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Protect
+|move|p2a: Pelipper|Wide Guard||[still]
+|-fail|p2a: Pelipper
+|upkeep
+|turn|16
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p2b: Chien-Pao|Ice Spinner|p1a: Sylveon
+|-damage|p1a: Sylveon|38/100
+|move|p1a: Sylveon|Wish|p1a: Sylveon
+|-heal|p1a: Sylveon|44/100|[from] item: Leftovers
+|upkeep
+|turn|17
+|move|p1a: Sylveon|Protect|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Protect
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p2b: Chien-Pao|Ice Spinner|p1a: Sylveon
+|-activate|p1a: Sylveon|move: Protect
+|-heal|p1a: Sylveon|94/100|[from] move: Wish|[wisher] Sylveon
+|-heal|p1a: Sylveon|99/100|[from] item: Leftovers
+|upkeep
+|turn|18
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p2b: Chien-Pao|Ice Spinner|p1a: Sylveon
+|-damage|p1a: Sylveon|42/100
+|move|p1a: Sylveon|Wish|p1a: Sylveon
+|-heal|p1a: Sylveon|48/100|[from] item: Leftovers
+|upkeep
+|turn|19
+|switch|p2a: Dragonite|Dragonite, F|53/100 brn
+|move|p1a: Sylveon|Protect|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Protect
+|move|p2b: Chien-Pao|Ice Spinner|p1a: Sylveon
+|-activate|p1a: Sylveon|move: Protect
+|-heal|p1a: Sylveon|98/100|[from] move: Wish|[wisher] Sylveon
+|-heal|p1a: Sylveon|100/100|[from] item: Leftovers
+|-damage|p2a: Dragonite|47/100 brn|[from] brn
+|upkeep
+|turn|20
+|move|p2a: Dragonite|Extreme Speed|p1a: Sylveon
+|-damage|p1a: Sylveon|64/100
+|move|p2b: Chien-Pao|Ice Spinner|p1a: Sylveon
+|-damage|p1a: Sylveon|8/100
+|move|p1a: Sylveon|Hyper Voice|p2a: Dragonite|[spread] p2a,p2b
+|-supereffective|p2a: Dragonite
+|-supereffective|p2b: Chien-Pao
+|-damage|p2a: Dragonite|0 fnt
+|-enditem|p2b: Chien-Pao|Focus Sash
+|-damage|p2b: Chien-Pao|1/100
+|faint|p2a: Dragonite
+|-heal|p1a: Sylveon|14/100|[from] item: Leftovers
+|upkeep
+|switch|p2a: Pelipper|Pelipper, F, tera:Grass|46/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|21
+|move|p1a: Sylveon|Protect|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Protect
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p2b: Chien-Pao|Ice Spinner|p1a: Sylveon
+|-activate|p1a: Sylveon|move: Protect
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Sylveon|20/100|[from] item: Leftovers
+|upkeep
+|turn|22
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p2b: Chien-Pao|Ice Spinner|p1a: Sylveon
+|-damage|p1a: Sylveon|0 fnt
+|faint|p1a: Sylveon
+|win|QingChampBot</script>
+<script>window.exports=window;window.Config={routes:{client:location.host,users:location.host},whitelist:[]};</script>
+<script src="player/js/lib/ps-polyfill.js"></script><script src="player/js/lib/jquery-1.11.0.min.js"></script>
+<script src="player/js/lib/html-sanitizer-minified.js"></script><script src="player/js/battle-sound.js"></script>
+<script src="player/js/battledata.js"></script><script>Dex.resourcePrefix=new URL('player/',document.baseURI).href;Dex.fxPrefix=new URL('player/fx/',document.baseURI).href;</script>
+<script src="player/data/pokedex-mini.js"></script><script src="player/data/pokedex-mini-bw.js"></script>
+<script src="player/data/graphics.js"></script><script src="player/data/pokedex.js"></script>
+<script src="player/data/moves.js"></script><script src="player/data/items.js"></script><script src="player/data/abilities.js"></script>
+<script src="player/js/battle-tooltips.js"></script><script src="player/js/battle.js"></script>
+<script src="viewer.js"></script>
+</body></html>
