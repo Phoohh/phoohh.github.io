@@ -1,16 +1,17 @@
-AlphaPoké
+AlphaPoké: A Recursively Self-Improving Agent for Competitive Pokémon
+AlphaPoké：基于自我递归改进的宝可梦对战智能体
 
-AlphaPoké plays competitive Pokémon with a language model. We train its decision harness on battle replays. On 5 December 2026 it reached No. 1 on two Pokémon Showdown doubles ladders.
+AlphaPoké reached No. 1 on two Pokémon Showdown doubles ladders on 5 December 2026. Follow the climb, replay its decisions and see how it used its own games to revise the harness around a fixed GPT-6.2 Sol model.
 
-AlphaPoké 用语言模型指挥宝可梦对战，通过实战复盘训练它的决策框架。2026 年 12 月 5 日，它在 Pokémon Showdown 的两个双打天梯登顶。
+2026 年 12 月 5 日，AlphaPoké 同日登顶 Pokémon Showdown 朱紫双打 OU 与冠军双打 OU。通过榜单和逐回合录像，看它如何用实战记录修订提示词和工具，再让权重固定的 GPT-6.2 Sol 回到原局面重新选招。
 
-We train AlphaPoké’s decision harness on its own matches. Each turn’s record pairs the model’s choice with the commands sent to the game and the outcome.
-我们用对局记录训练 AlphaPoké 的决策框架。模型选过的动作、程序实际发送的指令和公开赛果都按回合保存。
-The harness can return to a single decision. To see whether a previous encounter changes the opening options, we restore the leads and the actions available on that turn.
-框架可以直接重放一次选招。比如核查一段旧战报是否改变了首回合的候选打法，只需还原双方的首发和当时能选的动作。
+AlphaPoké uses recursive self-improvement (RSI) to train its prompts, skills and scheduling code on its own matches. Each turn’s record pairs the model’s choice with the commands sent to the game and the outcome.
+AlphaPoké 通过自我递归改进（RSI）训练提示词、技能和调度程序。模型选过的动作、程序实际发送的指令和公开赛果都按回合保存。
+AlphaPoké can replay a single decision. To test whether an earlier encounter changes its opening choices, it restores the leads and the moves available on that turn.
+AlphaPoké 可以直接重放一次选招。比如要检验一段旧战报是否改变了首回合的候选打法，它只需还原双方的首发和当时能选的动作。
 
 https://phoohh.github.io/alphapoke/
 alphapoke.official@gmail.com
 
-AlphaPoké competes under the name QingChampBot. The standings images and scores come from the saved observations on 5 December 2026.
-AlphaPoké 的天梯账号名为 QingChampBot。榜单图与积分均来自 2026 年 12 月 5 日保存的记录。
+AlphaPoké competes under the name QingChampBot. The two titles were recorded on 5 December 2026. A separate Champions Doubles OU snapshot on 6 December shows QingChampBot first with 1504 Elo.
+AlphaPoké 的天梯账号名为 QingChampBot。两项登顶记录均来自 2026 年 12 月 5 日。12 月 6 日另存的冠军双打 OU 总榜显示，QingChampBot 以 1504 分列第一。
