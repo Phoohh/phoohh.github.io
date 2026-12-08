@@ -1,0 +1,61 @@
+{
+  "format": "gen9doublesou",
+  "archivedRainTeamGames": 437,
+  "sameOpponent": true,
+  "sharedPreviewSpecies": 6,
+  "meetings": [
+    {
+      "game": 25,
+      "result": "loss",
+      "highlightTurn": 2,
+      "turn2": {
+        "switchedOut": "Kyurem",
+        "switchedIn": "Indeedee",
+        "gender": "M",
+        "ability": "Psychic Surge",
+        "field": "Psychic Terrain",
+        "blockedMove": "Bullet Punch",
+        "blockedMoveUser": "Scizor"
+      }
+    },
+    {
+      "game": 47,
+      "result": "loss",
+      "highlightTurn": 1,
+      "turn1": {
+        "switchedOut": "Kyurem",
+        "switchedIn": "Indeedee",
+        "gender": "M",
+        "ability": "Psychic Surge",
+        "field": "Psychic Terrain",
+        "blockedMove": "Bullet Punch",
+        "knockout": { "user": "Chi-Yu", "move": "Heat Wave", "target": "Scizor" }
+      }
+    },
+    {
+      "game": 368,
+      "result": "win",
+      "highlightTurn": 2,
+      "turnsPlayed": 15,
+      "turn1": {
+        "inputRecalled": { "switchedOut": "Kyurem", "switchedIn": "Indeedee", "blockedMove": "Bullet Punch" },
+        "modelCompared": [{ "stayedIn": "Kyurem" }, { "switchedIn": "Indeedee" }],
+        "stayedIn": "Kyurem",
+        "targetHpPercentAfterBulletPunch": 15,
+        "knockout": { "user": "Landorus", "move": "Earth Power", "target": "Kyurem" }
+      },
+      "turn2": {
+        "inputRecalled": { "game": 47, "user": "Chi-Yu", "move": "Heat Wave" },
+        "switchedOut": "Scizor",
+        "switchedIn": "Pelipper",
+        "weatherAbility": "Drizzle",
+        "receivedMove": { "user": "Chi-Yu", "move": "Heat Wave", "targets": ["Landorus", "Pelipper"] },
+        "hpAfterHeatWave": { "species": "Landorus", "current": 44, "max": 320 },
+        "knockout": { "user": "Landorus", "move": "Earth Power", "target": "Chi-Yu" }
+      },
+      "turn8": {
+        "knockout": { "user": "Scizor", "move": "Bullet Punch", "target": "Roaring Moon" }
+      }
+    }
+  ]
+}

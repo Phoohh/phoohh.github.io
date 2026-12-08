@@ -1,17 +1,23 @@
 AlphaPoké: A Recursively Self-Improving Agent for Competitive Pokémon
 AlphaPoké：基于自我递归改进的宝可梦对战智能体
+AlphaPoké：自分の対戦から学ぶポケモン対戦AI
 
 AlphaPoké reached No. 1 on two Pokémon Showdown doubles ladders on 5 December 2026. Follow the climb, replay its decisions and see how it used its own games to revise the harness around a fixed GPT-6.2 Sol model.
 
 2026 年 12 月 5 日，AlphaPoké 同日登顶 Pokémon Showdown 朱紫双打 OU 与冠军双打 OU。通过榜单和逐回合录像，看它如何用实战记录修订提示词和工具，再让权重固定的 GPT-6.2 Sol 回到原局面重新选招。
 
+2026年12月5日、AlphaPokéはPokémon ShowdownのSVダブルOUとチャンピオンズ・ダブルOUで首位を記録した。順位表とリプレイでその道のりをたどりながら、GPT-6.2 Solの重みを固定したまま、過去の対戦からプロンプトやツールをどう見直したかを紹介する。
+
 AlphaPoké uses recursive self-improvement (RSI) to train its prompts, skills and scheduling code on its own matches. Each turn’s record pairs the model’s choice with the commands sent to the game and the outcome.
 AlphaPoké 通过自我递归改进（RSI）训练提示词、技能和调度程序。模型选过的动作、程序实际发送的指令和公开赛果都按回合保存。
+AlphaPokéは自らの対戦を材料に、プロンプト、スキル、処理の順序やタイミングを決めるプログラムを繰り返し更新する。これが再帰的自己改善（RSI）だ。ターンごとに、モデルが選んだ行動とゲームに送った指示、その結果を記録する。
 AlphaPoké can replay a single decision. To test whether an earlier encounter changes its opening choices, it restores the leads and the moves available on that turn.
 AlphaPoké 可以直接重放一次选招。比如要检验一段旧战报是否改变了首回合的候选打法，它只需还原双方的首发和当时能选的动作。
+AlphaPokéは、選択を1手だけ再現できる。たとえば前の対戦記録を読んで初手の候補が変わるかを知りたいときは、双方の先発と、その時点で選べた行動を復元する。
 
 https://phoohh.github.io/alphapoke/
 alphapoke.official@gmail.com
 
 AlphaPoké competes under the name QingChampBot. The two titles were recorded on 5 December 2026. A separate Champions Doubles OU snapshot on 6 December shows QingChampBot first with 1504 Elo.
 AlphaPoké 的天梯账号名为 QingChampBot。两项登顶记录均来自 2026 年 12 月 5 日。12 月 6 日另存的冠军双打 OU 总榜显示，QingChampBot 以 1504 分列第一。
+QingChampBotは2026年12月5日に二つのルールで首位を記録した。12月6日のチャンピオンズ・ダブルOU公式順位表では1504 Eloで1位だった。
