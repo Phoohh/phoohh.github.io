@@ -1,0 +1,44 @@
+name: Refresh AlphaPoké visitor regions
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/alphapoke-visitor-map.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: alphapoke-visitor-map
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      COUNTER: https://pokeharness-doubles-journal.softpersimmon128.chatgpt.site/api/visitor-map
+    steps:
+      - name: Refresh the public region codes
+        shell: bash
+        run: |
+          set -euo pipefail
+          resource="repos/$GITHUB_REPOSITORY/contents/alphapoke/data/visitor-map.json"
+          curl --fail --silent --show-error --retry 2 --max-time 20 "$COUNTER" |
+            jq -ce --arg today "$(date -u +%F)" '
+              if .days == 30 and .through == $today and (.regions | type == "array") and
+                 all(.regions[]; (.code | type == "string" and test("^[A-Z]{2}$")) and
+                                  (.count | type == "number" and . > 0 and . == floor))
+              then {days, through, regions: ([.regions[].code | select(. != "ZZ")] | unique)}
+              else error("Invalid 30-day region summary") end' > fresh.json
+          gh api "$resource?ref=main" > current.json
+          jq -r '.content' current.json | base64 --decode > previous.json
+          if ! cmp -s fresh.json previous.json; then
+            gh api --method PUT "$resource" -f branch=main -f sha="$(jq -r .sha current.json)" \
+              -f message="Refresh AlphaPoké visitor regions" -f content="$(base64 -w0 fresh.json)" --silent
+          elif curl --fail --silent --show-error --max-time 20 \
+              "https://phoohh.github.io/alphapoke/data/visitor-map.json?run=$GITHUB_RUN_ID" -o published.json && cmp -s fresh.json published.json; then
+            exit 0
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
