@@ -39,6 +39,58 @@ function restoreFragment() {
 window.addEventListener('hashchange', restoreFragment);
 restoreFragment();
 
+// Both choices reflect alternatives from the recorded opening. No vote is saved or sent.
+function enhancePrediction() {
+  const group = document.querySelector('.forecast');
+  const reveal = document.querySelector('.answer-sheet');
+  const live = document.querySelector('[data-announce-prediction]');
+  if (!group || !reveal || !live) return;
+  const buttons = group.querySelectorAll('[data-prediction]');
+  const responses = reveal.querySelectorAll('[data-response]');
+  function mark(choice) {
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(choice === button.dataset.prediction));
+    }
+    for (const label of responses) label.hidden = label.dataset.response !== choice;
+  }
+  function showOpening() {
+    requestAnimationFrame(() => {
+      if (!reveal.open) return;
+      const bar = document.querySelector('.ap-header').getBoundingClientRect().bottom + 12;
+      const limit = document.documentElement.clientHeight - 18;
+      const frame = group.getBoundingClientRect();
+      const label = group.querySelector('button[aria-pressed="true"]') || group.querySelector('button');
+      const first = reveal.querySelector('.reaction + p').getBoundingClientRect();
+      const end = reveal.getBoundingClientRect().bottom;
+      // Keep the artwork if it fits. On a short screen keep the chosen label
+      // and the answer together, even if the portraits have to scroll away.
+      const whole = Math.min(end - limit, frame.top - bar);
+      const opening = Math.min(first.bottom - limit, label.getBoundingClientRect().top - bar - 4);
+      const offset = Math.max(whole, opening);
+      if (offset > 0) window.scrollBy({top: offset, behavior: 'instant'});
+    });
+  }
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      mark(button.dataset.prediction);
+      reveal.open = true;
+      live.textContent = reveal.querySelector('.reaction').innerText;
+      showOpening();
+    });
+  }
+  reveal.addEventListener('toggle', () => {
+    if (reveal.open) {
+      if (!group.querySelector('[aria-pressed="true"]')) showOpening();
+    } else {
+      mark('');
+      live.textContent = '';
+    }
+  });
+  group.classList.add('enhanced');
+  for (const button of buttons) button.hidden = false;
+}
+enhancePrediction();
+
 // Video and captions are only requested when the visitor opens a highlight.
 const modal = document.getElementById('film-modal');
 const video = modal.querySelector('video');

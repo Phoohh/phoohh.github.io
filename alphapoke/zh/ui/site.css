@@ -212,14 +212,17 @@ html[data-motion="reduce"],html[data-motion="reduce"] *,html[data-motion="reduce
  --nav-color:var(--ink);--nav-subtle:var(--ink);--bar-active:var(--highlight);
  background:var(--paper);text-shadow:none;border-color:var(--line)
 }
-.ap-header .ap-brand{font:600 29px/1 var(--serif);letter-spacing:-1.3px}
-.ap-header .ap-brand img{width:30px;height:30px}
+.ap-brand{font:600 29px/1 var(--serif);letter-spacing:-1.3px}
+.ap-brand img{width:30px;height:30px}
 .ap-header .ap-wide-nav a{font-size:14px;font-weight:550}
 .ap-readline{background:var(--highlight)}
 @media(max-width:760px){
  html:root{--bar-height:62px}
- .ap-header .ap-brand{font-size:24px;gap:7px}
- .ap-header .ap-brand img{width:25px;height:25px}
+ .ap-brand{font-size:24px;gap:7px}
+ .ap-brand img{width:25px;height:25px}
+}
+.ap-home [data-announce-prediction],.dispatches .sr-only {
+  position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap
 }
 /* Generated Chinese font additions. Run scripts/zh-extra-fonts.py to update. */
 @font-face {
@@ -227,8 +230,8 @@ html[data-motion="reduce"],html[data-motion="reduce"] *,html[data-motion="reduce
   font-style: normal;
   font-weight: 380 700;
   font-display: swap;
-  src: url('./noto-serif-sc-zh.woff2?v=cff45c58d807') format('woff2');
-  unicode-range: U+4E18, U+500D, U+50AC, U+513F, U+5192, U+51A5, U+51CC, U+5254, U+5377, U+5462, U+5750, U+5899, U+58C1, U+58F3, U+5915, U+5BF8, U+5C04, U+5C16, U+5C4F, U+5DE7, U+5E2D-5E2E, U+5E45, U+5E55, U+5F02, U+5F69, U+602A, U+60EF, U+61C2, U+6269, U+6324, U+63A2, U+64C5, U+65C5, U+6668, U+67AD, U+6811, U+6B27, U+6D1E, U+6D45, U+6D4A, U+6DA8, U+6DFB, U+6E29, U+71AC, U+72D9, U+7720, U+773C, U+7948, U+7A33, U+7B54, U+7C89, U+7EB9, U+7F13, U+7FFB, U+81F4, U+821E, U+8845, U+88D5, U+8BB2, U+8BC1, U+8D23, U+8D4C, U+8F85, U+9014, U+904D, U+9192, U+94FA, U+952F, U+97AD, U+98A0, U+9B42, U+9E92, U+9E9F, U+FF5C;
+  src: url('./noto-serif-sc-zh.woff2?v=372cb597215e') format('woff2');
+  unicode-range: U+4E18, U+500D, U+50AC, U+513F, U+5192, U+51A5, U+51CC, U+51D1, U+5254, U+5377, U+5462, U+5750, U+5899, U+58C1, U+58F3, U+5915, U+5954, U+5BF8, U+5C04, U+5C16, U+5C4F, U+5DE7, U+5E2D-5E2E, U+5E45, U+5E55, U+5F02, U+5F69, U+602A, U+60EF, U+61C2, U+6269, U+6324, U+63A2, U+64C5, U+65C5, U+6613, U+6668, U+67AD, U+6811, U+6B27, U+6D1E, U+6D45, U+6D4A, U+6DA8, U+6DF7, U+6DFB, U+6E29, U+6EF4, U+70E6, U+71AC, U+72D9, U+7720, U+773C, U+7948, U+7A33, U+7B14, U+7B54, U+7C89, U+7EB9, U+7F13, U+7FFB, U+81F4, U+821E, U+8845, U+88D5, U+8BB2, U+8BC1, U+8D23, U+8D4C, U+8F85, U+9014, U+904D, U+9192, U+91CA, U+94FA, U+952F, U+97AD, U+9897, U+98A0, U+9B42, U+9E92, U+9E9F, U+9EBB, U+FF5C;
 }
 
 @font-face {
@@ -236,7 +239,7 @@ html[data-motion="reduce"],html[data-motion="reduce"] *,html[data-motion="reduce
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url('./noto-sans-sc-zh.woff2?v=2edbb1174983') format('woff2');
-  unicode-range: U+4E18, U+500D, U+50AC, U+513F, U+5192, U+51A5, U+51CC, U+5254, U+5377, U+5462, U+5750, U+5899, U+58C1, U+58F3, U+5915, U+5BF8, U+5C04, U+5C16, U+5C4F, U+5DE7, U+5E2D-5E2E, U+5E45, U+5E55, U+5F02, U+5F69, U+602A, U+60EF, U+61C2, U+6269, U+6324, U+63A2, U+64C5, U+65C5, U+6668, U+67AD, U+6811, U+6B27, U+6D1E, U+6D45, U+6D4A, U+6DA8, U+6DFB, U+6E29, U+71AC, U+72D9, U+7720, U+773C, U+7948, U+7A33, U+7B54, U+7C89, U+7EB9, U+7F13, U+7FFB, U+81F4, U+821E, U+8845, U+88D5, U+8BB2, U+8BC1, U+8D23, U+8D4C, U+8F85, U+9014, U+904D, U+9192, U+94FA, U+952F, U+97AD, U+98A0, U+9B42, U+9E92, U+9E9F, U+FF5C;
+  src: url('./noto-sans-sc-zh.woff2?v=48d5536a0f7b') format('woff2');
+  unicode-range: U+4E18, U+500D, U+50AC, U+513F, U+5192, U+51A5, U+51CC, U+51D1, U+5254, U+5377, U+5462, U+5750, U+5899, U+58C1, U+58F3, U+5915, U+5954, U+5BF8, U+5C04, U+5C16, U+5C4F, U+5DE7, U+5E2D-5E2E, U+5E45, U+5E55, U+5F02, U+5F69, U+602A, U+60EF, U+61C2, U+6269, U+6324, U+63A2, U+64C5, U+65C5, U+6613, U+6668, U+67AD, U+6811, U+6B27, U+6D1E, U+6D45, U+6D4A, U+6DA8, U+6DF7, U+6DFB, U+6E29, U+6EF4, U+70E6, U+71AC, U+72D9, U+7720, U+773C, U+7948, U+7A33, U+7B14, U+7B54, U+7C89, U+7EB9, U+7F13, U+7FFB, U+81F4, U+821E, U+8845, U+88D5, U+8BB2, U+8BC1, U+8D23, U+8D4C, U+8F85, U+9014, U+904D, U+9192, U+91CA, U+94FA, U+952F, U+97AD, U+9897, U+98A0, U+9B42, U+9E92, U+9E9F, U+9EBB, U+FF5C;
 }
 /* End of Chinese font additions. */
