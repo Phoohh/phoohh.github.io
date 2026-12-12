@@ -87,3 +87,69 @@ for (const name of ['scroll', 'resize', 'pageshow', 'hashchange']) window.addEve
 if ('ResizeObserver' in window) new ResizeObserver(requestBar).observe(document.body);
 syncTheme();
 updateBar();
+
+// Paragraphs added to this edition don't all have a matching translated
+// anchor. Keep shared deep links, otherwise choose the nearest section.
+// The replay index and the player handle their own chapter and turn URLs.
+if (!document.querySelector('battle-replay,#battle-index')) {
+  const equivalents = new Map();
+  function group(ids, target = '') {
+    for (const id of ids.split(' ')) equivalents.set('#'+id, target);
+  }
+  group('ap-fill chart-alt chart-desc', 'ladder-climb');
+  group('third-guess third-result', 'intuition');
+  group('why-read', 'target-study');
+  group('why-pivot why-loss film-caption film-modal film-title', 'case-studies');
+  group('observation-heading return return-title no-move no-move-title caption-top caption-drop caption-fifth', 'evidence');
+  group('proof-title', 'timestamp');
+  group('result-title', 'official-record');
+  group('news-title', 'archive-title');
+  group('notes-after notes-before notes-during stage-0 stage-1 stage-2', 'field-notes');
+  group('roll-plan-A roll-plan-B meeting-records partner-result-attack partner-result-plot room-value-1 room-value-4', 'observation-1');
+  group('mail', 'mail-heading');
+  group('divide gxe when-first second-seat twenty two-numbers last-rain one-hp split turn-four turn-seven');
+  group('site-header ours who-title choices choices-title show-bots show-bots-title declaration declaration-title');
+  group('materials sources-title brief brief-title cite cite-title skip-count skip-count-heading reading-options options-heading');
+  function alignTranslations() {
+    const key = location.hash;
+    if (!equivalents.has(key) || !document.getElementById(key.slice(1))) return;
+    const target = equivalents.get(key);
+    for (const link of document.querySelectorAll('[data-language-link]')) {
+      if (link.hash !== (target ? '#' + target : '')) link.hash = target;
+    }
+  }
+  // Run after the common three-language script synchronises the URL.
+  for (const event of ['pageshow', 'hashchange', 'popstate'])
+    window.addEventListener(event, () => requestAnimationFrame(alignTranslations));
+  document.querySelector('.ap-language')?.addEventListener('toggle', alignTranslations);
+  document.querySelector('.ap-language')?.addEventListener('focusin', alignTranslations);
+  alignTranslations();
+}
+
+// Only the four short pages have an alternate typeset plate. Custom
+// art remains available elsewhere, and loaded images can replace this
+// text again if a different resolution succeeds after a resize.
+const desk = document.querySelector('.desk');
+if (desk) {
+  // On a short landscape phone the cue is below the picture. Flip to
+  // the salutation when the top of the letter would land behind the bar.
+  const card = desk.querySelector('.postcard');
+  card?.addEventListener('toggle', () => {
+    if (!card.open) return;
+    const sheet = card.querySelector('.card-back').getBoundingClientRect();
+    const start = header.getBoundingClientRect().bottom;
+    if (sheet.top < start || sheet.bottom > innerHeight && sheet.top > start + 24)
+      card.scrollIntoView({block:'start',behavior:'instant'});
+  });
+
+  function markPrint(event) {
+    const image = event.target;
+    if (image instanceof HTMLImageElement)
+      image.toggleAttribute('data-unavailable',event.type === 'error');
+  }
+  desk.addEventListener('error',markPrint,true);
+  desk.addEventListener('load',markPrint,true);
+  for (const image of desk.querySelectorAll('img')) {
+    if (image.complete && !image.naturalWidth) image.setAttribute('data-unavailable','');
+  }
+}

@@ -129,12 +129,20 @@ answers?.addEventListener('toggle',()=>{
     answers.scrollIntoView({block:'start',behavior:'instant'});
   }
 });
-function linkEditions(){
-  const list=/^#chapters-/.test(location.hash) || location.hash==='#battle-index';
-  for(const a of document.querySelectorAll('a[data-language-link]')){
-    a.hash=list?'battle-index':'';
+
+// The translation has the same list, without the Chinese track names.
+// The common script copies the URL on history changes. Map to a shared
+// heading after that pass, including when a reader returns to this page.
+const parts = /^#(chapters|start|read)-/;
+function linkEditions() {
+  const key=location.hash;
+  const hash=parts.test(key) ? '#battle-index'
+    : ['#battle-index','#main','#film-heading'].includes(key) ? key : '';
+  for (const a of document.querySelectorAll('a[data-language-link]')) {
+    if (a.hash!==hash) a.hash=hash;
   }
 }
-window.addEventListener('hashchange',linkEditions);
-window.addEventListener('pageshow',linkEditions);
+for (const event of ['pageshow','popstate','hashchange'])
+  window.addEventListener(event,()=>requestAnimationFrame(linkEditions));
+document.querySelector('.ap-language')?.addEventListener('toggle',linkEditions);
 linkEditions();
