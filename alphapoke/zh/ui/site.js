@@ -10,7 +10,7 @@ function syncTheme() {
   themeButton.title = label;
   themeButton.setAttribute('aria-label', label);
   document.querySelector('meta[name="theme-color"]').content =
-    isLight && (!document.body.classList.contains('ap-home') || header.classList.contains('solid')) ? '#fafbff' : '#0a1021';
+    isLight ? '#f8f5eb' : '#141d20';
 }
 themeButton.hidden = false;
 document.querySelector('.ap-sep').hidden = false;
@@ -22,7 +22,7 @@ themeButton.addEventListener('click', () => {
 });
 window.addEventListener('storage', (event) => {
   if (event.key !== 'ap-theme') return;
-  if (event.newValue === 'light') doc.dataset.theme = 'light';
+  if (event.newValue !== 'dark') doc.dataset.theme = 'light';
   else delete doc.dataset.theme;
   syncTheme();
 });
@@ -67,11 +67,6 @@ let scheduled = false;
 function updateBar() {
   scheduled = false;
   const top = Math.max(0, window.scrollY);
-  const solid = top > 18;
-  if (solid !== header.classList.contains('solid')) {
-    header.classList.toggle('solid', solid);
-    syncTheme();
-  }
   const distance = Math.max(1, doc.scrollHeight - window.innerHeight);
   markSection();
   header.style.setProperty('--progress', String(Math.min(top / distance, 1)));
