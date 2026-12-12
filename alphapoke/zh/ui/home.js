@@ -78,6 +78,16 @@ function stopArena() {
   player = null;
   arena.hidden = true;
 }
+// Give viewers a reason to watch the play before reading the full analysis.
+const prompts = {
+  pivot: '对面两只都可能用「守住」。轰擂金刚猩的「急速折返」要打谁，才能换下场？',
+  read: '三首恶龙怕「月亮之力」。如果它换下场，谁会接下「闪焰冲锋」？',
+  loss: '赛富豪还满血。先看钢铠鸦身上的强化，再决定要不要用「诡计」。'
+};
+function highlightNote(turn, text) {
+  return Number(turn) === selectedTurn && !currentArticle.querySelector('details[open]')
+    ? prompts[currentArticle.dataset.story] || text : text;
+}
 function arenaCaption(turn) {
   const game = currentArticle.querySelector('[data-video]').dataset.video;
   const records = comments[game];
@@ -88,7 +98,7 @@ function arenaCaption(turn) {
   note.hidden = !cue;
   if(cue) {
     note.querySelector('strong').textContent = '第 '+turn+' 回合';
-    note.querySelector('span').textContent = cue[1];
+    note.querySelector('span').textContent = highlightNote(turn, cue[1]);
   } else {
     jump.dataset.turn = next?.[0] || selectedTurn;
     jump.textContent = next ? '跳到第 '+next[0]+' 回合讲解' : '回到精彩回合';
@@ -133,7 +143,7 @@ async function showArena(at) {
   frame.style.visibility='hidden';
   frame.dataset.loading='true';
   frame.dataset.resume=String(at?.play!==false);
-  frame.src=assets+'media/native-replays/'+slug+'.html?lang=zh&turn='+arenaTurn+'&play=0';
+  frame.src=assets+'zh/ui/arena-player.html#game='+slug+'&lang=zh&turn='+arenaTurn+'&play=0';
   function fallback(){
     if(frame===player&&modal.open)loadFilm(false, at);
   }
@@ -219,7 +229,7 @@ function updateCommentary() {
   if (cue) {
     const [label, ...body] = cue.text.split('\n');
     note.querySelector('strong').textContent = label;
-    note.querySelector('span').textContent = body.join(' ');
+    note.querySelector('span').textContent = highlightNote(label.match(/[0-9]+/)?.[0], body.join(' '));
   } else {
     jump.dataset.start = next ? next.startTime : start;
     jump.textContent = next ? '跳到下一段讲解 · ' + next.text.split('\n')[0] : '回到精彩回合';
@@ -253,6 +263,7 @@ if (typeof modal.showModal === 'function') {
       if (!still) return;
       event.preventDefault();
       currentArticle = article;
+      selectedTurn = Number(new URL(still.href).searchParams.get('turn'));
       opener=link;
       showStory(link.dataset.film);
       const title = article.querySelector('h3').textContent;
