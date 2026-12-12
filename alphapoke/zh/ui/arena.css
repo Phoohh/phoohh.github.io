@@ -66,3 +66,33 @@
 #stage .battle .badresult strong {background:#922438}
 #stage .battle .goodresult strong {background:#13634d}
 #stage .battle .abilityresult strong {background:#153859;color:#a5ecff}
+
+/* On narrow portrait screens, keep type at reading size outside the 640px scene. */
+.broadcast{position:relative}
+.broadcast.stacked{padding-block:78px;background:#101b31}
+.stacked #hud .rail{box-sizing:border-box;left:0;right:0;width:100%;height:78px;display:grid;grid-template-columns:24px 1fr 1fr;gap:4px;align-items:center;padding:4px 6px 4px 2px}
+.stacked #hud .foe{top:0;background:linear-gradient(90deg,#282332,#141e33 60%)}
+.stacked #hud .ally{bottom:0;background:linear-gradient(90deg,#102e3e,#141e33 60%)}
+.stacked #hud .rail::before{align-self:center;justify-self:center;writing-mode:vertical-rl;letter-spacing:2px;font-size:11px;background:none;padding:0}
+.stacked #hud .unit{box-sizing:border-box;align-self:stretch;min-width:0;width:100%;padding:6px 7px;box-shadow:none;background:#ffffff0a}
+.stacked #hud .unit-head{font-size:14px;line-height:19px;height:19px;letter-spacing:0}
+.stacked #hud .unit-name.long{font-size:13px;line-height:19px}
+.stacked #hud .unit-hp{font-size:12px;font-weight:650}
+.stacked #hud .meter{height:4px;margin-top:4px;background:#455168}
+.stacked #hud .buffs{font-size:11px;line-height:1.25;gap:2px 3px;letter-spacing:0;margin-top:4px}
+.stacked #hud .buffs span{white-space:nowrap}
+.stacked #hud .field-state{top:84px;left:7px;right:7px;font-size:11px;gap:3px}
+.stacked #hud .action{bottom:85px;left:auto;right:7px;font-size:13px;max-width:52%;padding:5px 8px}
+.stacked #stage .battle .result strong{font-size:20px}
+@media(max-width:345px){
+ .stacked #hud .rail{grid-template-columns:18px 1fr 1fr}
+ .stacked #hud .unit{padding-inline:4px}
+ .stacked #hud .unit-head{font-size:13px}
+ .stacked #hud .unit-name.long{font-size:12px}
+ .stacked #hud .buffs{font-size:10px}
+}
+.stacked #hud .unit{grid-row:1;padding-top:8px}
+.stacked #hud .rail::before{grid-column:1;grid-row:1}
+.stacked #hud .buffs{min-height:14px}
+.stacked #hud .buffs:empty{display:block}
+.stacked #hud .field-state{max-width:none}

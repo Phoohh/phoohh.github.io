@@ -87,7 +87,13 @@ export function enhance(frame) {
   }
   action.setAttribute('role','status');
   hud.append(field,foe,ally,action);
-  doc.getElementById('field').append(hud);
+  const stage=doc.getElementById('stage');
+  const scene=doc.getElementById('field');
+  const hasRails=skin?.textContent.includes('.broadcast.stacked');
+  const wrap=el('div','broadcast');
+  stage.before(wrap);
+  wrap.append(stage);
+  scene.append(hud);
   const units = new Map();
   function health(bar) {
     let unit=units.get(bar);
@@ -101,6 +107,9 @@ export function enhance(frame) {
       const near=bar.classList.contains('rstatbar');
       (near?ally:foe).append(card);
       card.style.order=bar.classList.contains(near?'leftstatbar':'rightstatbar')?'1':'2';
+      // Double battles mirror the opponent's two slots. Keep the position
+      // stable when a switch temporarily leaves only one card on a side.
+      card.style.gridColumn=card.style.order==='1'?'2':'3';
       unit={card,name,hp,fill,buffs};units.set(bar,unit);
     }
     const title=clean(strong.firstChild?.textContent||'');
@@ -228,19 +237,48 @@ export function enhance(frame) {
   function fit(){
     const full = document.fullscreenElement===frame;
     viewer.classList.toggle('full',full);
+    const windowHeight=innerHeight;
+    const isHighlight=!!frame.closest('dialog');
+    const enoughSpace=!isHighlight || (innerWidth<=420 && innerHeight>=720) || innerHeight>=810;
+    const expanded=!!hasRails && frame.clientWidth>0 && frame.clientWidth<=520 &&
+      (full?frame.clientHeight:windowHeight)>=650 &&
+      (full?frame.clientHeight:windowHeight)>frame.clientWidth &&
+      (full || (innerHeight>=innerWidth && enoughSpace));
+    const extra=expanded?156:0;
+    if(wrap.classList.contains('stacked')!==expanded){
+      wrap.classList.toggle('stacked',expanded);
+      (expanded?wrap:scene).append(hud);
+    }
+    const outer=frame.parentElement;
+    if(outer && !full){
+      const value=expanded?'calc(56.25% + 210px)':'calc(56.25% + 54px)';
+      if(outer.style.paddingTop!==value)outer.style.paddingTop=value;
+    }
     if(full){
-      const safeWidth = Math.min(frame.clientWidth, (frame.clientHeight - toolbar.offsetHeight - fullNote.offsetHeight) * 16 / 9);
+      const safeWidth = Math.min(frame.clientWidth, (frame.clientHeight - toolbar.offsetHeight - fullNote.offsetHeight - extra) * 16 / 9);
       doc.getElementById('stage').style.width = Math.max(1, safeWidth) + 'px';
     } else doc.getElementById('stage').style.width='';
   }
-  const size = new ResizeObserver(fit);
+  // ResizeObserver fires during layout. Wait for the next frame before
+  // changing the outer height, which also resizes this observer's target.
+  let fitRequest=0;
+  function scheduleFit(){
+    if(!fitRequest)fitRequest=requestAnimationFrame(()=>{
+      fitRequest=0;
+      if(frame.isConnected)fit();
+    });
+  }
+  const size = new ResizeObserver(scheduleFit);
   document.addEventListener('fullscreenchange',fit);
   mirrorNote();
   size.observe(frame);
+  window.addEventListener('resize',scheduleFit);
   frame.contentWindow.addEventListener('pagehide',()=>{
     document.removeEventListener('fullscreenchange',fit);
     captions.disconnect();
     size.disconnect();
+    window.removeEventListener('resize',scheduleFit);
+    cancelAnimationFrame(fitRequest);
     observer.disconnect();
   },{once:true});
   viewer.querySelector('.jump').title='选择回合';
@@ -275,6 +313,21 @@ function present(replay, player) {
   const panel = replay.querySelector('.cn-film');
   if(!panel || !toolbar) return;
   const film = panel.querySelector('video');
+  // Rotation can leave the top half of the scene under the sticky header.
+  // Only realign an active, partly visible viewer, never a scrolled-away article.
+  const orientation=matchMedia('(orientation: landscape)');
+  const header=document.querySelector('.ap-header');
+  const screen=replay.querySelector('.screen');
+  function alignScene(){
+    if(document.fullscreenElement||film.webkitDisplayingFullscreen)return;
+    const top=header?.getBoundingClientRect().bottom || 0;
+    const box=screen.getBoundingClientRect();
+    const scene=(panel.open?film:player).getBoundingClientRect();
+    const shown=Math.min(innerHeight,scene.bottom)-Math.max(top,scene.top);
+    if(shown<Math.min(90,scene.height*.4)||box.top>=top-1)return;
+    window.scrollBy({top:box.top-top-10,behavior:'instant'});
+  }
+  orientation.addEventListener('change',()=>requestAnimationFrame(()=>requestAnimationFrame(alignScene)));
   const track = film.querySelector('track');
   const comment = replay.querySelector('.turn-comment');
   const next = comment.querySelector('[data-skip]');

@@ -174,7 +174,7 @@ async function showArena(at) {
   frame.style.visibility='hidden';
   frame.dataset.loading='true';
   frame.dataset.resume=String(at?.play!==false);
-  frame.src=assets+'zh/ui/arena-player.html#game='+slug+'&lang=zh&turn='+arenaTurn+'&play=0';
+  frame.src=assets+'zh/ui/arena-player.html?v=5#game='+slug+'&lang=zh&turn='+arenaTurn+'&play=0';
   function fallback(){
     if(frame===player&&modal.open)loadFilm(false, at);
   }
@@ -194,16 +194,8 @@ async function showArena(at) {
       const doc=frame.contentDocument;
       const visible=[...doc.querySelectorAll('.battle img[src*="/sprites/ani"],.battle img[src*="/sprites/gen5/"],.battle img[src*="/sprites/gen5-back/"]')]
         .filter(img=>img.getBoundingClientRect().width>10 && Number(getComputedStyle(img).opacity)>0);
-      // Both switching scenes open with an immediate replacement. Decode
-      // the first entrant alongside the four already on the field.
-      const nextActor=arenaTurn===selectedTurn && {
-        pivot:'ani-back/incineroar.gif', read:'ani/whimsicott.gif'
-      }[currentArticle.dataset.story];
-      if(nextActor){
-        const img=new frame.contentWindow.Image();
-        img.src=assets+'media/native-replays/player/sprites/'+nextActor;
-        visible.push(img);
-      }
+      const entrant=doc.getElementById('first-replacement');
+      if(entrant)visible.push(entrant);
       await Promise.all(visible.map(img=>img.decode()));
       if(frame!==player || !modal.open)return;
       const ready=await api.enhance(frame);
@@ -339,7 +331,18 @@ if (typeof modal.showModal === 'function') {
       showStory(link.dataset.film);
       const title = article.querySelector('h3').textContent;
       const turn = article.querySelector('.film-time').textContent.split(' / ')[0];
-      modal.querySelector('h2').textContent = turn + ' · ' + title;
+      const titleNode=modal.querySelector('h2');
+      const marker=document.createElement('span');
+      marker.className='film-marker';
+      marker.textContent=turn+' · ';
+      titleNode.replaceChildren(marker);
+      const parts=title.split('，');
+      parts.forEach((part,i)=>{
+        const phrase=document.createElement('span');
+        phrase.className='film-phrase';
+        phrase.textContent=part+(i<parts.length-1?'，':'');
+        titleNode.append(phrase);
+      });
       restart.setAttribute('aria-label','重看' + turn);
       modal.querySelector('[data-watch]').href = still.href;
       video.poster = still.querySelector('img').src;
