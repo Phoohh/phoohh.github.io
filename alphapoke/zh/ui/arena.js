@@ -51,6 +51,7 @@ export function enhance(frame) {
     if (text) node.textContent=text;
     return node;
   };
+  const skin=doc.getElementById('arena-skin');
   const link=el('link');
   const styled = new Promise(resolve=>{
     link.addEventListener('load',()=>resolve(true),{once:true});
@@ -255,6 +256,11 @@ export function enhance(frame) {
   }
   effects();
   update();
+  if (skin) {
+    skin.media='all';
+    fit();
+    return Promise.resolve(true);
+  }
   doc.head.append(link);
   return styled;
 }

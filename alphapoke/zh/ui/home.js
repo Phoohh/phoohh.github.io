@@ -50,6 +50,35 @@ const jump = commentary.querySelector('[data-jump]');
 let start = 0;
 let lastCue;
 let currentArticle, opener;
+const buffer = commentary.querySelector('[data-buffer]');
+const lighter = buffer.querySelector('[data-lighter]');
+let bufferTimer;
+function stopBuffer(){
+  clearTimeout(bufferTimer);
+  buffer.hidden=true;
+}
+function monitorBuffer(){
+  clearTimeout(bufferTimer);
+  if(!modal.open || player || !video.hasAttribute('src') || video.paused || video.readyState>=3)return;
+  bufferTimer=setTimeout(()=>{
+    if(!modal.open || player || video.paused || video.readyState>=3 || video.error)return;
+    buffer.querySelector('span').textContent=high ? '高清原片还在缓冲。' : '原片还在缓冲。';
+    lighter.textContent=high ? '切到省流' : '切到中文观战';
+    buffer.hidden=false;
+    updateCommentary();
+  },4000);
+}
+function resumeCommentary(){
+  stopBuffer();
+  if(modal.open && !player)updateCommentary();
+}
+lighter.addEventListener('click',()=>{
+  quality.value=high?'low':'arena';
+  quality.dispatchEvent(new Event('change'));
+  quality.focus({preventScroll:true});
+});
+for(const event of ['waiting','seeking','play'])video.addEventListener(event,monitorBuffer);
+for(const event of ['canplay','playing','pause','error'])video.addEventListener(event,resumeCommentary);
 const quality = modal.querySelector('[data-quality]');
 let high = !navigator.connection?.saveData && !['slow-2g','2g','3g'].includes(navigator.connection?.effectiveType);
 const arena = modal.querySelector('.arena-host');
@@ -65,7 +94,7 @@ function position() {
     const state = player.contentDocument?.getElementById('viewer')?.dataset;
     return {turn:arenaTurn, fraction:0, play:player.dataset.loading ? player.dataset.resume==='true' : state?.playing !== 'false'};
   }
-  if(!video.readyState) return loadingPosition;
+  if(!video.readyState || (video.seeking && video.currentTime===0 && loadingPosition?.turn>0))return loadingPosition;
   const times=clock(high);
   const turn=Math.min(times.length-2, times.reduce((n,t,i)=>t <= video.currentTime+.005 ? i : n,0));
   const fraction=Math.max(0, (video.currentTime-times[turn])/(times[turn+1]-times[turn]));
@@ -73,7 +102,9 @@ function position() {
 }
 let mode = navigator.connection?.saveData ? 'low' : 'arena';
 function stopArena() {
+  stopBuffer();
   clearTimeout(timeout);
+  player?.stopListening?.();
   player?.remove();
   player = null;
   arena.hidden = true;
@@ -149,11 +180,32 @@ async function showArena(at) {
   }
   timeout=setTimeout(fallback,12000);
   const module=import(document.querySelector('[data-arena]').dataset.arena).catch(()=>null);
-  frame.addEventListener('load',async()=>{
+  // A ready scene can be drawn while the replay is still loading its bench.
+  // Do not start the turn until every visible sprite has a decoded frame.
+  let started=false;
+  async function begin(){
+    if(started || frame!==player || !modal.open)return;
+    started=true;
+    window.removeEventListener('message',onReady);
     const api=await module;
     if(frame!==player || !modal.open)return;
     if(!api||!frame.contentDocument?.querySelector('[data-ready=true]'))return fallback();
     try {
+      const doc=frame.contentDocument;
+      const visible=[...doc.querySelectorAll('.battle img[src*="/sprites/ani"],.battle img[src*="/sprites/gen5/"],.battle img[src*="/sprites/gen5-back/"]')]
+        .filter(img=>img.getBoundingClientRect().width>10 && Number(getComputedStyle(img).opacity)>0);
+      // Both switching scenes open with an immediate replacement. Decode
+      // the first entrant alongside the four already on the field.
+      const nextActor=arenaTurn===selectedTurn && {
+        pivot:'ani-back/incineroar.gif', read:'ani/whimsicott.gif'
+      }[currentArticle.dataset.story];
+      if(nextActor){
+        const img=new frame.contentWindow.Image();
+        img.src=assets+'media/native-replays/player/sprites/'+nextActor;
+        visible.push(img);
+      }
+      await Promise.all(visible.map(img=>img.decode()));
+      if(frame!==player || !modal.open)return;
       const ready=await api.enhance(frame);
       if(frame!==player || !modal.open)return;
       if(!ready)return fallback();
@@ -162,10 +214,22 @@ async function showArena(at) {
       status.hidden=true;
       status.style.backgroundImage='';
       frame.style.visibility='visible';
-      if(frame.dataset.resume==='true')seekArena(arenaTurn);
+      // Resume the prepared scene directly. A delayed seek would override
+      // an immediate keyboard or touch selection made on the first frame.
+      const state=doc.getElementById('viewer').dataset;
+      if(frame.dataset.resume==='true'){
+        if(Number(state.turn)!==arenaTurn)seekArena(arenaTurn);
+        else if(state.playing!=='true')doc.getElementById('play').click();
+      }
       arenaCaption(Number(frame.contentDocument.getElementById('viewer').dataset.turn ?? arenaTurn));
     } catch {fallback()}
-  },{once:true});
+  }
+  function onReady(e){
+    if(e.origin===location.origin && e.source===frame.contentWindow && e.data?.type==='alphapoke-replay-ready')begin();
+  }
+  window.addEventListener('message',onReady);
+  frame.addEventListener('load',begin,{once:true});
+  frame.stopListening=()=>window.removeEventListener('message',onReady);
   arena.append(frame);
   arenaCaption(arenaTurn);
 }
@@ -212,6 +276,13 @@ quality.addEventListener('change',()=>{
 // available for fullscreen playback and the browser's own subtitle menu.
 function updateCommentary() {
   if (player) return;
+  if(!buffer.hidden && modal.open){
+    commentary.hidden=false;
+    note.hidden=true;
+    jump.hidden=true;
+    lastCue=undefined;
+    return;
+  }
   const track = video.textTracks[0];
   commentary.hidden = !modal.open || track?.mode !== 'hidden' || !track.cues?.length;
   if (commentary.hidden) return;
