@@ -107,9 +107,9 @@ html:lang(zh) .ap-sub main :is(.section-intro,.story-head) h1 {
 .ap-sub article.film-row {grid-template-columns:minmax(0,.57fr) minmax(0,1fr) minmax(0,.88fr);gap:clamp(22px,2.8vw,46px);align-items:start;padding:38px 0}
 .film-poster {display:block;position:relative;overflow:hidden;isolation:isolate;border-radius:12px;background:var(--surface);aspect-ratio:16/9}
 .film-poster img {width:100%;height:100%; object-fit:cover;transition:transform .35s var(--ease)}
-.film-poster span {display:grid;place-items:center;position:absolute;bottom:10px;left:10px;width:34px;height:34px;background:#060e22bf;color:white;border:1px solid #fff6;border-radius:50%}
+.film-poster span {display:grid;place-items:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;background:#060e22bf;color:white;border:1px solid #fff6;border-radius:50%}
 .film-poster .ico {width:16px;height:16px;margin-left:1px}
-.film-poster:hover img {transform:scale(1.05)}
+.film-poster:hover img {transform:scale(1.01)}
 .film-poster:hover span {background:var(--sun);color:#102348}
 .ap-sub article.film-row h3 {font:650 clamp(20px,1.72vw,27px)/1.5 var(--display);text-wrap:pretty; margin:9px 0 10px}
 .ap-sub article.film-row h3 a {text-decoration:none}
@@ -172,3 +172,64 @@ html:lang(zh) .ap-sub main :is(.section-intro,.story-head) h1 {
 
 .ap-sub .introduction .term {white-space:nowrap}
 .ap-sub.sub-replays .film-index .section-intro .introduction {max-width:31em;text-wrap:pretty}
+.ap-sub .more-chapters button {display:inline-flex;align-items:center;gap:.5rem;padding:0;color:var(--accent);background:none;border:none;min-height:44px;font-size:.91rem}
+.more-chapters [aria-expanded="true"] .ico {transform:rotate(180deg)}
+.ap-sub .film-row .chapters li[hidden] {display:none}
+.ap-sub .film-row .chapters a span:nth-child(2) {text-wrap:balance}
+.ap-sub .film-row .chapter-hit {grid-column:2;display:block;margin-top:.2em;color:var(--muted);font-size:.92em;line-height:1.7}
+.ap-sub .film-row .chapters mark {color:var(--highlight);background:transparent;font-weight:700}
+/* Chinese replay theatre */
+.arena-ready .replay-top,.arena-ready .turn-now {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.arena-ready .replay-top {padding:12px 14px 12px 18px;border-radius:15px 15px 0 0;background:#101b31;color:#f1f5ff}
+.arena-ready .replay-brand {font:700 20px/1.2 var(--display);letter-spacing:-.04em}
+.arena-ready .replay-brand span {font:500 13px/1 var(--sans);letter-spacing:0;color:#afc1df;margin-left:6px}
+.arena-ready .replay-choice {display:flex;gap:2px;background:#080f20;border-radius:9px;padding:3px}
+.arena-ready .replay-choice button,.arena-ready .turn-now button {background:none;color:#cad8ec;border:0;border-radius:6px;font:550 14px/1.2 var(--sans);padding:0 12px;min-height:34px}
+.arena-ready .replay-choice button[aria-pressed="true"] {color:#fff;background:#314565}
+.ap-sub .arena-ready .player-frame {border:0;border-radius:0;background:#101b31}
+.ap-sub .arena-ready .cn-film {padding:0;margin:0;background:#101b31}
+.ap-sub .arena-ready .cn-film video {width:100%;height:auto;display:block;margin:0;border-radius:0;aspect-ratio:16/9;object-fit:contain}
+.arena-ready .turn-comment {background:#16253f;color:#e1ebfa;border-radius:0 0 15px 15px;padding:9px 20px 17px}
+.arena-ready .turn-now {color:#ffda84;font-size:15px;font-weight:650}
+.arena-ready .turn-now button {padding:0;min-height:35px;color:#d0e5ff}
+.arena-ready .turn-comment p {margin:4px 0 0;font:400 16px/1.8 var(--sans)}
+.arena-ready .screen [data-hd-play]{display:none}
+.ap-sub .arena-ready .turns li.current-note {border-top-color:var(--accent);background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 9%,transparent),transparent);padding-inline:12px}
+.ap-sub .arena-ready .turn-link[aria-current="time"] strong {text-decoration:none;color:var(--highlight)}
+.ap-sub .arena-ready .watch-links {display:flex;flex-wrap:wrap;gap:8px 18px}
+@media(max-width:700px){
+ .ap-sub .arena-ready .screen {margin-inline:calc(8px - var(--pad))}
+ .arena-ready .replay-top {padding:8px 9px 8px 13px}
+ .arena-ready .replay-brand {font-size:17px}
+ .arena-ready .replay-brand span {display:none}
+ .arena-ready .replay-choice button {font-size:13px;padding:0 9px}
+ .arena-ready .turn-comment {padding:6px 14px 13px}
+ .arena-ready .turn-comment p {font-size:15px}
+ .ap-sub .arena-ready .screen-credit,.ap-sub .arena-ready .watch-links {padding-inline:12px}
+}
+@media(max-width:360px){
+ .arena-ready .replay-choice button {padding:0 6px;font-size:12px}
+ .arena-ready .replay-brand {font-size:15px}
+}
+@media(min-width:821px){.ap-sub .arena-ready .screen{position:static}}
+@media(min-width:821px) and (min-height:865px){.ap-sub .arena-ready .screen{position:sticky;top:calc(var(--bar-height) + 8px)}}
+
+/* Keep the whole duel, transport and current explanation together in landscape. */
+@media(orientation:landscape) and (max-height:540px) and (min-width:500px) {
+ .ap-sub .arena-ready.watch-grid {display:block}
+ .ap-sub .arena-ready .screen {
+   margin-inline:auto;display:grid;position:static;align-items:stretch;
+   grid-template-columns:minmax(0,min(64%,calc((100dvh - var(--bar-height) - 84px)*16/9))) minmax(0,1fr);
+   grid-template-rows:auto 1fr auto auto;gap:0;
+ }
+ .ap-sub .arena-ready .player-frame,.ap-sub .arena-ready .cn-film {grid-column:1;grid-row:1/3;border-radius:12px 0 0 12px;overflow:hidden}
+ .ap-sub .arena-ready .player-frame {align-self:center}
+ .ap-sub .arena-ready .cn-film[open] {display:grid;align-content:center}
+ .ap-sub .arena-ready .replay-top {grid-column:2;grid-row:1;border-radius:0 12px 0 0;padding:8px;justify-content:center}
+ .ap-sub .arena-ready .replay-brand {display:none}
+ .ap-sub .arena-ready .replay-choice button {font-size:13px;padding-inline:7px}
+ .ap-sub .arena-ready .turn-comment {grid-column:2;grid-row:2;min-height:0;border-radius:0 0 12px 0;padding:6px 12px 10px;overflow:auto;max-height:calc(100dvh - var(--bar-height) - 84px)}
+ .ap-sub .arena-ready .turn-now,.ap-sub .arena-ready .turn-now button {font-size:13px}
+ .ap-sub .arena-ready .turn-comment p {font-size:14px;line-height:1.65}
+ .ap-sub .arena-ready .screen-credit,.ap-sub .arena-ready .watch-links {grid-column:1/-1}
+}

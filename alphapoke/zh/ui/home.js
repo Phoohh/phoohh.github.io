@@ -7,6 +7,17 @@ function showStory(id) {
   for (const button of switches) button.setAttribute('aria-pressed', String(button.dataset.case === id));
 }
 switches.forEach(button => button.addEventListener('click', () => showStory(button.dataset.case)));
+for (const next of document.querySelectorAll('[data-next]')) {
+  next.hidden = false;
+  next.addEventListener('click', () => {
+    const id = next.dataset.next;
+    const tab = switches.find(item => item.dataset.case === id);
+    if (!tab) return;
+    showStory(id);
+    tab.focus({preventScroll: true});
+    document.getElementById('turn-study').scrollIntoView({block:'start', behavior:'instant'});
+  });
+}
 document.querySelector('.replay-tabs').hidden = false;
 showStory(location.hash === '#target-study' ? 'read' : 'pivot');
 
@@ -19,7 +30,10 @@ function restoreFragment() {
   const parent = item.closest('details.fold');
   const target = item.closest('[data-story]');
   if (parent) parent.open = true;
-  if (target) showStory(target.dataset.story);
+  if (target) {
+    showStory(target.dataset.story);
+    if (id.startsWith('why-')) target.querySelector('details').open = true;
+  }
   if (parent || target) requestAnimationFrame(() => item.scrollIntoView({block: 'start', behavior: 'instant'}));
 }
 window.addEventListener('hashchange', restoreFragment);
@@ -35,9 +49,159 @@ const note = commentary.querySelector('p');
 const jump = commentary.querySelector('[data-jump]');
 let start = 0;
 let lastCue;
+let currentArticle, opener;
+const quality = modal.querySelector('[data-quality]');
+let high = !navigator.connection?.saveData && !['slow-2g','2g','3g'].includes(navigator.connection?.effectiveType);
+const arena = modal.querySelector('.arena-host');
+const comments = JSON.parse(modal.dataset.commentary);
+const clocks = JSON.parse(modal.dataset.clocks);
+let player, timeout, selectedTurn, arenaTurn, loadingPosition;
+function clock(hd) {
+  const game = currentArticle.querySelector('[data-video]').dataset.video;
+  return clocks[game][hd ? 'hd' : 'low'];
+}
+function position() {
+  if(player) {
+    const state = player.contentDocument?.getElementById('viewer')?.dataset;
+    return {turn:arenaTurn, fraction:0, play:player.dataset.loading ? player.dataset.resume==='true' : state?.playing !== 'false'};
+  }
+  if(!video.readyState) return loadingPosition;
+  const times=clock(high);
+  const turn=Math.min(times.length-2, times.reduce((n,t,i)=>t <= video.currentTime+.005 ? i : n,0));
+  const fraction=Math.max(0, (video.currentTime-times[turn])/(times[turn+1]-times[turn]));
+  return {turn,fraction,play:!video.paused};
+}
+let mode = navigator.connection?.saveData ? 'low' : 'arena';
+function stopArena() {
+  clearTimeout(timeout);
+  player?.remove();
+  player = null;
+  arena.hidden = true;
+}
+function arenaCaption(turn) {
+  const game = currentArticle.querySelector('[data-video]').dataset.video;
+  const records = comments[game];
+  const cue = records.find(([n]) => n === turn);
+  const next = records.find(([n]) => n > turn);
+  commentary.hidden = false;
+  jump.hidden = !!cue;
+  note.hidden = !cue;
+  if(cue) {
+    note.querySelector('strong').textContent = '第 '+turn+' 回合';
+    note.querySelector('span').textContent = cue[1];
+  } else {
+    jump.dataset.turn = next?.[0] || selectedTurn;
+    jump.textContent = next ? '跳到第 '+next[0]+' 回合讲解' : '回到精彩回合';
+  }
+}
+function seekArena(turn) {
+  if(!player)return;
+  if(player.dataset.loading){
+    arenaTurn=turn;
+    player.dataset.resume='true';
+    return;
+  }
+  player.contentWindow.postMessage({type:'alphapoke-replay-seek',turn,play:true},location.origin);
+}
+window.addEventListener('message',e=>{
+  if(!player || !modal.open || e.source!==player.contentWindow || e.origin!==location.origin)return;
+  if(!player.dataset.loading && e.data?.type==='alphapoke-replay-state' && Number.isInteger(e.data.turn)){
+    arenaTurn=e.data.turn;
+    arenaCaption(arenaTurn);
+  }
+});
+async function showArena(at) {
+  stopArena();
+  const still=currentArticle.querySelector('[data-video]');
+  const slug=still.dataset.video;
+  selectedTurn=Number(new URL(still.href).searchParams.get('turn'));
+  arenaTurn=at?.turn ?? selectedTurn;
+  arena.hidden=false;
+  const status=arena.querySelector('p');
+  status.hidden=false;
+  // Use the exact chapter still only at the bookmarked turn.
+  status.style.backgroundImage=arenaTurn===selectedTurn ? 'url("'+still.querySelector('img').src+'")' : '';
+  status.textContent=arenaTurn ? '正在载入第 '+arenaTurn+' 回合…' : '正在载入赛前预览…';
+  video.hidden=true;
+  filmError.hidden=true;
+  quality.value='arena';
+  const frame=document.createElement('iframe');
+  player=frame;
+  video.pause();video.removeAttribute('src');video.replaceChildren();video.load();
+  frame.title=modal.querySelector('h2').textContent;
+  frame.allow='fullscreen';frame.allowFullscreen=true;
+  frame.style.visibility='hidden';
+  frame.dataset.loading='true';
+  frame.dataset.resume=String(at?.play!==false);
+  frame.src=assets+'media/native-replays/'+slug+'.html?lang=zh&turn='+arenaTurn+'&play=0';
+  function fallback(){
+    if(frame===player&&modal.open)loadFilm(false, at);
+  }
+  timeout=setTimeout(fallback,12000);
+  const module=import(document.querySelector('[data-arena]').dataset.arena).catch(()=>null);
+  frame.addEventListener('load',async()=>{
+    const api=await module;
+    if(frame!==player || !modal.open)return;
+    if(!api||!frame.contentDocument?.querySelector('[data-ready=true]'))return fallback();
+    try {
+      const ready=await api.enhance(frame);
+      if(frame!==player || !modal.open)return;
+      if(!ready)return fallback();
+      clearTimeout(timeout);
+      delete frame.dataset.loading;
+      status.hidden=true;
+      status.style.backgroundImage='';
+      frame.style.visibility='visible';
+      if(frame.dataset.resume==='true')seekArena(arenaTurn);
+      arenaCaption(Number(frame.contentDocument.getElementById('viewer').dataset.turn ?? arenaTurn));
+    } catch {fallback()}
+  },{once:true});
+  arena.append(frame);
+  arenaCaption(arenaTurn);
+}
+function loadFilm(hd, at) {
+  if (!currentArticle || !modal.open) return;
+  const still = currentArticle.querySelector('[data-video]');
+  const slug = still.dataset.video;
+  high = hd;
+  stopArena();
+  video.hidden = false;
+  quality.value = hd ? 'high' : 'low';
+  start = Number(hd ? still.dataset.hd : still.dataset.time);
+  const times=clock(hd);
+  const resume=at?.play ?? true;
+  const target=at ? times[at.turn]+(times[at.turn+1]-times[at.turn])*at.fraction : start;
+  loadingPosition = at ?? {turn:times.indexOf(start), fraction:0, play:resume};
+  lastCue = undefined;
+  const track = document.createElement('track');
+  track.kind = 'captions';
+  track.srclang = 'zh';
+  track.label = '中文讲解';
+  track.src = hd ? assets+'zh/ui/'+slug+'.vtt' : assets+'media/matches/'+slug+'.zh.vtt';
+  track.addEventListener('load', updateCommentary);
+  track.track.addEventListener('cuechange', updateCommentary);
+  video.replaceChildren(track);
+  track.track.mode = 'hidden';
+  filmError.hidden = true;
+  commentary.hidden = true;
+  video.src = assets + (hd ? 'media/films/' : 'media/matches/') + slug + '.mp4#t=' + target;
+  video.onloadedmetadata = () => {
+    if (modal.open && Math.abs(video.currentTime - target) > .5)
+      video.currentTime = Math.min(target, video.duration);
+  };
+  if (resume) playFilm();
+  else video.load();
+}
+quality.addEventListener('change',()=>{
+  mode = quality.value;
+  const at=position();
+  if(mode==='arena')showArena(at);
+  else loadFilm(mode==='high', at);
+});
 // Show the timed notes below the action. The native caption track remains
 // available for fullscreen playback and the browser's own subtitle menu.
 function updateCommentary() {
+  if (player) return;
   const track = video.textTracks[0];
   commentary.hidden = !modal.open || track?.mode !== 'hidden' || !track.cues?.length;
   if (commentary.hidden) return;
@@ -79,7 +243,7 @@ if (typeof modal.showModal === 'function') {
   document.addEventListener('fullscreenchange', () => onFullscreen(document.fullscreenElement === video));
   video.addEventListener('webkitbeginfullscreen', () => onFullscreen(true));
   video.addEventListener('webkitendfullscreen', () => onFullscreen(false));
-  jump.addEventListener('click', () => { video.currentTime = Number(jump.dataset.start); playFilm(); video.focus(); });
+  jump.addEventListener('click', () => { if(player)return seekArena(+jump.dataset.turn); video.currentTime = Number(jump.dataset.start); playFilm(); video.focus(); });
   for (const link of document.querySelectorAll('[data-film]')) {
     link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', event => {
@@ -88,40 +252,45 @@ if (typeof modal.showModal === 'function') {
       const still = article.querySelector('[data-video]');
       if (!still) return;
       event.preventDefault();
+      currentArticle = article;
+      opener=link;
       showStory(link.dataset.film);
-      const {video:slug,time} = still.dataset;
-      start = Number(time);
-      lastCue = undefined;
       const title = article.querySelector('h3').textContent;
       const turn = article.querySelector('.film-time').textContent.split(' / ')[0];
       modal.querySelector('h2').textContent = turn + ' · ' + title;
-      restart.textContent = '重看' + turn;
+      restart.setAttribute('aria-label','重看' + turn);
       modal.querySelector('[data-watch]').href = still.href;
       video.poster = still.querySelector('img').src;
-      const track = document.createElement('track');
-      track.kind = 'captions';
-      track.srclang = 'zh';
-      track.label = '中文讲解';
-      track.src = assets + 'media/matches/' + slug + '.zh.vtt';
-      track.addEventListener('load', updateCommentary);
-      track.track.addEventListener('cuechange', updateCommentary);
-      video.replaceChildren(track);
-      track.track.mode = 'hidden';
-      filmError.hidden = true;
-      commentary.hidden = true;
       modal.showModal();
-      video.src = assets + 'media/matches/' + slug + '.mp4#t=' + time;
-      playFilm();
+      modal.querySelector('h2').setAttribute('tabindex', '-1');
+      modal.querySelector('h2').focus({preventScroll:true});
+      if(mode==='arena')showArena();
+      else loadFilm(mode==='high');
     });
   }
-  video.addEventListener('loadedmetadata', () => {
-    if (modal.open && Math.abs(video.currentTime - start) > 0.5) video.currentTime = start;
+  video.addEventListener('error', () => {
+    if (!modal.open || !video.hasAttribute('src')) return;
+    if (high) loadFilm(false,position());
+    else filmError.hidden = false;
   });
-  video.addEventListener('error', () => { if (modal.open && video.hasAttribute('src')) filmError.hidden = false; });
-  restart.addEventListener('click', () => {video.currentTime = start; playFilm();});
+  restart.addEventListener('click', () => {if(player)return seekArena(selectedTurn); video.currentTime = start; playFilm();});
+  modal.querySelector('[data-explain]').addEventListener('click', () => {
+    if (!currentArticle) return;
+    const heading = currentArticle.querySelector('h3');
+    const details = currentArticle.querySelector('details');
+    modal.close();
+    details.open = true;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: 'start', behavior: 'instant' });
+  });
   modal.querySelector('[data-close]').addEventListener('click', () => modal.close());
   modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
   modal.addEventListener('close', () => {
+    if (modal.open) return;
+    stopArena();
+    currentArticle = undefined;
+    if(opener && (document.activeElement===document.body || modal.contains(document.activeElement)))opener.focus({preventScroll:true});
+    opener=undefined;
     video.pause();
     commentary.hidden = true;
     video.removeAttribute('src');

@@ -1,0 +1,68 @@
+/* The arena keeps the original sprites, positions and scene clock. */
+:root{background:#0a1224;color-scheme:dark;color:#f2f5ff}
+#stage{background:#122236}
+.battle .leftbar,.battle .rightbar,.battle .turn,.battle .messagebar,.battle .weather em{visibility:hidden!important}
+.battle .innerbattle::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 55px #0d142944;z-index:2}
+.battle .statbar{visibility:hidden!important}
+#hud {position:absolute;inset:0;pointer-events:none;font-family:system-ui,-apple-system,sans-serif;z-index:20;color:white}
+/* Keep the center of the original 640 × 360 scene clear. */
+#hud .rail {position:absolute;display:flex;flex-direction:column;width:184px;gap:4px}
+#hud .foe {left:13px;top:10px}
+#hud .ally {right:13px;bottom:14px}
+#hud .unit {box-sizing:border-box;width:184px;border-radius:7px;background:linear-gradient(100deg,#101c34f7,#142238e8);padding:5px 8px 6px;box-shadow:0 2px 6px #10182f24}
+#hud .unit-head {display:flex;align-items:center;justify-content:space-between;font:650 18px/1.3 system-ui;letter-spacing:-.4px}
+#hud .unit-name {white-space:nowrap}
+#hud .unit-name.long {font-size:16px}
+#hud .unit-hp {font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;color:#dce6f5}
+#hud .meter {position:relative;height:5px;overflow:hidden;border-radius:6px;background:#ffffff36;margin-top:4px}
+#hud .meter i {display:block;height:100%;background:#4cdbaf;border-radius:inherit;transition:width .23s}
+#hud .meter i.low {background:#ffbd51}
+#hud .meter i.red {background:#ff7373}
+#hud .buffs {display:flex;gap:3px;flex-wrap:wrap;margin-top:3px;font:650 13px/1.28 system-ui;letter-spacing:-.2px;color:#ffdb93}
+#hud .buffs:empty {display:none}
+#hud .buffs span {padding:0 2px;background:#593d28;border-radius:3px}
+#hud .buffs span.good {background:#1b4b4b;color:#a2f4d5}
+#hud .buffs span.tera {background:#3b3771;color:#e3e0ff}
+#hud .field-state {position:absolute;top:14px;left:208px;max-width:396px;display:flex;flex-wrap:wrap;gap:5px;font:600 14px/1.4 system-ui}
+#hud .field-state span {padding:2px 5px;background:#111e34dc;border-radius:5px;color:white;pointer-events:auto}
+#hud .action {position:absolute;bottom:12px;left:13px;color:#fff;font:650 17px/1.45 system-ui;max-width:245px;padding:6px 10px;border-radius:7px;background:#10192eeb;box-shadow:0 2px 10px #0618381c}
+#hud .action:empty {display:none}
+#hud .action b {color:#ffdb8a}
+#viewer .toolbar{background:#101b31;color:#e2eafe;border:0;gap:4px;height:54px;min-height:54px;padding:0 10px;display:flex;position:relative}
+.toolbar #play{background:#ffce5b;color:#111c32;font-weight:700;font-size:14px;border-radius:99px;min-height:34px;padding:0 16px}
+.toolbar button:hover,.toolbar select:hover{background:#ffffff1f}
+.toolbar button:focus-visible,.toolbar select:focus-visible{outline:2px solid #ffda80}
+.toolbar button,.toolbar select{min-height:38px;line-height:1.2;padding:0 6px}
+.toolbar #current{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.toolbar #previous{order:1}
+.toolbar .jump{order:2}
+.toolbar #next{order:3}
+.toolbar #rate{order:4;min-width:36px;margin-left:auto;font-size:14px}
+.toolbar #wide{order:5;display:grid;place-items:center;min-width:34px}
+.toolbar select{font-size:14px;font-weight:600;appearance:none;text-align:center;background:transparent;color:#fff}
+#outcome:not(:empty){top:48%;right:auto;left:50%;transform:translate(-50%,-50%);font-size:clamp(15px,2.3vw,25px);padding:.45em 1.3em}
+@media(max-width:385px){#viewer .toolbar{gap:0;padding:0 4px}.toolbar #play{padding:0 11px}.toolbar select{font-size:13px}.toolbar #previous,.toolbar #next{min-width:25px}}
+@media(prefers-reduced-motion:reduce){#hud .meter i{transition:none}}
+@media (min-aspect-ratio:16/9){
+ #stage{max-width:calc((100dvh - 54px) * 16 / 9);margin:auto}
+}
+#hud .rail::before {font:700 14px/1.3 system-ui;text-shadow:0 1px 4px #061125;letter-spacing:1px;align-self:flex-start;border-radius:4px;background:#10192ecc;padding:2px 7px}
+#hud .foe::before {content:"对手";color:#ffdeb8}
+#hud .ally::before {content:"我方";color:#a6eeff;align-self:flex-end}
+#hud .rail:empty::before {display:none}
+.battle .backdrop {filter:saturate(1.2) contrast(1.08)}
+#stage .battle .innerbattle::after {box-shadow:inset 0 2px 55px #0815353d}
+#viewer.full {height:100dvh;display:flex;flex-direction:column;justify-content:center}
+#viewer.full #stage {margin:0 auto;flex:none}
+
+#viewer .turn-progress {position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(to right,#ffd16a var(--position,0%),#435271 var(--position,0%));pointer-events:none}
+.fullscreen-note {display:none}
+#viewer.full .fullscreen-note:not(:empty){display:block;flex:none;box-sizing:border-box;width:100%;max-width:65em;margin:0 auto;padding:10px 24px 14px;color:#f5f7ff;text-align:center;font:550 clamp(16px,2.2vw,26px)/1.55 system-ui}
+#viewer.full .toolbar {flex:none;width:100%;max-width:1300px;margin-inline:auto}
+@media(max-height:480px) {#viewer.full .fullscreen-note:not(:empty){font-size:14px;padding:6px 10px}}
+
+/* On-field feedback follows the original frame timing and trajectory. */
+#stage .battle .result strong {font:700 16px/1.45 system-ui;display:inline-block;padding:1px 7px;border-radius:5px;background:#263854f5;color:white;box-shadow:0 2px 4px #08152f33}
+#stage .battle .badresult strong {background:#922438}
+#stage .battle .goodresult strong {background:#13634d}
+#stage .battle .abilityresult strong {background:#153859;color:#a5ecff}
