@@ -1,0 +1,193 @@
+{
+  "about": "AlphaPoké 项目组摘录。at 字段为 UTC，sv 中的起止时分和网页时间均为北京时间。每个积分都对应保存过的榜单观测。对局汇总按房间去重，有至少一条公开招式才计入 withMove。",
+  "scope": "两张天梯各自计分。成绩包含出招前结束的官方终局。会话、对手身份和逐场资料未收录。项目摘录不能替代第三方存档。",
+  "sv": {
+    "date": "2026-12-05",
+    "tz": "Asia/Shanghai",
+    "from": "00:05",
+    "through": "10:28",
+    "atFirstObservation": {
+      "official": {
+        "games": 69,
+        "wins": 57,
+        "losses": 12,
+        "ties": 0
+      },
+      "withMove": {
+        "games": 37,
+        "wins": 30,
+        "losses": 7,
+        "ties": 0
+      },
+      "noMove": {
+        "games": 32,
+        "wins": 27,
+        "losses": 5,
+        "ties": 0
+      },
+      "turnWithoutMove": {
+        "games": 3,
+        "wins": 0,
+        "losses": 3,
+        "ties": 0
+      }
+    },
+    "complete": {
+      "official": {
+        "games": 71,
+        "wins": 59,
+        "losses": 12,
+        "ties": 0
+      },
+      "withMove": {
+        "games": 37,
+        "wins": 30,
+        "losses": 7,
+        "ties": 0
+      },
+      "noMove": {
+        "games": 34,
+        "wins": 29,
+        "losses": 5,
+        "ties": 0
+      },
+      "turnWithoutMove": {
+        "games": 3,
+        "wins": 0,
+        "losses": 3,
+        "ties": 0
+      }
+    },
+    "firstObservationAfter": 69,
+    "noMoveDecisions": 4,
+    "noMoveForfeits": 33,
+    "noMoveInactive": 1,
+    "firstPairElo": [
+      1926.4327,
+      1918.6194
+    ],
+    "firstDifference": 7.8133
+  },
+  "champions": {
+    "date": "2026-12-05",
+    "account": "QingChampBot",
+    "format": "gen9championsdoublesou",
+    "observations": [
+      {
+        "at": "2026-12-05T12:32:11.301Z",
+        "rank": 1,
+        "elo": 1458.3523905670165,
+        "displayElo": 1458
+      },
+      {
+        "at": "2026-12-05T12:45:02.329Z",
+        "rank": 1,
+        "elo": 1432.0571188108647,
+        "displayElo": 1432
+      },
+      {
+        "at": "2026-12-05T12:54:11.749Z",
+        "rank": 3,
+        "elo": 1410.8866345842619,
+        "displayElo": 1411
+      },
+      {
+        "at": "2026-12-05T13:06:18.898Z",
+        "rank": 4,
+        "elo": 1384.0311527085553,
+        "displayElo": 1384
+      },
+      {
+        "at": "2026-12-05T13:11:16.818Z",
+        "rank": 4,
+        "elo": 1395.8053360759636,
+        "displayElo": 1396
+      },
+      {
+        "at": "2026-12-05T13:12:43.808Z",
+        "rank": 3,
+        "elo": 1410.921205286526,
+        "displayElo": 1411
+      },
+      {
+        "at": "2026-12-05T13:20:54.723Z",
+        "rank": 1,
+        "elo": 1427.715260498097,
+        "displayElo": 1428
+      }
+    ],
+    "sample": {
+      "36": {
+        "official": {
+          "games": 36,
+          "wins": 31,
+          "losses": 5
+        },
+        "withMove": {
+          "games": 20,
+          "wins": 15,
+          "losses": 5
+        },
+        "noMove": {
+          "games": 16,
+          "wins": 16,
+          "losses": 0
+        }
+      },
+      "56": {
+        "official": {
+          "games": 56,
+          "wins": 46,
+          "losses": 10
+        },
+        "withMove": {
+          "games": 33,
+          "wins": 23,
+          "losses": 10
+        },
+        "noMove": {
+          "games": 23,
+          "wins": 23,
+          "losses": 0
+        }
+      },
+      "68": {
+        "official": {
+          "games": 68,
+          "wins": 57,
+          "losses": 11
+        },
+        "withMove": {
+          "games": 38,
+          "wins": 27,
+          "losses": 11
+        },
+        "noMove": {
+          "games": 30,
+          "wins": 30,
+          "losses": 0
+        }
+      }
+    },
+    "first": {
+      "at": "2026-12-05T10:32:59.658Z",
+      "rank": 1,
+      "elo": 1432.8485651853357,
+      "runnerUpElo": 1426.4635556377,
+      "source": "table"
+    },
+    "back": {
+      "at": "2026-12-05T13:20:54.723Z",
+      "rank": 1,
+      "elo": 1427.715260498097,
+      "runnerUpElo": 1426.4635556377,
+      "source": "table"
+    },
+    "totals": {
+      "consecutiveLosses": 3,
+      "consecutiveWins": 3,
+      "recoveryGamesWithMoves": 2,
+      "finalTurn": 14
+    }
+  }
+}

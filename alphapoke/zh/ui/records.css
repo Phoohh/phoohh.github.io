@@ -1,0 +1,599 @@
+/* The scorebook uses the same paper, inks, headings and page grid as the diary. */
+.ap-sub .chronicle {
+  padding-top: calc(var(--bar-height) + clamp(39px,4.8vw,72px));
+  --space: clamp(38px,5.25vw,80px);
+  --chapter: clamp(44px,5.7vw,84px);
+  --prose: clamp(1rem,1.25vw,1.135rem);
+  font-size:var(--prose);
+  line-height:1.9;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+}
+.ap-sub main .chronicle :is(h1,h2,h3) {
+  color:var(--ink);
+  font-family:var(--serif);
+  font-weight:600;
+  text-wrap:balance;
+  letter-spacing:-.022em;
+}
+.ap-sub main .chronicle h1 {font-size:clamp(2.23rem,3.65vw,3.56rem);line-height:1.33}
+.ap-sub main .chronicle h2 {font-size:clamp(1.65rem,2.4vw,2.25rem);line-height:1.43}
+.ap-sub main .chronicle h3 {font-size:clamp(1.42rem,2.05vw,2rem);line-height:1.5}
+.chronicle h1 em {font-style:normal;color:var(--highlight);font-size:1.24em;line-height:.8;letter-spacing:-.03em}
+.chronicle p {line-height:1.94;color:var(--muted);text-wrap:pretty}
+.chronicle p :is(b,strong),.chronicle :is(dt,dd) strong{color:var(--ink);font-weight:610}
+.chronicle p + p {margin-top:.84em}
+.chronicle a {color:var(--accent);text-underline-offset:.25em}
+.chronicle a:hover,.chronicle summary:hover {color:var(--highlight)}
+.chronicle .record-kicker {
+  font:600 14px/1.6 var(--sans);
+  margin-bottom:20px;
+  color:var(--highlight);
+  display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;
+}
+.record-kicker span {color:var(--muted);border-left:1px solid var(--weak);padding-left:14px;font-weight:500}
+.record-kicker a {text-decoration:none;color:inherit;display:inline-flex;align-items:center;min-height:36px}
+.record-kicker a:hover {text-decoration:underline}
+.record-link,.race-art a {
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:15px;line-height:1.45;font-weight:570;
+  min-height:44px;text-decoration:none;padding-block:8px;
+}
+.chronicle :is(.record-link,.race-art a):hover {text-decoration:underline}
+.record-link .ico,.race-art .ico {width:18px;height:18px}
+.record-more {border-block:1px solid var(--line);margin-top:1.6rem;text-align:left}
+.record-more summary {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;
+  min-height:62px;padding:14px 0;color:var(--ink);font-size:1rem;line-height:1.55;font-weight:590;cursor:pointer
+}
+.record-more summary::-webkit-details-marker {display:none}
+.record-more summary::marker {content:""}
+.record-more summary::after {display:none}
+.record-more summary .ico {width:19px;height:19px}
+.record-more[open] summary .ico {transform:rotate(45deg)}
+.record-more>div {padding:.4em 0 1.55em;max-width:48em;line-height:1.87;font-size:1rem}
+.record-more>div ul,.record-more>div ol {margin:.8em 0;padding:0 0 0 1.3em}
+.record-more>div li {padding-block:.45em;color:var(--muted)}
+/* One morning, one evening. Keep the two score pairs side by side on phones. */
+.book-head {display:grid;grid-template-columns:minmax(0,1.42fr) minmax(22em,1fr);align-items:end;gap:24px}
+.book-head>p {padding-bottom:5px;max-width:27em}
+.book-head strong {white-space:nowrap}
+.weather-pair {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px);
+  margin-top:clamp(29px,3.7vw,58px);
+}
+.weather-pair article.weather {margin:0;max-width:none;min-width:0}
+.weather a.weather-cover {display:grid;grid-template-columns:auto 1fr;align-items:center;gap:22px;color:var(--ink);text-decoration:none}
+.weather .weather-cover img {
+  display:block;grid-column:1/-1;width:100%;height:auto;aspect-ratio:2.24;object-fit:cover;
+  object-position:50% 51%;border-radius:2px
+}
+.weather .weather-time {display:grid;align-items:center;text-align:center;color:var(--accent);font-size:14px;font-weight:570;line-height:1.5;border-right:1px solid var(--line);padding-right:22px}
+.weather:last-child .weather-time {color:var(--highlight)}
+.weather .weather-time time {font:600 1.65rem/1.03 var(--serif);font-variant-numeric:tabular-nums}
+.ap-sub main .chronicle .weather-cover h3 {display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:clamp(1.6rem,2.4vw,2.3rem)}
+.weather-cover .ico {width:25px;height:25px;color:var(--accent)}
+.ap-sub main .chronicle .weather-cover:is(:hover,:focus-visible) h3 {color:var(--accent);text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px}
+.score-pair {margin-top:19px;border-block:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;padding-block:18px}
+.score-pair>div {display:flex;align-items:center;gap:1.1em}
+.score-pair>div + div {justify-content:flex-end}
+.score-pair dt {font:480 15px/1.5 var(--sans);color:var(--muted)}
+.score-pair dd {font:560 clamp(1.8rem,2.85vw,2.85rem)/1 var(--serif);font-variant-numeric:tabular-nums;padding-top:.13em}
+.score-pair div:first-child dd {color:var(--highlight)}
+.weather .record-link {margin-top:6px}
+.chronicle p.record-caption,.score-print figcaption,.first-sun p,.race-art figcaption {
+  color:var(--muted);font:400 .9rem/1.88 var(--sans)
+}
+.chronicle p.record-caption {margin:18px 0 8px}
+.record-more.compare-rounded {margin-top:12px}
+.after-race,.report-note,.archive-proof {
+  display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,1.28fr);
+  gap:var(--space);margin-top:var(--chapter);border-top:1px solid var(--ink);
+  padding-top:clamp(27px,3.1vw,48px)
+}
+.after-race {border-top:0;padding-top:0}
+.after-race h2+p {margin-top:1em}
+.after-rows {margin:0;list-style:none;padding:0;border-top:1px solid var(--ink)}
+.after-rows li {border-bottom:1px solid var(--line)}
+.after-rows a {
+  display:grid;align-items:center;grid-template-columns:1.15fr 1fr 4.1em 20px;
+  gap:8px 18px;padding:18px 0;text-decoration:none;color:var(--ink);line-height:1.45;font-size:1rem
+}
+.after-rows time {font-variant-numeric:tabular-nums;color:var(--muted);font-size:15px}
+.after-rows b {font:570 1.9rem/1.2 var(--serif);padding-top:.15em;text-align:right}
+.after-rows .ico {width:18px;height:18px;color:var(--accent)}
+.after-rows a:hover b {text-decoration:underline;text-decoration-thickness:1px}
+@media(max-width:1140px){
+ .book-head {grid-template-columns:1.22fr 1fr}
+ .book-head br.desk-only {display:none}
+ .weather-pair {gap:30px}
+ .after-race {grid-template-columns:.81fr 1.4fr}
+ .after-rows a {gap:7px 10px;grid-template-columns:1.2fr 1fr 3.75em 18px}
+}
+@media(max-width:960px){
+ .book-head {display:block}
+ .book-head>p {margin-top:16px;padding:0;max-width:36em}
+ .ap-sub main .chronicle h1 {font-size:clamp(2.1rem,5vw,2.84rem)}
+ .weather a.weather-cover {gap:13px}
+ .weather .weather-time {padding-right:14px;font-size:13px}
+ .weather .weather-time time {font-size:1.45rem}
+ .ap-sub main .chronicle .weather-cover h3 {font-size:1.5rem}
+ .weather-cover .ico {width:20px;height:20px}
+ .score-pair>div {gap:.65em}
+ .after-race, .report-note, .archive-proof {grid-template-columns:1fr;gap:21px}
+ .after-race h2+p {margin-top:.55em}
+ .after-rows a {grid-template-columns:1.2fr 1fr 4.8em 22px}
+}
+@media(max-width:720px) {
+ .ap-sub .chronicle {padding-top:calc(var(--bar-height) + 31px)}
+ .record-kicker a {min-height:32px}
+ .chronicle .record-kicker {font-size:13px;margin-bottom:12px;gap:3px 10px}
+ .record-kicker span {padding-left:10px}
+ .ap-sub main .chronicle h1 {font-size:clamp(1.95rem,8.45vw,2.4rem);line-height:1.4}
+ .book-head>p {font-size:1rem;margin-top:12px;line-height:1.82}
+ .weather-pair {gap:clamp(14px,4vw,26px);margin-top:24px}
+ .weather a.weather-cover {display:flex;align-items:stretch;gap:0;flex-direction:column}
+ .weather .weather-cover img {aspect-ratio:1.59;object-position:50% 50%;margin-bottom:14px}
+ .weather .weather-time {display:flex;justify-content:space-between;gap:5px;padding:0;border:0}
+ .weather .weather-time time {font-size:1.32rem;padding-top:.14em}
+ .ap-sub main .chronicle .weather-cover h3 {font-size:clamp(1.15rem,5vw,1.42rem);margin-top:5px}
+ .weather-cover .ico {display:none}
+ .score-pair {display:block;margin-top:12px;padding-block:5px}
+ .score-pair>div,.score-pair>div+div {justify-content:space-between;gap:4px;padding-block:7px}
+ .score-pair dt {font-size:.845rem}
+ .score-pair dd {font-size:1.59rem}
+ .weather .record-link {font-size:14px;gap:7px}
+ .chronicle p.record-caption {font-size:.84rem;margin-top:10px}
+ .record-more summary {font-size:15px;min-height:56px}
+ .after-race {margin-top:42px}
+ .after-rows a {grid-template-columns:minmax(0,1fr) auto 18px;gap:3px 9px;padding:13px 0}
+ .after-rows time {grid-row:1;font-size:.84rem}
+ .after-rows a>span:not(.sr-only) {grid-row:2;grid-column:1;font-weight:590}
+ .after-rows a>b,.after-rows a>.ico {grid-row:1/3;align-self:center}
+ .after-rows a>b {grid-column:2}
+ .after-rows a>.ico {grid-column:3}
+}
+@media(max-width:380px){
+ .ap-sub main .chronicle h1 {font-size:clamp(1.78rem,8.7vw,2rem)}
+ .ap-sub main .chronicle .weather-cover h3 {font-size:clamp(1.06rem,5.24vw,1.18rem)}
+ .weather .weather-time {font-size:12px}
+ .weather .weather-time time {font-size:1.23rem}
+ .record-link {font-size:14px}
+}
+
+/* Long reads and the evidence the reader can open at original size. */
+.race-intro,.entry-row {
+  display:grid;grid-template-columns:minmax(0,.865fr) minmax(0,1.135fr);
+  gap:var(--space);align-items:center
+}
+.race-intro {min-height:min(435px,47svh)}
+.intro-lines h1 {margin-bottom:.54em}
+.intro-lines p {max-width:29em}
+.intro-lines .record-link {margin-top:1.2em}
+.intro-lines p b,.intro-lines p strong {white-space:nowrap}
+.race-art img {display:block;width:100%;height:auto;aspect-ratio:1.75;object-fit:cover;border-radius:2px}
+.race-art figcaption {display:flex;align-items:center;justify-content:space-between;gap:4px 18px;flex-wrap:wrap;margin-top:8px}
+.race-art a {font-size:14px}
+.evidence-pages {margin-top:var(--chapter);border-top:1px solid var(--ink);padding-top:clamp(30px,3.35vw,52px)}
+.evidence-pages .record-kicker {margin-bottom:13px}
+.evidence-pages .source-caption {margin-top:.7rem;font-size:.96rem;line-height:1.84}
+.entry-row {border-top:1px solid var(--line);padding-block:clamp(30px,3.9vw,58px)}
+.entry-row:first-of-type {margin-top:clamp(24px,2.5vw,39px)}
+.observation-time {display:flex;align-items:center;gap:17px;line-height:1.4;font-size:15px;color:var(--muted);font-weight:510}
+.observation-time time {
+  font:550 clamp(2rem,3.36vw,3.16rem)/1.04 var(--serif);color:var(--highlight);
+  font-variant-numeric:tabular-nums;padding-top:.18em
+}
+.entry-text h3 {margin:.6em 0 .5em}
+.entry-text h3 span {white-space:nowrap}
+.entry-text p {font-size:clamp(1rem,1.2vw,1.085rem)}
+.entry-text a.record-link, .report-note a.record-link {margin-top:14px}
+.short-facts {display:flex;flex-wrap:wrap;gap:14px clamp(20px,2.45vw,38px);margin:24px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.short-facts dt {font-size:14px;line-height:1.6;color:var(--muted)}
+.short-facts dd {font:570 1.04rem/1.54 var(--sans);font-variant-numeric:tabular-nums;margin-top:4px;text-transform:none}
+.entry-row figure {max-width:100%;width:100%;margin:0}
+.score-print {display:grid;justify-items:center;gap:18px}
+.score-print a {display:block;max-width:100%;width:fit-content;border-radius:1px;outline-offset:6px}
+.score-print a:hover {outline:1px solid var(--accent)}
+.score-print img {display:block;max-width:100%;height:auto;border:1px solid var(--line)}
+.score-print figcaption {max-width:34em;width:100%;text-align:left}
+.first-sun {
+  background:var(--surface);padding:clamp(18px,2.6vw,40px);border-start-start-radius:0;
+  border-top:2px solid var(--accent)
+}
+.first-sun figcaption {font:600 clamp(1.35rem,1.7vw,1.62rem)/1.52 var(--serif);margin-bottom:1rem}
+.chronicle table {width:100%;border-collapse:collapse;table-layout:auto;line-height:1.5;font:480 16px/1.52 var(--sans);font-variant-numeric:tabular-nums}
+.chronicle :is(td,th) {text-align:right;border-block-end:1px solid var(--line);font-weight:490;padding:11px 0}
+.chronicle th:first-child {text-align:left}
+.chronicle thead th {color:var(--muted);font-size:14px}
+.first-sun tbody tr:first-child td:last-child {color:var(--highlight);font-weight:670}
+.first-sun tbody td:last-child {font:580 1.7rem/1.44 var(--serif);font-variant-numeric:tabular-nums;padding:11px 0 6px}
+.first-sun p {margin-top:1rem}
+.record-more.metrics-note {margin-top:0}
+.record-more.compare-rounded+section,.record-more.metrics-note+.report-note {border-top:none}
+.archive-proof,.evidence-pages+.report-note {margin-top:0;border-top:0;padding-top:var(--chapter)}
+.archive-proof .record-kicker {margin-bottom:11px}
+.archive-proof .proof-download {margin-top:16px;flex-wrap:wrap;gap:4px 8px}
+.proof-download small {font:450 .84rem/1.6 var(--sans);color:var(--muted)}
+.verify-data {margin-top:14px}
+.verify-data :is(code,samp) {font:400 .845rem/1.7 ui-monospace,Consolas,monospace;color:var(--ink)}
+.verify-data pre {white-space:pre-wrap;overflow-wrap:anywhere;padding:1.2em;margin:16px 0;line-height:1.4;background:var(--surface);border-radius:3px}
+.verify-data pre code {white-space:inherit;overflow-wrap:anywhere}
+.verify-data code.digest {display:block;overflow-wrap:anywhere;padding:.65em 0 0}
+.package-fingerprint {font-size:14px}
+.report-note p b {font-weight:600}
+.report-note .record-more {margin-top:1.05rem}
+.proof-foot {margin-top:var(--chapter);padding-top:21px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;font-size:15px}
+.proof-foot nav {display:flex;gap:20px;flex-wrap:wrap}
+.proof-foot nav a {display:inline-flex;align-items:center;min-height:44px}
+.two-counts dl {margin-top:20px;border-top:1px solid var(--line)}
+.two-counts dl>div {display:flex;justify-content:space-between;gap:5px 16px;flex-wrap:wrap;line-height:1.7;padding-block:12px;border-bottom:1px solid var(--line)}
+.two-counts dt {font-size:16px;color:var(--muted)}
+.two-counts dd {font-weight:600;font-variant-numeric:tabular-nums}
+/* The original chart used a fixed light card. Use the article palette
+   on this page, including descendants that define their own ink. */
+.ap-sub main .update-entry .progress-plate {
+  color-scheme:inherit;
+  --ink:inherit;--accent:inherit;--muted:inherit;--line:inherit;
+  --white:inherit;--paper-deep:inherit;
+  color:var(--ink);background:var(--surface);border:0;border-radius:0;
+  border-top:2px solid var(--highlight);padding:clamp(18px,3.4vw,44px)
+}
+.ap-sub main .update-entry .progress-plate figcaption {color:var(--ink);font:600 clamp(1.35rem,2vw,1.75rem)/1.48 var(--serif)}
+.ap-sub main .update-entry .progress-plate .legend {margin:13px 0 11px;font-size:.9rem}
+.ap-sub main .update-entry .progress-plate .obs {min-height:75px;font-size:15px;grid-template-columns:8.4rem minmax(0,1fr)}
+.ap-sub main .update-entry .progress-plate .rail {background:var(--line)}
+.ap-sub main .update-entry .progress-plate .rail b {
+  font-size:1rem;font-weight:600;font-variant-numeric:tabular-nums;
+  width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal
+}
+.ap-sub main .update-entry .progress-plate .first b {color:var(--highlight)}
+.ap-sub main .update-entry .progress-plate .second b {color:var(--accent)}
+.ap-sub main .update-entry .progress-plate .legend .leader::before,.ap-sub main .update-entry .progress-plate .first {background:var(--highlight)}
+.ap-sub main .update-entry .progress-plate p,.ap-sub main .update-entry .progress-plate time {color:var(--muted);line-height:1.7}
+@media(max-width:1100px) and (min-width:901px){
+ .race-intro,.entry-row {grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:32px}
+ .ap-sub main .race-intro h1 {font-size:3.74vw}
+ .chronicle .short-facts {gap:14px 20px}
+ .entry-text .short-facts dd {font-size:1rem}
+ .ap-sub main .update-entry .progress-plate .obs {grid-template-columns:6.8rem minmax(0,1fr)}
+}
+@media(max-width:900px){
+ .ap-sub .chronicle.race-report,.ap-sub .chronicle.update-entry {max-width:690px}
+ .race-intro,.entry-row {grid-template-columns:minmax(0,1fr);gap:28px;align-items:start;min-height:0}
+ .intro-lines h1 {margin-bottom:.42em}
+ .intro-lines p {max-width:38em}
+ .intro-lines .record-link {margin-top:10px}
+ .entry-row {gap:24px}
+ .score-print {justify-items:start;gap:14px}
+ .score-print figcaption {max-width:37em}
+ .entry-text h3 {margin:.45em 0}
+ .race-art figcaption {margin-top:3px}
+}
+@media(max-width:600px) {
+ .race-intro {gap:18px}
+ .entry-text p,.intro-lines p {line-height:1.87}
+ .short-facts {gap:14px 22px;margin-top:20px;padding-top:15px;justify-content:space-between}
+ .short-facts dt {font-size:13px}
+ .short-facts dd {font-size:15px}
+ .chronicle .entry-text h3 {font-size:1.325rem}
+ .first-sun {padding:19px 16px}
+ .first-sun td,.first-sun tbody th,.rain-records :is(td,th) {font-size:14px}
+ .first-sun tbody td:last-child {font-size:1.42rem}
+ .ap-sub main .update-entry .progress-plate {padding:18px 16px}
+ .ap-sub main .update-entry .progress-plate .obs {grid-template-columns:6.2rem minmax(0,1fr);font-size:13px;min-height:68px}
+ .ap-sub main .update-entry .progress-plate .rail b {font-size:14px}
+ .two-counts dl>div {display:grid}
+ .two-counts dd {font-size:1.14rem}
+}
+@media(max-width:380px){
+ .short-facts {gap:12px 15px}
+ .short-facts dd {font-size:14px}
+ .proof-download small {padding-left:26px}
+ .ap-sub main .update-entry .progress-plate .obs {grid-template-columns:4.6rem minmax(0,1fr)}
+ .ap-sub main .update-entry .progress-plate time {white-space:normal}
+ .first-sun {padding:16px 13px}
+ .first-sun thead th {font-size:13px}
+}
+
+/* The two plots use the same 165 observations and the same elapsed-time axis.
+   Only the measured quantity changes. With no :has(), show all three notes. */
+.summit-trace {
+  display:grid;grid-template-columns:1fr auto;align-items:center;
+  min-width:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);
+  padding-top:11px;font:480 .91rem/1.6 var(--sans);font-variant-numeric:tabular-nums
+}
+.summit-trace figcaption {color:var(--ink);display:flex;align-items:center;flex-wrap:wrap;gap:2px 14px;font-size:14px}
+.summit-trace figcaption strong {font-weight:610}
+.summit-trace figcaption a {font-size:13px;padding:3px 0}
+.summit-trace fieldset {min-width:0;border:0;margin:0;padding:0;display:none}
+.summit-trace label {position:relative;display:flex;align-items:center;cursor:pointer}
+.summit-trace label input {position:absolute;width:1px;height:1px;white-space:nowrap;overflow:hidden;clip-path:inset(50%);margin:0}
+.summit-trace label span {display:flex;min-height:44px;align-items:center;justify-content:center;width:100%;color:var(--muted);font-size:14px;font-weight:530}
+.summit-trace label:hover span {color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+/* Arrow navigation in WebKit can focus a radio without matching :focus-visible. */
+.summit-trace input:focus+span {outline:2px solid var(--accent);outline-offset:2px}
+.summit-trace .metric-choices {align-items:center;gap:3px}
+.summit-trace .metric-choices label {min-height:44px}
+.summit-trace .metric-choices label span {min-height:34px;border-radius:3px;padding:6px 14px;line-height:1.5}
+.summit-trace .metric-choices input:checked+span {color:var(--paper);background:var(--ink)}
+.summit-trace .plot-space {
+  grid-column:1/-1;margin:30px 7px 51px 53px;height:clamp(180px,15vw,245px);
+  position:relative;font:500 12.5px/1.4 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums
+}
+.metric-plane {position:absolute;inset:0}
+.metric-plane .guide {height:0;position:absolute;width:100%;border-top:1px dashed var(--line)}
+.metric-plane .guide b {position:absolute;right:calc(100% + 10px);top:0;transform:translateY(-54%);white-space:nowrap;font-weight:inherit}
+.metric-plane svg {position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;z-index:1}
+.metric-plane polyline {stroke:var(--accent);stroke-width:2.18;stroke-linejoin:round;stroke-linecap:round}
+.time-span,.trace-dot {display:block;position:absolute}
+.time-span {bottom:0;top:0;background:color-mix(in srgb,var(--highlight) 10%,transparent);border-inline:1px solid color-mix(in srgb,var(--highlight) 48%,transparent)}
+.trace-dot {width:12px;height:12px;border:2px solid var(--paper);border-radius:50%;background:var(--highlight);transform:translate(-50%,-50%);z-index:2}
+.x-mark {position:absolute;top:calc(100% + 13px);transform:translateX(-50%);white-space:nowrap}
+.x-mark:first-of-type {transform:none}
+.x-mark:last-of-type {transform:translateX(-100%)}
+.summit-trace .moment-choices {grid-column:1/-1;border-block:1px solid var(--line);gap:0}
+.moment-choices label {flex:1}
+.moment-choices input:checked+span {color:var(--highlight);font-weight:640;box-shadow:0 2px 0 var(--highlight)}
+.trace-captions {grid-column:1/-1}
+.trace-story {padding:19px 0 18px}
+.snap-pair {display:grid;grid-template-columns:1fr 1fr;gap:46px;position:relative}
+.snap-pair::after {content:"→";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--muted);font-size:20px}
+.snap-pair>div {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 9px}
+.snap-pair time {font-size:15px;font-weight:580}
+.snap-pair b,.snap-pair span {white-space:nowrap}
+.snap-pair b {color:var(--highlight);font-size:1.12rem;font-weight:625}
+.snap-pair span {color:var(--muted)}
+.trace-story p {margin-top:8px;font-size:.93rem;line-height:1.78;min-height:3.56em}
+.axis-rank, .trace-point {display:none}
+@supports selector(:has(*)) {
+  .summit-trace fieldset {display:flex}
+  .trace-story {display:none}
+  .summit-trace:has(input[value=rank]:checked) .axis-elo {display:none}
+  .summit-trace:has(input[value=rank]:checked) .axis-rank {display:block}
+  .summit-trace:has(input[value=rank]:checked) .snap-pair b {font-size:inherit;color:var(--muted);font-weight:inherit}
+  .summit-trace:has(input[value=rank]:checked) .snap-pair span {font-size:1.12rem;color:var(--highlight);font-weight:625}
+  .summit-trace:has(input[value=drop]:checked) .frame-drop,
+  .summit-trace:has(input[value=fifth]:checked) .frame-fifth,
+  .summit-trace:has(input[value=top]:checked) .frame-top {display:block}
+}
+@media(max-width:1120px) and (min-width:901px), (max-width:550px) {
+ .snap-pair {gap:32px}
+ .snap-pair time {flex:1 0 100%;color:var(--muted);font-size:13px}
+ .snap-pair>div {gap:0 5px;justify-content:start}
+ .snap-pair span {margin-left:auto}
+ .summit-trace figcaption {flex-direction:column;align-items:start;gap:1px}
+ .summit-trace .metric-choices label span {padding:5px 11px}
+}
+@media(max-width:900px) {
+ .summit-trace .plot-space {height:clamp(163px,30vw,210px)}
+}
+@media(max-width:460px) {
+ .summit-trace .plot-space {margin:20px 5px 46px 42px;font-size:12px}
+ .metric-plane .guide b {right:calc(100% + 7px)}
+ .metric-plane polyline {stroke-width:1.9}
+ .trace-dot {width:11px;height:11px}
+ .trace-story {padding:14px 0}
+ .trace-story p {font-size:14px;min-height:5.34em}
+ .snap-pair span,.snap-pair b,.trace-story .snap-pair>div {font-size:.875rem}
+ .summit-trace:has(input[value=rank]:checked) .snap-pair span,.snap-pair b {font-size:1rem}
+}
+@media(max-width:380px) {
+ .summit-trace figcaption {font-size:.79rem}
+ .summit-trace .metric-choices label span {padding-inline:8px;font-size:13px}
+ .snap-pair {gap:25px}
+ .snap-pair span {margin-left:0}
+ .snap-pair::after {font-size:1rem}
+ .snap-pair>div {justify-content:space-between}
+ .summit-trace:has(input[value=rank]:checked) .snap-pair span,.snap-pair b {font-size:.91rem}
+}
+@media(forced-colors:active) {
+ .summit-trace label input:checked+span {text-decoration:underline;text-underline-offset:4px}
+ .summit-trace label input:focus+span {outline:2px solid Highlight;outline-offset:1px}
+ .metric-plane polyline {stroke:CanvasText}
+ .trace-dot {background:Highlight;forced-color-adjust:none}
+}
+@media print {
+ .ap-sub .chronicle {padding-top:0}
+ .summit-trace fieldset {display:none}
+ .summit-trace .trace-story {display:block;break-inside:avoid}
+ .entry-row,.score-print,.proof-foot {break-inside:avoid}
+}
+
+/* One dot per official outcome in the full SV batch. */
+.chronicle .rain-tally {
+  margin-top:var(--chapter);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
+  gap:12px clamp(36px,7vw,112px);
+  border-block-start:1px solid var(--line);
+  padding-block-start:var(--space);
+  scroll-margin-top:calc(var(--bar-height) + 26px);
+}
+.chronicle .rain-tally .tally-lead p.record-kicker {margin:0 0 15px}
+.chronicle .tally-lead h2 + p {margin-top:1.05em}
+.chronicle .tally-lead strong {color:var(--highlight)}
+.chronicle .tally-figure, .chronicle .tally-figure dl {margin:0}
+.chronicle .tally-figure {align-self:center;min-width:0}
+.chronicle .tally-figure figcaption {
+  display:flex;align-items:baseline;justify-content:space-between;gap:5px 12px;
+  flex-wrap:wrap;margin:0 0 16px;color:var(--ink);font:570 1.05rem/1.5 var(--sans)
+}
+.chronicle .tally-figure figcaption span:last-child,
+.chronicle .tally-figure p {color:var(--muted);font:450 .9rem/1.65 var(--sans)}
+.chronicle .tally-figure p {margin-top:13px}
+.chronicle .tally-figure dl {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0;
+  border-block:1px solid var(--line);
+  padding:1em 0;
+}
+.tally-figure dl>div {--dot:var(--accent);min-width:0;padding-inline-end:clamp(12px,2.4vw,38px)}
+.tally-figure dl>div+div {--dot:var(--highlight);padding-inline-end:0;padding-inline-start:clamp(12px,2.4vw,38px);border-inline-start:1px solid var(--line)}
+.tally-figure dt,.tally-figure dd {font:520 1rem/1.6 var(--sans);color:var(--ink);margin:0}
+.chronicle .tally-figure dd strong {display:inline-block;font:530 clamp(2.6rem,4vw,3.7rem)/.98 var(--serif);letter-spacing:-.025em;padding-top:.16em;color:var(--dot)}
+.tally-bits {display:grid;grid-template-columns:repeat(10,1fr);gap:5px clamp(3px,.48vw,8px);margin:12px 0;max-width:218px}
+.tally-bits i {display:block;width:100%;aspect-ratio:1;border-radius:50%;background:var(--dot);border:1.6px solid var(--dot)}
+.tally-bits i.open {background:transparent}
+.chronicle .tally-results {color:var(--muted);font-variant-numeric:tabular-nums}
+.rain-tally details {grid-column:1/-1;margin-top:1.2em}
+.tally-scope {width:100%;max-width:31em;font:500 1rem/1.55 var(--sans);margin-top:1.2em;margin-bottom:1.4em;border-collapse:collapse;color:var(--ink)}
+.tally-scope caption {font-weight:580;text-align:left;padding-bottom:.5em}
+.tally-scope :is(td,th) {border-bottom:1px solid var(--line);padding:.65em .25em;text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.tally-scope :is(td,th):first-child {padding-left:0;text-align:left}
+.tally-scope tr:last-child td {font-weight:650}
+.rain-tally .record-link {margin-top:.6em}
+@media(max-width:880px) {
+  .chronicle .rain-tally {display:block}
+  .chronicle .tally-figure {margin:28px 0 0;max-width:555px}
+  .tally-lead h2 br {display:none}
+  .tally-figure dl>div {padding-inline-end:clamp(14px,5vw,40px)}
+  .tally-figure dl>div+div {padding-inline-start:clamp(14px,5vw,40px)}
+  .tally-bits {gap:clamp(3px,1.4vw,8px)}
+}
+@media(max-width:500px) {
+  .tally-lead h2 br {display:block}
+  .tally-scope {font-size:.93rem}
+}
+@media(forced-colors:active) {
+  .tally-bits i {forced-color-adjust:none;background:CanvasText;border-color:CanvasText}
+  .tally-bits i.open {background:Canvas}
+}
+@media print {
+  .tally-bits i {print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+.chronicle .compare-rounded.record-more>div {max-width:50em}
+.score-math {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));
+  gap:24px;margin-block:1.4em 1em;
+}
+.chronicle .score-math>div {display:grid;align-content:start;gap:5px;border-inline-start:2px solid var(--accent);padding-left:1.05rem}
+.chronicle .score-math>div+div {border-color:var(--highlight)}
+.ap-sub main .chronicle .score-math h3 {font-size:1.2rem}
+.chronicle .score-math span {font:470 1rem/1.64 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.chronicle .score-math strong {font:600 clamp(1.5rem,2.4vw,1.85rem)/1.3 var(--serif);font-variant-numeric:tabular-nums}
+.chronicle .score-math a {justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-weight:530}
+/* Keep each thought together. The details and snapshots remain available as footnotes. */
+.ap-sub main .chronicle .book-head h1 span {display:inline-block;text-wrap:balance}
+.chronicle .book-head>p {text-wrap:pretty}
+.chronicle .record-more summary {padding-inline-end:5px}
+.chronicle .weather .record-link {margin-top:.5rem}
+.chronicle .weather-cover img {aspect-ratio:1.94;object-position:50% 40%}
+@media(min-width:761px) {
+  .chronicle .book-head {grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end}
+}
+@media(max-width:960px) {
+  .chronicle .book-head {display:block}
+}
+@media(max-width:640px) {
+  .chronicle .weather-cover img {aspect-ratio:1.42;object-position:center}
+  .chronicle .weather .record-link {font-size:.87rem;gap:.35em}
+  .chronicle .weather .record-link svg {width:1em}
+}
+.chronicle .two-endings {margin-top:20px;border-block:1.5px solid var(--highlight)}
+.chronicle .two-endings summary {color:var(--highlight);min-height:70px;font-size:1.07rem}
+.chronicle .two-endings>div {max-width:43em}
+.chronicle .two-endings h2 {line-height:1.58;margin-bottom:.52em}
+.chronicle .two-endings .record-link {margin-top:12px}
+.chronicle p.record-caption {text-wrap:pretty}
+.chronicle .score-print figcaption,.chronicle .race-art figcaption {text-wrap:balance}
+.chronicle .summit-trace .metric-choices label span {min-width:46px;justify-content:center}
+.chronicle .summit-trace .metric-choices label {min-width:46px}
+.chronicle .summit-trace .metric-choices {flex-shrink:0}
+.chronicle .intro-lines :is(.record-link,.intro-link) {font-size:.96rem}
+.intro-route {display:flex;align-items:center;gap:.2em 1.45em;margin-top:1.15em;flex-wrap:wrap}
+.chronicle .intro-route a.record-link {margin:0;min-height:46px}
+.chronicle .intro-route a+ a {font-size:.88rem;font-weight:490}
+.chronicle .intro-route a:first-child {color:var(--highlight)}
+.chronicle .score-print ~ a {margin-top:.5em}
+.intro-lines h1>span,.ap-sub .book-head h1>span {display:block}
+.chronicle .intro-lines h1 {text-wrap:balance}
+.chronicle .entry-row .entry-text p a {display:inline-block;white-space:normal;margin-inline-start:.25em}
+.chronicle .book-head .record-kicker a {text-underline-offset:.25em}
+@media(max-width:358px) {
+  .summit-trace .x-mark:nth-last-of-type(2) {display:none}
+}
+@media(max-width:500px) {
+ .chronicle .weather-pair {gap:clamp(14px,4vw,24px)}
+ .ap-sub main .chronicle .intro-lines h1,.ap-sub main .chronicle .book-head h1 {font-size:clamp(1.75rem,8.15vw,2.18rem)}
+ .ap-sub main .chronicle .intro-lines h1 em {font-size:1.2em}
+ .chronicle .intro-route {margin-top:.75rem;gap:5px 16px}
+ .chronicle .intro-route a.record-link {font-size:.92rem}
+}
+.ap-sub main .update-entry .progress-plate .rail {margin-inline:10px}
+.ap-sub main .update-entry .progress-plate .legend .runner::before,.ap-sub main .update-entry .progress-plate .second {
+  background:var(--surface);border:2px solid var(--accent)
+}
+.ap-sub main .update-entry .progress-plate .obs {border-color:var(--line)}
+.ap-sub main .update-entry .progress-plate .join {background:var(--weak)}
+.ap-sub main .update-entry .progress-plate .legend {color:var(--ink)}
+.ap-sub main .update-entry .progress-plate .rail span {width:8px;height:8px}
+@media(max-width:375px) {
+  .ap-sub main .update-entry .progress-plate .rail {margin-inline:10px 12px}
+  .ap-sub main .update-entry .progress-plate .obs {min-height:76px}
+  .ap-sub main .update-entry .progress-plate .rail span {width:7px;height:7px}
+  .ap-sub main .update-entry .progress-plate .legend {font-size:13px;gap:.5rem .75rem}
+}
+/* The evening comeback sits alongside a short, chronological score strip. */
+.return-story {
+  margin-top:var(--chapter);
+  border-top:2px solid var(--ink);
+  padding-top:var(--space);
+  display:grid;
+  grid-template-columns:minmax(0,.78fr) minmax(0,1.16fr);
+  gap:clamp(38px,7.3vw,118px);
+  scroll-margin-top:calc(var(--bar-height) + 20px);
+}
+.ap-sub main .chronicle .return-prelude h2 {font-size:clamp(1.65rem,2.46vw,2.35rem);letter-spacing:-.028em}
+.return-prelude h2 em {display:inline-block;font-weight:580;font-size:1.25em;line-height:1.44;color:var(--highlight);font-style:normal}
+.return-prelude>p:not(.record-kicker) {margin-top:1.05em}
+.return-prelude .record-link {margin-top:.8em}
+.return-ledger {--clock:4.8rem;--space-between:clamp(16px,2.2vw,32px)}
+.late-run {margin:0;list-style:none;padding:0}
+.late-run li, .catch-up summary {
+  display:grid;
+  grid-template-columns:var(--clock) minmax(0,1fr) max-content;
+  gap:10px var(--space-between);
+  align-items:baseline;
+}
+.late-run li {padding-block:21px;border-top:1px solid var(--line)}
+.late-run li:first-child {padding-top:0;border-top:0}
+.late-run time,.chronicle .catch-up time {font:580 1.18rem/1.2 var(--sans);font-variant-numeric:tabular-nums;color:var(--accent)}
+.chronicle .catch-up time {color:var(--highlight)}
+.ap-sub main .chronicle .late-run h3 {font:600 1.13rem/1.48 var(--sans);letter-spacing:0}
+.late-run p {margin-top:6px;font-size:.94rem;line-height:1.76}
+.late-elo {font:560 1.66rem/1.25 var(--serif);font-variant-numeric:tabular-nums}
+.chronicle .catch-up {margin:0;border-block:1px solid var(--highlight)}
+.chronicle .catch-up summary {min-height:72px;color:var(--highlight);padding-block:21px;align-items:center;font-size:1.08rem}
+.chronicle .catch-up summary:hover span {text-decoration:underline;text-underline-offset:5px}
+.chronicle .catch-up>div h3 {margin-bottom:.74em;font-size:1.46rem}
+.chronicle .catch-up>div h3 span {white-space:nowrap;color:var(--highlight)}
+.chronicle .catch-up .record-link {margin-top:.8em}
+.chronicle .night-log {margin-top:0;border-top:0}
+.chronicle .night-log summary {font-weight:480;font-size:.94rem;color:var(--muted)}
+.chronicle .night-log caption {text-align:left;font-weight:600;margin:0 0 .4em}
+.chronicle .night-log table {margin:0 0 1em;font-size:.96rem}
+@media(max-width:940px) {
+  .return-story {grid-template-columns:1fr;gap:26px}
+  .return-ledger {--space-between:24px}
+}
+@media(max-width:640px) {
+  .return-ledger {--clock:3.3rem;--space-between:14px}
+  .late-run li {gap:4px var(--space-between);padding-block:17px}
+  .late-run li>div {display:contents}
+  .late-run li p {grid-row:2;grid-column:2/-1;margin:0}
+  .late-run time,.chronicle .catch-up time {font-size:1rem}
+  .ap-sub main .chronicle .late-run h3 {font-size:1rem}
+  .late-elo {font-size:1.35rem}
+  .chronicle .catch-up summary {min-height:65px;font-size:1rem}
+}
+@media(max-width:380px) {
+  .return-ledger {--space-between:9px}
+  .late-run li {grid-template-columns:1fr max-content;gap:5px 14px}
+  .late-run li time {grid-area:1/1;color:var(--accent)}
+  .late-run li .late-elo {grid-area:1/2}
+  .late-run li h3 {grid-area:2/1/3/-1}
+  .late-run li p {grid-area:3/1/4/-1}
+}
+
