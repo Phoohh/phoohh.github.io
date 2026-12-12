@@ -1,8 +1,47 @@
 // Keep the native Showdown viewer intact. Chinese notes stay outside it.
 const host=document.querySelector('battle-replay');
 const frame=host?.querySelector('iframe');
+// A script-free visit can jump to the original MP4 timing. With the
+// interactive player, retain the regular Showdown link and share target.
+for (const a of document.querySelectorAll('battle-replay a[data-replay-href]')) {
+  a.href = a.dataset.replayHref;
+}
+
+// Some browsers eagerly download images in closed details when scripts
+// are disabled. Keep the picture dormant even on those connections.
+for (const box of document.querySelectorAll('.turn-still')) {
+  const template = box.querySelector('template[data-still]');
+  if (!template) continue;
+  const show = () => {
+    if (!box.open) return;
+    box.removeEventListener('toggle', show);
+    const img = document.importNode(template.content.querySelector('img'),false);
+    const a = template.parentElement;
+    img.addEventListener('load', () => a.replaceChildren(img), {once:true});
+    // In case of an error leave the direct link available.
+    img.src = a.href;
+  };
+  box.addEventListener('toggle',show);
+  show();
+}
+
+// Keep paragraph links in reading mode when changing languages. The
+// translated editions have a turn list, but no matching paragraph anchors.
+function translateReadingLink() {
+  const paragraph = location.hash === '#turns-title' ||
+    /^#note-\d+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+  if (!paragraph && (location.hash === '#watch' ||
+      (!location.hash && new URL(location.href).searchParams.has('turn')))) return;
+  for(const lang of document.querySelectorAll('a[data-language-link]')){
+    const url=new URL(lang.href);
+    url.searchParams.delete('turn');
+    url.hash=paragraph?'turns-title':'';
+    if(lang.href!==url.href)lang.href=url;
+  }
+}
+
 // Pair the active turn with a short observation. Full notes stay in the chapter list.
-function present(replay, player) {
+function present(replay, player, initial) {
   const toolbar = replay.querySelector('.replay-top');
   const panel = replay.querySelector('.cn-film');
   if(!panel || !toolbar) return;
@@ -13,7 +52,7 @@ function present(replay, player) {
   const header=document.querySelector('.ap-header');
   const screen=replay.querySelector('.screen');
   function alignScene(){
-    if(document.fullscreenElement||film.webkitDisplayingFullscreen)return;
+    if(!replay.classList.contains('arena-ready')||document.fullscreenElement||film.webkitDisplayingFullscreen)return;
     const top=header?.getBoundingClientRect().bottom || 0;
     const box=screen.getBoundingClientRect();
     const scene=(panel.open?film:player).getBoundingClientRect();
@@ -32,8 +71,7 @@ function present(replay, player) {
   const controls = [...toolbar.querySelectorAll('button[data-view]')];
   const original = replay.querySelector('[data-standalone]');
   const origin = new URL(original.href).origin;
-  const requested = Number(new URL(location.href).searchParams.get('turn'));
-  let current = Number.isInteger(requested) && requested>0 && requested<=Number(replay.dataset.total) ? requested : 0;
+  let current = initial;
   const waiting = comment.querySelector('[data-loading]');
   const ready = () => player.contentDocument?.getElementById('viewer')?.dataset.ready === 'true';
   const standby = replay.querySelector('.native-standby');
@@ -70,17 +108,6 @@ function present(replay, player) {
   }
   // The player's ready message means its controls work. It can arrive much
   // earlier than the artwork. Hold only explicit jumps and the opening scene.
-  // The two translated editions share a key-turn list but do not have the
-  // Chinese paragraph anchors. Keep reading mode when switching languages.
-  function translateReadingLink() {
-    if(!marks.some(link=>'#'+link.id===location.hash))return;
-    for(const lang of document.querySelectorAll('a[data-language-link]')){
-      const url=new URL(lang.href);
-      url.searchParams.delete('turn');
-      url.hash='turns-title';
-      if(lang.href!==url.href)lang.href=url;
-    }
-  }
   const readNow = standby.querySelector('[data-read-turn]');
   const sceneTitle = standby.querySelector('[data-scene-title]');
   const send = (turn,play) => player.contentWindow?.postMessage(
@@ -169,13 +196,23 @@ function present(replay, player) {
         if(location.hash!==target)return;
         const url=new URL(location.href);
         url.searchParams.delete('turn');
-        history.replaceState(null,'',url);
-        translateReadingLink();
+        history.replaceState(history.state,'',url);
+        returnToReading();
         link.focus({preventScroll:true});
+        // Native fragment scrolling can run while the failed viewer still
+        // occupies the top of this column. Align after restoring the essay.
+        const alignNote=()=>{
+          if(location.hash!==target || document.activeElement!==link)return;
+          const rect=link.getBoundingClientRect();
+          const bar=header?.getBoundingClientRect().bottom||0;
+          if(rect.top<bar+1 || rect.top>innerHeight*.5 || rect.bottom>innerHeight)
+            link.scrollIntoView({block:'start',behavior:'instant'});
+        };
+        alignNote();
+        requestAnimationFrame(alignNote);
       };
       if(location.hash===target){
         tidy();
-        link.scrollIntoView({block:'start',behavior:'instant'});
       }else{
         window.addEventListener('hashchange',tidy,{once:true});
         location.replace(target);
@@ -229,8 +266,8 @@ function present(replay, player) {
     const target=marks.find(a=>+a.dataset.turn>current);
     if(target)target.click();
   });
-  track.track.mode='hidden';
   track.addEventListener('load',()=>show(current));
+  track.track.mode='hidden';
   film.addEventListener('timeupdate',()=>{
     if(!panel.open||film.seeking||film.readyState<1)return;
     show(times.reduce((n,[k,time])=>time<=film.currentTime+.005?k:n,0));
@@ -242,6 +279,14 @@ function present(replay, player) {
   window.addEventListener('message',e=>{
     if(e.source!==player.contentWindow||e.origin!==origin)return;
     queueMicrotask(translateReadingLink);
+    // A slow renderer can finish upgrading after the reader has already
+    // returned to the text. A late ready message must not restart the scene.
+    if(!replay.classList.contains('arena-ready')){
+      if(e.data?.type==='alphapoke-replay-ready' ||
+         (e.data?.type==='alphapoke-replay-state' && ready() &&
+          player.contentDocument.getElementById('viewer').dataset.playing==='true'))send(current,false);
+      return;
+    }
     if(e.data?.type==='alphapoke-replay-ready')return notice();
     if(panel.open||e.data?.type!=='alphapoke-replay-state')return;
     if(pending){
@@ -263,6 +308,7 @@ function present(replay, player) {
     cancelScene();
     controls.forEach(c=>c.setAttribute('aria-pressed',String((c.dataset.view==='film')===hd)));
     if(hd){
+      if(film.dataset.poster && !film.hasAttribute('poster'))film.poster=film.dataset.poster;
       if(film.error || film.networkState===film.NETWORK_NO_SOURCE)unavailable();
       send(turn,false);
       film.currentTime=times.find(([n])=>n===turn)?.[1] || 0;
@@ -297,6 +343,21 @@ function present(replay, player) {
       replay.scrollIntoView({block:'start',behavior:'instant'});
     }
   });
+  function returnToReading(){
+    const url=new URL(location.href);
+    if (url.hash==='#watch' || (!url.hash && url.searchParams.has('turn'))) return;
+    cancelScene();
+    if (!film.paused)film.pause();
+    if (ready() && player.contentDocument.getElementById('viewer').dataset.playing==='true')send(current,false);
+    if(url.searchParams.has('turn')){
+      url.searchParams.delete('turn');
+      history.replaceState(history.state,'',url);
+    }
+    replay.classList.remove('arena-ready');
+    translateReadingLink();
+  }
+  window.addEventListener('popstate',returnToReading);
+  window.addEventListener('hashchange',returnToReading);
   panel.querySelector('summary').hidden=true;
   toolbar.hidden=false;
   replay.classList.add('arena-ready');
@@ -304,4 +365,111 @@ function present(replay, player) {
   if(!panel.open)openScene(current, current>0 || location.hash==='#watch');
   show(current);
 }
-if(frame)present(host,frame);
+
+// Opening the essay should never fetch a replay client, battle sprites,
+// video poster or captions. Old ?turn=…#watch URLs still start immediately.
+if (host && frame) {
+  const marks = [...host.querySelectorAll('a[data-turn]')];
+  const checkTurn = () => {
+    const requested=Number(new URL(location.href).searchParams.get('turn'));
+    return Number.isInteger(requested) && requested>0 && requested<=Number(host.dataset.total) ? requested : 0;
+  };
+  const reader = () => location.hash==='#decision' || location.hash==='#turns-title' ||
+    marks.some(a => '#'+a.id===location.hash);
+  let launched=false;
+  let readingSpot, opener;
+  function launch(turn) {
+    if (launched) {
+      host.classList.add('arena-ready');
+      // Forward can restore a paused player without a new state message.
+      for(const lang of document.querySelectorAll('a[data-language-link]')){
+        const url=new URL(lang.href);
+        if(turn) url.searchParams.set('turn',String(turn));
+        else url.searchParams.delete('turn');
+        url.hash='watch';
+        if(lang.href!==url.href)lang.href=url;
+      }
+      return;
+    }
+    launched=true;
+    if (!frame.hasAttribute('src')) {
+      // WebKit records about:blank as a separate history step if an
+      // already attached iframe is navigated after the page has loaded.
+      // Attach the same node with its initial URL so Back returns to the
+      // paragraph instead of a blank player. The shared controller keeps
+      // its reference to this node.
+      const holder=frame.parentElement;
+      frame.remove();
+      frame.src=frame.dataset.nativeSrc;
+      holder.append(frame);
+    }
+    present(host,frame,turn);
+  }
+  function request(event) {
+    return event.button===0 && !(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey);
+  }
+
+  // Attach during capture so that the first selected chapter, not the next
+  // click, is handled by the same two players and subtitles as a deep link.
+  host.addEventListener('click',event=>{
+    const mark=event.target.closest('a[data-turn]');
+    if(!mark || !request(event))return;
+    if(!launched || (location.hash!=='#watch' && !checkTurn())){
+      const element=opener||mark;
+      readingSpot={element,href:location.href,y:element.getBoundingClientRect().top};
+      history.pushState(history.state, '', location.href);
+    }
+    launch(+mark.dataset.turn);
+  },true);
+  for (const call of document.querySelectorAll('a[data-launch]')) {
+    call.addEventListener('click', event=>{
+      if(!request(event)||!customElements.get('battle-replay'))return;
+      const link=marks.find(a=>a.dataset.turn===call.dataset.launch);
+      if(!link)return;
+      event.preventDefault();
+      opener=call;
+      try{link.click()}finally{opener=null}
+      const view=host.querySelector('.replay-choice button[aria-pressed="true"]');
+      view?.focus({preventScroll:true});
+      host.scrollIntoView({behavior:'instant',block:'start'});
+    });
+  }
+  function address() {
+    if(reader()){
+      translateReadingLink();
+      return;
+    }
+    const wanted=checkTurn();
+    if (wanted || location.hash==='#watch') launch(wanted);
+  }
+  // Back should resume at the same control. Restoring the reading layout
+  // before correcting its position avoids a jump of one player's height.
+  window.addEventListener('popstate',()=>{
+    const spot=readingSpot;
+    if(!spot||location.href!==spot.href)return;
+    // WebKit may restore the :target link visually while still sending
+    // keyboard events into the invisible frame. Re-enter the link only if
+    // both documents report focus.
+    if(document.activeElement===spot.element && frame.contentDocument?.hasFocus()){
+      spot.element.blur();
+      spot.element.focus({preventScroll:true});
+    }
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(location.href!==spot.href||!spot.element.isConnected)return;
+      const el=spot.element,rect=el.getBoundingClientRect();
+      const top=(document.querySelector('.ap-header')?.getBoundingClientRect().bottom||0)+4;
+      const y=Math.min(Math.max(top,spot.y),Math.max(top,innerHeight-rect.height-6));
+      if(Math.abs(rect.top-y)>1)scrollBy({top:rect.top-y,behavior:'instant'});
+      el.focus({preventScroll:true});
+      translateReadingLink();
+    }));
+  });
+  document.querySelector('.ap-language')?.addEventListener('toggle',translateReadingLink);
+  // A History API traversal that also replaces the query may only emit popstate.
+  window.addEventListener('popstate',address);
+  window.addEventListener('hashchange',address);
+  window.addEventListener('pageshow',address);
+  address();
+  // The page's shared custom element may also upgrade after this module.
+  customElements.whenDefined('battle-replay').then(()=>queueMicrotask(translateReadingLink));
+}
