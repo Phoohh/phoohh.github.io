@@ -96,7 +96,8 @@ if (!document.querySelector('battle-replay,#battle-index')) {
   function group(ids, target = '') {
     for (const id of ids.split(' ')) equivalents.set('#'+id, target);
   }
-  group('ap-fill chart-alt chart-desc', 'ladder-climb');
+  group('ap-fill chart-alt chart-desc chart-value pursuit chase-title day-02 day-03 day-04 day-05 day-title-2 day-title-3 day-title-4 day-title-5', 'ladder-climb');
+  group('same-ending','results');
   group('third-guess third-result', 'intuition');
   group('why-read', 'target-study');
   group('why-pivot why-loss film-caption film-modal film-title', 'case-studies');
@@ -119,17 +120,16 @@ if (!document.querySelector('battle-replay,#battle-index')) {
     }
   }
   // Run after the common three-language script synchronises the URL.
-  for (const event of ['pageshow', 'hashchange', 'popstate'])
+  for (const event of ['pageshow', 'hashchange', 'popstate', 'ap:date'])
     window.addEventListener(event, () => requestAnimationFrame(alignTranslations));
   document.querySelector('.ap-language')?.addEventListener('toggle', alignTranslations);
   document.querySelector('.ap-language')?.addEventListener('focusin', alignTranslations);
   alignTranslations();
 }
 
-// Only the four short pages have an alternate typeset plate. Custom
-// art remains available elsewhere, and loaded images can replace this
-// text again if a different resolution succeeds after a resize.
-const desk = document.querySelector('.desk');
+// If the source fails, show an alternate typeset plate. A successful
+// request can still replace the text after a change of image size.
+const desk = document.querySelector('.desk,.ap-home main');
 if (desk) {
   // On a short landscape phone the cue is below the picture. Flip to
   // the salutation when the top of the letter would land behind the bar.

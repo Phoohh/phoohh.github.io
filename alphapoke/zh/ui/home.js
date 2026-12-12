@@ -30,6 +30,7 @@ function restoreFragment() {
   const parent = item.closest('details.fold');
   const target = item.closest('[data-story]');
   if (parent) parent.open = true;
+  if (id === 'same-ending' || id === 'third-result') item.open = true;
   if (target) {
     showStory(target.dataset.story);
     if (id.startsWith('why-')) target.querySelector('details').open = true;
@@ -594,6 +595,9 @@ const description = document.getElementById('chart-desc');
 const buttons = [...chart.querySelectorAll('[data-period]')];
 const milestones = chart.querySelector('.milestones');
 const shortcuts = [...milestones.querySelectorAll('button')];
+const slices = [...chart.querySelectorAll('[data-sequence]')];
+const announcePoint = chart.querySelector('[data-chart-announcement]');
+const segmentStops = new Map();
 const legacyPeriods = new Map();
 for (const button of buttons) {
   const { period } = button.dataset;
@@ -605,10 +609,10 @@ for (const button of buttons) {
 const settings = {
   all: ['11/12 – 12/05', '四段实线之间是超过 24 小时的记录空档。', 177],
   opening: ['11/12 – 11/13', '第一夜，积分一度从 1230 跌到 1074，收在 1262 分。', 33],
-  'top-five': ['11/29', '早上 8:34，AlphaPoké 首次以 1819 分进入前五。', -1],
-  summit: ['12/05', '10:12 首次登顶，积分 1926。11:24 仍排第一，积分 1948。', 154]
+  'top-five': ['11/29', '01:15 到 01:27，积分涨了 3 分，名次反而退了一位。08:34 追到第五。', -1],
+  summit: ['12/05', '06:55 到 08:09，前后查了 17 次榜，次次都是第五。10:12 登顶。', 154]
 };
-let groups, group, period, selected, width;
+let groups, group, period, selected, width, plottedHeight;
 const left = 45, right = 14, top = 14, bottom = 28;
 const pad = n => String(n).padStart(2, '0');
 const date = time => {
@@ -628,6 +632,9 @@ function observeAt(index) {
   for(const button of shortcuts){
     button.setAttribute('aria-pressed',String(period==='all'&&Number(button.dataset.at)===i));
   }
+  for (const button of segmentStops.get(period) || []) {
+    button.setAttribute('aria-pressed', String(Number(button.dataset.step) === i));
+  }
   plot.querySelector('.cursor').setAttribute('transform', 'translate(' + point.x + ' 0)');
   plot.querySelectorAll('.cursor circle').forEach(c => c.setAttribute('cy', point.y));
 }
@@ -635,6 +642,7 @@ function draw() {
   if (!group || stage.hidden) return;
   width = stage.clientWidth;
   const height = stage.clientHeight;
+  plottedHeight = height;
   const innerW = width - left - right, innerH = height - top - bottom;
   if (innerW < 1 || innerH < 1) return;
   plot.setAttribute('viewBox','0 0 ' + width + ' ' + height);
@@ -687,6 +695,7 @@ function selectPeriod(key) {
   const focus = key === 'all' ? Number(milestones.querySelector('[data-point=drawdown]')?.dataset.at ?? index) : index;
   selected = focus < 0 ? group.points.length - 1 : Math.min(focus, group.points.length - 1);
   milestones.hidden = key !== 'all';
+  for (const row of slices) row.hidden = row.dataset.sequence !== key || !segmentStops.has(key);
   plot.setAttribute('aria-label', label + '，' + group.points[0].elo + ' 至 ' + group.points.at(-1).elo + ' Elo。' + note);
   description.textContent = label + ' · 北京时间。' + note;
   for (const btn of buttons) btn.setAttribute('aria-pressed', String(btn.dataset.period === key));
@@ -700,6 +709,12 @@ function selectByPosition(event) {
     if (Math.abs(x - point.x) < Math.abs(x - group.points[best].x)) best = i;
   }
   observeAt(best);
+}
+function showReading(){
+  if (announcePoint) announcePoint.textContent = caption.textContent;
+  const bar = document.querySelector('.ap-header').getBoundingClientRect().bottom;
+  if (caption.getBoundingClientRect().top < bar)
+    chart.scrollIntoView({block:innerHeight<=510?'start':'center',behavior:'instant'});
 }
 async function initClimb() {
   const data = await Promise.all(['ladder-climb','ladder-periods'].map(async slug => {
@@ -715,13 +730,31 @@ async function initClimb() {
     button.addEventListener('click',()=>{
       selectPeriod('all');
       observeAt(at);
-      if (stage.getBoundingClientRect().top < document.querySelector('.ap-header').offsetHeight) chart.scrollIntoView({block:'center'});
+      showReading();
     });
   }
   const breaks = points.map((p,i) => i && p.t - points[i-1].t > 86400000 ? i : -1).filter(i => i > 0);
   groups = {all:{points,breaks}};
   for (const segment of data[1].periods) {
     groups[segment.id] = {points:segment.points.map(([time,elo,rank])=>({t:Date.parse(time),elo,rank})), breaks:segment.breakBefore};
+  }
+  // Never attach a caption to the wrong reading when a cached file differs.
+  for (const row of slices) {
+    const key = row.dataset.sequence;
+    const markers = [...row.querySelectorAll('[data-step]')];
+    const matches = button => {
+      const point = groups[key]?.points[Number(button.dataset.step)];
+      return point && point.t === Date.parse(button.querySelector('time').dateTime) &&
+        point.elo === Number(button.dataset.elo) && (point.rank ?? null) ===
+        (button.hasAttribute('data-place') ? Number(button.dataset.place) : null);
+    };
+    if (!markers.length || !markers.every(matches)) throw new Error('The recorded time and score no longer match.');
+    segmentStops.set(key, markers);
+    for (const button of markers) button.addEventListener('click', () => {
+      if (key !== period) return;
+      observeAt(Number(button.dataset.step));
+      showReading();
+    });
   }
   buttons.forEach(btn => btn.addEventListener('click', () => selectPeriod(btn.dataset.period)));
   stage.hidden = false;
@@ -744,7 +777,7 @@ async function initClimb() {
     if (lastMouse && lastMouse !== event.clientX) selectByPosition(event);
     lastMouse = event.clientX;
   });
-  if ('ResizeObserver' in window) new ResizeObserver(() => { if (stage.clientWidth !== width) draw(); }).observe(stage);
+  if ('ResizeObserver' in window) new ResizeObserver(() => { if (stage.clientWidth !== width || stage.clientHeight !== plottedHeight) draw(); }).observe(stage);
   else window.addEventListener('resize', draw);
   function onHash() {
     const key = legacyPeriods.get(location.hash);
@@ -758,8 +791,123 @@ async function initClimb() {
 }
 initClimb().catch(() => {
   milestones.hidden = true;
+  for (const row of slices) row.hidden = true;
   stage.hidden = true;
   chart.querySelector('.chart-options').hidden = true;
   chart.querySelector('#chart-alt').hidden = false;
   description.textContent = '查看下方积分数据和榜单来源。';
 });
+
+// Four dates, preserved as ordinary anchors if the page is read offline.
+// A date change within the same chart replaces just that step in history.
+function readFourDays() {
+  const area=document.getElementById('pursuit');
+  if(!area) return;
+  const sheets=[...area.querySelectorAll('[data-leaf]')];
+  const tabs=[...area.querySelectorAll('[data-date]')];
+  const index=key=>sheets.findIndex(leaf=>key==='#'+leaf.id||key==='#day-title-'+leaf.dataset.leaf);
+  const nav=area.querySelector('.day-titles');
+  const note=area.querySelector('[data-dates-note]');
+  if(!nav||!note||tabs.length!==sheets.length||!tabs.every((a,i)=>index(a.hash)===i))return;
+  let current=-1;
+  function scrollToDate(force=false){
+    const bar=document.querySelector('.ap-header')?.getBoundingClientRect().bottom||0;
+    const pos=nav.getBoundingClientRect();
+    if(force||pos.top<bar-1||pos.bottom>innerHeight-52)
+      nav.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  function show(i,announce){
+    if(i<0||current===i)return;
+    current=i;
+    tabs.forEach((a,n)=>{
+      if(n===i)a.setAttribute('aria-current','step');
+      else a.removeAttribute('aria-current');
+      sheets[n].hidden=i!==n;
+    });
+    if(announce)note.textContent=tabs[i].textContent+'。'+sheets[i].querySelector('h3').innerText;
+  }
+  function goto(i,focus){
+    if(i<0||i>=sheets.length)return;
+    const hash=tabs[i].hash;
+    if(location.hash!==hash){
+      const sameStep=location.hash==='#pursuit'||index(location.hash)!==-1;
+      try{
+        if(sameStep)history.replaceState(history.state,'',hash);
+        else history.pushState(history.state,'',hash);
+      }catch{location.hash=hash}
+    }
+    // pushState does not emit hashchange. Keep translations aligned even
+    // when the reader scrolls straight to a date from another section.
+    window.dispatchEvent(new Event('ap:date'));
+    show(i,true);
+    scrollToDate();
+    if(focus==='date')tabs[i].focus({preventScroll:true});
+    if(focus==='next'){
+      const next=sheets[i].querySelector('.day-controls a');
+      const box=next.getBoundingClientRect();
+      const bar=document.querySelector('.ap-header')?.getBoundingClientRect().bottom||0;
+      const canFocusNext=box.top>=bar+4&&box.bottom<=innerHeight-4;
+      (canFocusNext?next:tabs[i]).focus({preventScroll:true});
+    }
+  }
+  function restore(){
+    const n=index(location.hash);
+    if(n<0&&location.hash!=='#pursuit')return;
+    show(Math.max(0,n),false);
+    if(n>=0)requestAnimationFrame(()=>scrollToDate(true));
+  }
+  area.addEventListener('click',e=>{
+    const a=e.target.closest('.day-titles a,.next-leaf');
+    if(!a||e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey||e.shiftKey||e.button)return;
+    const n=index(a.hash);
+    if(n<0)return;
+    e.preventDefault();
+    goto(n,a.matches('.next-leaf')?'next':'date');
+  });
+  nav.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    const i=tabs.indexOf(e.target);
+    if(i<0)return;
+    const n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];
+    if(n===undefined)return;
+    e.preventDefault();
+    goto((n+tabs.length)%tabs.length,'date');
+  });
+  // A horizontal swipe is optional. Keep vertical scrolling, screen-edge
+  // navigation, zoom and the ordinary links available on the same page.
+  let finger=null;
+  area.addEventListener('touchstart',event=>{
+    finger=null;
+    if(event.touches.length!==1||!event.target.closest('.day-plot'))return;
+    const t=event.touches[0];
+    if(t.clientX<28||t.clientX>innerWidth-28)return;
+    finger={x:t.clientX,y:t.clientY,id:t.identifier};
+  },{passive:true});
+  area.addEventListener('touchcancel',()=>{finger=null},{passive:true});
+  area.addEventListener('touchend',event=>{
+    const start=finger;finger=null;
+    if(!start||event.touches.length!==0||event.changedTouches.length!==1)return;
+    const t=event.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;
+    if(t.identifier===start.id&&Math.abs(dx)>50&&Math.abs(dx)>2.5*Math.abs(dy))
+      goto(current+(dx<0?1:-1),'swipe');
+  },{passive:true});
+  area.setAttribute('data-ready','');
+  show(Math.max(0,index(location.hash)),false);
+  window.addEventListener('hashchange',restore);
+  window.addEventListener('popstate',restore);
+  window.addEventListener('pageshow',restore);
+  if(index(location.hash)>=0)restore();
+}
+readFourDays();
+
+// Keep the first line of the answer alongside the question, even when the
+// reader opened the fold from the very bottom of a small screen.
+for(const fold of document.querySelectorAll('.shared-ending,.day-source')){
+  fold.addEventListener('toggle',()=>{
+    if(!fold.open)return;
+    const rect=fold.querySelector('summary').getBoundingClientRect();
+    const bar=document.querySelector('.ap-header')?.getBoundingClientRect().bottom||0;
+    if(rect.bottom+140>innerHeight||rect.top<bar)
+      fold.scrollIntoView({behavior:'instant',block:'start'});
+  });
+}
