@@ -50,12 +50,20 @@ const contents = [...document.querySelectorAll('.note-contents a[href^="#"]')]
   .map(link => ({link, section:document.getElementById(link.hash.slice(1))}))
   .filter(item => item.section);
 let currentSection;
-function markSection() {
+function markSection(atBottom) {
   if (!contents.length) return;
   const at = header.offsetHeight + Math.min(innerHeight * .26, 180);
   let active = contents[0];
   for (const item of contents) {
     if (item.section.getBoundingClientRect().top <= at) active = item;
+  }
+  // On tall screens a final heading can never scroll up to the reading line.
+  // At the bottom preserve the requested heading if it is still in view.
+  if (atBottom) {
+    const target = contents.find(({link}) => link.hash === location.hash);
+    const top = target?.section.getBoundingClientRect().top;
+    if (target && top >= header.offsetHeight - 2 && top < innerHeight) active = target;
+    else active = contents[contents.length - 1];
   }
   if (active !== currentSection) {
     currentSection?.link.removeAttribute('aria-current');
@@ -68,14 +76,14 @@ function updateBar() {
   scheduled = false;
   const top = Math.max(0, window.scrollY);
   const distance = Math.max(1, doc.scrollHeight - window.innerHeight);
-  markSection();
+  markSection(top > 0 && top + 2 >= distance);
   header.style.setProperty('--progress', String(Math.min(top / distance, 1)));
 }
 function requestBar() {
   if (!scheduled) requestAnimationFrame(updateBar);
   scheduled = true;
 }
-for (const name of ['scroll', 'resize', 'pageshow']) window.addEventListener(name, requestBar, {passive: true});
+for (const name of ['scroll', 'resize', 'pageshow', 'hashchange']) window.addEventListener(name, requestBar, {passive: true});
 if ('ResizeObserver' in window) new ResizeObserver(requestBar).observe(document.body);
 syncTheme();
 updateBar();

@@ -50,6 +50,8 @@ const jump = commentary.querySelector('[data-jump]');
 let start = 0;
 let filmRequest = 0;
 function unavailable(){
+  stopTransport();
+  revealVideo();
   stopBuffer();
   video.hidden = true;
   commentary.hidden = true;
@@ -68,7 +70,7 @@ function stopBuffer(){
 }
 function monitorBuffer(){
   clearTimeout(bufferTimer);
-  if(!modal.open || !video.hasAttribute('src') || (video.paused && video.readyState>=2) || video.readyState>=3)return;
+  if(!modal.open || (opening.hidden && !video.hasAttribute('src')) || (video.paused && video.readyState>=2) || video.readyState>=3)return;
   bufferTimer=setTimeout(()=>{
     if(!modal.open || (video.paused && video.readyState>=2) || video.readyState>=3 || video.error)return;
     buffer.querySelector('span').textContent=high ? '高清原片还在缓冲。' : '原片还在缓冲。';
@@ -90,7 +92,7 @@ lighter.addEventListener('click',()=>{
 for(const event of ['loadstart','waiting','seeking','play'])video.addEventListener(event,monitorBuffer);
 for(const event of ['canplay','playing','pause','error'])video.addEventListener(event,resumeCommentary);
 const quality = modal.querySelector('[data-quality]');
-let high = !navigator.connection?.saveData && !['slow-2g','2g','3g'].includes(navigator.connection?.effectiveType);
+let high;
 const clocks = JSON.parse(modal.dataset.clocks);
 let selectedTurn, loadingPosition;
 function clock(hd) {
@@ -104,7 +106,122 @@ function position() {
   const fraction=Math.max(0, (video.currentTime-times[turn])/(times[turn+1]-times[turn]));
   return {turn,fraction,play:!video.paused};
 }
-let mode=high?'high':'low';
+let mode='auto';
+// The optional 540p stream uses the same video samples as the MP4. Its two-second
+// fragments can start with the action the reader chose, even on a slow connection.
+const opening = modal.querySelector('[data-opening]');
+const automatic = quality.querySelector('[value=auto]');
+let playback, openingTime, openingFrame, automaticTimer, streamTimer;
+let preferSmall = Boolean(navigator.connection?.saveData ||
+  ['slow-2g','2g','3g'].includes(navigator.connection?.effectiveType));
+const useHD = () => mode === 'auto' ? !preferSmall : mode === 'high';
+function stopTransport(){
+  clearTimeout(automaticTimer);
+  clearTimeout(streamTimer);
+  if (openingFrame!=null) video.cancelVideoFrameCallback?.(openingFrame);
+  openingFrame=undefined;
+  const previous=playback;
+  playback=undefined;
+  previous?.destroy();
+  video.onloadeddata=null;
+}
+function waitingButtons(paused){
+  const label=paused?'继续播放':'重看';
+  restart.textContent=label;
+  restart.setAttribute('aria-label',label+'第 '+selectedTurn+' 回合');
+  if(!opening.hidden) opening.querySelector('span').textContent=paused?'已暂停':opening.dataset.label;
+}
+function revealVideo(){
+  clearTimeout(automaticTimer);
+  clearTimeout(streamTimer);
+  opening.hidden=true;
+  if(restart.textContent==='继续播放')waitingButtons(false);
+  opening.style.removeProperty('background-image');
+  video.removeAttribute('aria-busy');
+}
+function waitingForPicture(slug,target,at,resume,request){
+  openingTime=target;
+  opening.hidden=false;
+  video.setAttribute('aria-busy','true');
+  const first = Math.abs(target - start) < .25;
+  const still = new URL('zh/ui/before-'+slug+'.jpg',assets);
+  opening.style.backgroundImage=first?'url("'+still.href+'")':'none';
+  const turn=first?selectedTurn:at?.turn;
+  opening.dataset.label=turn ? '正在载入第 '+turn+' 回合' : '正在载入原录像';
+  waitingButtons(!resume);
+  if(video.requestVideoFrameCallback){
+    const draw=(_,meta)=>{
+      if(request!==filmRequest || opening.hidden || !modal.open)return;
+      // WebKit can initially present the first frame of the file on a deep seek.
+      if(!video.seeking && meta.mediaTime>=target-.16 && video.currentTime>=target-.16){
+        revealVideo();
+        updateCommentary();
+      }else openingFrame=video.requestVideoFrameCallback(draw);
+    };
+    openingFrame=video.requestVideoFrameCallback(draw);
+  }
+  if(resume) armAutomatic(request);
+}
+// While no frame is available the media clock still says 0:00. Keep the
+// requested turn and the viewer's pause independent of that temporary time.
+function armAutomatic(request) {
+  clearTimeout(automaticTimer);
+  if(!high || mode!=='auto' || opening.hidden || !modal.open)return;
+  automaticTimer=setTimeout(()=>{
+    if(request!==filmRequest || !modal.open || mode!=='auto' || opening.hidden || video.paused)return;
+    preferSmall=true;
+    loadFilm(false,{...loadingPosition,play:true});
+  },6000);
+}
+video.addEventListener('pause',()=>{
+  if(!modal.open || opening.hidden || !video.paused || video.error ||
+     !video.hasAttribute('src') || !loadingPosition)return;
+  clearTimeout(automaticTimer);
+  loadingPosition.play=false;
+  waitingButtons(true);
+});
+video.addEventListener('play',()=>{
+  if(!modal.open || opening.hidden || video.paused || !loadingPosition)return;
+  loadingPosition.play=true;
+  waitingButtons(false);
+  armAutomatic(filmRequest);
+});
+// A paused seek, or a browser without frame callbacks, can finish at a still.
+function readyPicture(){
+  if(opening.hidden || !modal.open || video.readyState<2 || video.seeking ||
+     (video.requestVideoFrameCallback && !video.paused) || video.currentTime < openingTime-.16)return;
+  revealVideo();
+  updateCommentary();
+}
+for(const event of ['loadeddata','seeked','playing','timeupdate'])video.addEventListener(event,readyPicture);
+async function smallStream(slug,target,request) {
+  const fallback=()=>{
+    if(request!==filmRequest || !modal.open)return;
+    const at=opening.hidden?position():loadingPosition;
+    loadFilm(false,at,false);
+  };
+  streamTimer=setTimeout(fallback,8500);
+  monitorBuffer();
+  try{
+    const {default:Hls}=await import('./segments.js');
+    if(request!==filmRequest || !modal.open)return;
+    if(!Hls.isSupported())return fallback();
+    playback=new Hls({
+      enableWorker:false, startPosition:target, startFragPrefetch:true,
+      maxBufferLength:6, maxMaxBufferLength:8, maxBufferSize:1500000, backBufferLength:6
+    });
+    // If this host blocks the playlist or an individual segment, the MP4
+    // can still be usable. Avoid waiting through several player retries.
+    playback.on(Hls.Events.ERROR,(_,info)=>{
+      if(info.fatal || info.type===Hls.ErrorTypes.NETWORK_ERROR)queueMicrotask(fallback);
+    });
+    playback.on(Hls.Events.MEDIA_ATTACHED,()=>{
+      if(request===filmRequest && modal.open && loadingPosition?.play)playFilm();
+    });
+    playback.attachMedia(video);
+    playback.loadSource(new URL('media/matches/'+slug+'/index.m3u8', assets).href);
+  }catch{fallback()}
+}
 // Give viewers a reason to watch the play before reading the full analysis.
 const prompts = {
   pivot: '对面两只都可能用「守住」。「急速折返」该打谁？',
@@ -175,23 +292,27 @@ function localCaptions(failed, slug, times) {
   video.replaceChildren(track);
   track.track.mode=display==='showing'?'showing':'hidden';
 }
-function loadFilm(hd, at) {
+function loadFilm(hd, at, allowStream=true) {
   if (!currentArticle || !modal.open) return;
   const still = currentArticle.querySelector('[data-video]');
   const slug = still.dataset.video;
   filmRequest++;
+  stopTransport();
   releaseLocalTrack();
   high = hd;
-  restart.textContent = '重看';
-  restart.setAttribute('aria-label','重看第 ' + selectedTurn + ' 回合');
   stopBuffer();
   video.hidden = false;
-  quality.value = hd ? 'high' : 'low';
-  start = Number(hd ? still.dataset.hd : still.dataset.time);
+  automatic.textContent=(mode==='auto')?(hd?'自动 · 高清':'自动 · 省流'):'自动';
+  quality.value=mode==='auto'?'auto':(hd?'high':'low');
+  const cue = Number(hd ? still.dataset.hd : still.dataset.time);
+  // Both cuts of each excerpt start with a sliding label from the previous
+  // turn. Cue the teaser just after it settles, leaving the source video,
+  // subtitle timings and exact full-replay links alone.
+  start = cue + 13 / 30;
   const times=clock(hd);
   const resume=at?.play ?? true;
   const target=at ? times[at.turn]+(times[at.turn+1]-times[at.turn])*at.fraction : start;
-  loadingPosition = at ?? {turn:times.indexOf(start), fraction:0, play:resume};
+  loadingPosition = at ?? {turn:selectedTurn, fraction:(start-cue)/(times[selectedTurn+1]-cue), play:resume};
   lastCue = undefined;
   const track = document.createElement('track');
   track.kind = 'captions';
@@ -209,10 +330,28 @@ function loadFilm(hd, at) {
   filmError.hidden = true;
   commentary.hidden = true;
   video.preload = 'metadata';
+  const stream=allowStream && !hd && mode==='auto' && window.MediaSource?.isTypeSupported?.('video/mp4; codecs="avc1.64001f"');
+  if(stream){
+    video.removeAttribute('src');
+    video.load();
+  }
+  waitingForPicture(slug,target,at,resume,filmRequest);
+  if(stream){
+    updateCommentary();
+    void smallStream(slug,target,filmRequest);
+    return;
+  }
   video.src = assets + (hd ? 'media/films/' : 'media/matches/') + slug + '.mp4#t=' + target;
-  video.onloadedmetadata = () => {
-    if (modal.open && Math.abs(video.currentTime - target) > .5)
+  // WebKit reports zero at loadedmetadata even when it is about to apply
+  // the URL's time fragment. Two seeks can leave a resumed play() pending.
+  // Use the first decoded frame to detect a genuinely ignored fragment.
+  const request = filmRequest;
+  video.onloadeddata = () => {
+    video.onloadeddata=null;
+    if (request === filmRequest && modal.open && !video.seeking &&
+        Math.abs(video.currentTime - target) > .5) {
       video.currentTime = Math.min(target, video.duration);
+    }
   };
   updateCommentary();
   if (resume) playFilm();
@@ -220,9 +359,12 @@ function loadFilm(hd, at) {
 }
 quality.addEventListener('change',()=>{
   mode = quality.value;
-  if ((mode==='high')===high && filmError.hidden && video.hasAttribute('src')) return;
-  const at=position();
-  loadFilm(mode==='high', at);
+  if (useHD()===high && filmError.hidden && (video.hasAttribute('src')||!opening.hidden)){
+    if(!video.paused)armAutomatic(filmRequest);
+    return;
+  }
+  const at=opening.hidden?position():loadingPosition;
+  loadFilm(useHD(),at);
 });
 // Show the timed notes below the action. The native caption track remains
 // available for fullscreen playback and the browser's own subtitle menu.
@@ -250,7 +392,7 @@ function updateCommentary() {
     note.querySelector('span').textContent='字幕未能载入，可以点「揭晓这一手」阅读解析。';
     return;
   }
-  if (!video.readyState || video.seeking) {
+  if (!opening.hidden || !video.readyState || video.seeking) {
     if(lastCue===undefined && track?.mode!=='showing'){
       commentary.hidden=false;
       note.hidden=false;
@@ -294,7 +436,8 @@ function playFilm() {
   // The error listener below owns retries, and stale promises are ignored.
   if (result) result.catch(error => {
     if (request !== filmRequest || !modal.open || video.error) return;
-    if (!['AbortError','NotAllowedError'].includes(error.name)) unavailable();
+    if (error.name==='NotAllowedError'){revealVideo();return}
+    if (error.name!=='AbortError')unavailable();
   });
 }
 if (typeof modal.showModal === 'function') {
@@ -336,16 +479,24 @@ if (typeof modal.showModal === 'function') {
       modal.showModal();
       modal.querySelector('h2').setAttribute('tabindex', '-1');
       modal.querySelector('h2').focus({preventScroll:true});
-      loadFilm(mode==='high');
+      loadFilm(useHD());
     });
   }
   video.addEventListener('error', () => {
     if (!modal.open || !video.hasAttribute('src')) return;
-    if (high) loadFilm(false,position());
+    const at=opening.hidden?position():loadingPosition;
+    if (high)loadFilm(false,at);
+    else if(playback)loadFilm(false,at,false);
     else unavailable();
   });
   restart.addEventListener('click', () => {
-    if (!filmError.hidden) return loadFilm(mode==='high');
+    if (!filmError.hidden) return loadFilm(useHD());
+    if (!opening.hidden && !loadingPosition?.play) {
+      loadingPosition.play=true;
+      waitingButtons(false);
+      if(video.hasAttribute('src'))playFilm();
+      return;
+    }
     video.currentTime = start;
     playFilm();
   });
@@ -364,6 +515,8 @@ if (typeof modal.showModal === 'function') {
     if (modal.open) return;
     stopBuffer();
     filmRequest++;
+    stopTransport();
+    revealVideo();
     currentArticle = undefined;
     if(opener && (document.activeElement===document.body || modal.contains(document.activeElement)))opener.focus({preventScroll:true});
     opener=undefined;

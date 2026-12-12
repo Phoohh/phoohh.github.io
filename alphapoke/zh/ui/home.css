@@ -257,7 +257,8 @@ visitor-atlas {display:block;min-width:0;grid-column:2;grid-row:1/3;align-self:c
 @media (max-height:590px) and (orientation:landscape) {
   #film-modal {width:min(96vw, (100dvh - 24px) * 16 / 9 + 230px);max-height:96dvh}
   .film-dialog-content {display:grid;grid-template-columns:minmax(0,1fr) min(34vw,248px);grid-template-rows:auto 1fr auto}
-  #film-modal video {grid-column:1;grid-row:1/4;align-self:center;max-height:93dvh}
+  #film-modal .film-stage {grid-column:1;grid-row:1/4;align-self:center}
+  #film-modal video {max-height:93dvh}
   .film-heading,.film-bottom,.film-commentary,.film-error {grid-column:2;padding:7px 12px;gap:4px}
   .film-bottom {flex-wrap:wrap}
   .film-heading h2,.film-bottom .under,.film-commentary {font-size:13px}
@@ -590,4 +591,21 @@ visitor-atlas {display:block;min-width:0;grid-column:2;grid-row:1/3;align-self:c
  .ap-home .start-links a{font-size:13px;min-height:39px}
  .ap-home .start-links .begin{padding:0 11px}
  .ap-home .lead-type p{font-size:13px}
+}
+
+/* The only loading artwork is a paused frame from the corresponding replay. */
+#film-modal .film-stage {position:relative;min-width:0;line-height:0}
+#film-modal .film-stage:has(video[hidden]) {display:none}
+#film-modal [data-opening]:not([hidden]) {
+ position:absolute;inset:0;z-index:1;pointer-events:none;
+ display:grid;align-items:end;justify-items:center;padding:clamp(12px,2vw,22px);
+ background-color:#203435;background-size:contain;background-position:center;background-repeat:no-repeat
+}
+#film-modal [data-opening] span {
+ font:550 14px/1.65 var(--sans);color:#fff;background:#122729ee;
+ padding:5px 14px;border-radius:3px
+}
+@media(max-width:480px),(orientation:landscape) and (max-height:425px){
+ #film-modal [data-opening] span {font-size:13px;padding:4px 10px}
+ #film-modal [data-opening]:not([hidden]) {padding:8px}
 }

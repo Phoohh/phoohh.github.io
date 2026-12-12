@@ -324,14 +324,24 @@ html:lang(zh) .ap-sub main :is(.story-head,.section-intro) h1{
 .ap-sub .arena-ready :is(.player-frame,.cn-film){background:#151d20;border-radius:0}
 .ap-sub .arena-ready .native-standby:not([hidden]){
  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
- gap:14px;color:#f9f6ea;background:#152426;font:500 15px/1.6 var(--sans);text-align:center;padding:15px
+ gap:12px;color:var(--ink);background:var(--surface);font:500 14px/1.5 var(--sans);text-align:center;padding:15px;overflow:auto
 }
 .ap-sub .arena-ready .native-standby:not([hidden]) + iframe{visibility:hidden}
-.ap-sub .arena-ready .native-standby button{border:1px solid #97bab1;border-radius:4px;background:transparent;color:#b9efe4;padding:10px 16px;font:600 14px/1.55 var(--sans)}
-.ap-sub .arena-ready .native-standby button:hover{background:#273f40}
-.ap-sub .arena-ready .native-standby button:focus-visible{outline:2px solid white;outline-offset:3px}
+.ap-sub .arena-ready [data-standby-label]{color:var(--muted);font-weight:450}
+.ap-sub .arena-ready [data-scene-title]{font:600 clamp(19px,2.1vw,29px)/1.55 var(--serif);text-wrap:balance;max-width:18em}
+.ap-sub .arena-ready .scene-options{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.ap-sub .arena-ready .native-standby button{background:none;color:var(--accent);padding:9px 13px;min-height:44px;border:1px solid var(--accent);border-radius:3px;font:600 14px/1.45 var(--sans)}
+.ap-sub .arena-ready .native-standby button[data-read-turn]{background:var(--accent);color:var(--paper)}
+.ap-sub .arena-ready .native-standby button:hover{background:var(--ink);color:var(--paper)}
+.ap-sub .arena-ready .native-standby button:focus-visible{outline:2px solid var(--highlight);outline-offset:3px}
+@media(max-width:380px),(orientation:landscape) and (max-height:420px){
+ .ap-sub .arena-ready .native-standby:not([hidden]){gap:6px;padding:8px}
+ .ap-sub .arena-ready [data-scene-title]{font-size:17px}
+ .ap-sub .arena-ready .native-standby button{font-size:13px;padding:7px 10px}
+ .ap-sub .arena-ready .scene-options{gap:8px}
+}
 .ap-sub .arena-ready .turns li.current-note{background:var(--surface);border-top-color:var(--accent)}
-.ap-sub .arena-ready .turns li .turn-link strong{font-family:var(--serif);font-size:19px;line-height:1.45}
+.ap-sub .arena-ready .turns li .turn-link strong{font-family:var(--serif);font-size:19px;line-height:1.45;text-wrap:balance;line-break:strict}
 @media(orientation:landscape) and (max-height:540px) and (min-width:500px){
  .ap-sub .arena-ready .replay-top{justify-content:space-between;border-radius:0;padding:4px 6px}
  .ap-sub .arena-ready .replay-choice button{font-size:12px;padding-inline:6px}

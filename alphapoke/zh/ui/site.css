@@ -221,3 +221,22 @@ html[data-motion="reduce"],html[data-motion="reduce"] *,html[data-motion="reduce
  .ap-header .ap-brand{font-size:24px;gap:7px}
  .ap-header .ap-brand img{width:25px;height:25px}
 }
+/* Generated Chinese font additions. Run scripts/zh-extra-fonts.py to update. */
+@font-face {
+  font-family: 'Noto Serif SC';
+  font-style: normal;
+  font-weight: 380 700;
+  font-display: swap;
+  src: url('./noto-serif-sc-zh.woff2?v=1a16c24a36f1') format('woff2');
+  unicode-range: U+4E13, U+4E18, U+500D, U+50AC, U+5192, U+51A5, U+51CC, U+5254, U+5377, U+5462, U+5750, U+5899, U+58C1, U+58F3, U+5915, U+5C04, U+5C16, U+5C4F, U+5E2D-5E2E, U+5E45, U+5E55, U+5F02, U+5F69, U+602A, U+60EF, U+61C2, U+63A2, U+64C5, U+65C5, U+6668, U+67AD, U+6811, U+6B27, U+6D1E, U+6D45, U+6D4A, U+6E29, U+71AC, U+72D9, U+7720, U+773C, U+7948, U+7A33, U+7B54, U+7C89, U+7F13, U+7FFB, U+821E, U+8845, U+88D5, U+8BB2, U+8BC1, U+8D4C, U+8F85, U+9014, U+904D, U+9192, U+94FA, U+952F, U+97AD, U+98A0, U+9AA4, U+9B42, U+9E92, U+9E9F, U+FF5C;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./noto-sans-sc-zh.woff2?v=7f609afd1419') format('woff2');
+  unicode-range: U+4E13, U+4E18, U+500D, U+50AC, U+5192, U+51A5, U+51CC, U+5254, U+5377, U+5462, U+5750, U+5899, U+58C1, U+58F3, U+5915, U+5C04, U+5C16, U+5C4F, U+5E2D-5E2E, U+5E45, U+5E55, U+5F02, U+5F69, U+602A, U+60EF, U+61C2, U+63A2, U+64C5, U+65C5, U+6668, U+67AD, U+6811, U+6B27, U+6D1E, U+6D45, U+6D4A, U+6E29, U+71AC, U+72D9, U+7720, U+773C, U+7948, U+7A33, U+7B54, U+7C89, U+7F13, U+7FFB, U+821E, U+8845, U+88D5, U+8BB2, U+8BC1, U+8D4C, U+8F85, U+9014, U+904D, U+9192, U+94FA, U+952F, U+97AD, U+98A0, U+9AA4, U+9B42, U+9E92, U+9E9F, U+FF5C;
+}
+/* End of Chinese font additions. */
