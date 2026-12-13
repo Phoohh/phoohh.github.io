@@ -58,7 +58,7 @@ function restoreFragment() {
   const parent = item.closest('details.fold');
   const target = item.closest('[data-story]');
   if (parent) parent.open = true;
-  if (id === 'same-ending' || id === 'third-result') item.open = true;
+  if (id === 'third-result') item.open = true;
   if (target) {
     showStory(target.dataset.story);
     if (id.startsWith('why-') || item.matches('.turn-answer')) target.querySelector('details').open = true;
@@ -973,7 +973,7 @@ readFourDays();
 
 // Keep the first line of the answer alongside the question, even when the
 // reader opened the fold from the very bottom of a small screen.
-for(const fold of document.querySelectorAll('.shared-ending,.day-source')){
+for(const fold of document.querySelectorAll('.day-source')){
   fold.addEventListener('toggle',()=>{
     if(!fold.open)return;
     const rect=fold.querySelector('summary').getBoundingClientRect();

@@ -53,16 +53,123 @@ html:lang(zh) .ap-sub main :is(.section-intro,.story-head) h1 {
 .ap-sub main .study-figure th {background:transparent}
 .ap-sub main .study-figure .tick {background:#495f7d}
 .ap-sub main :is(.study-figure,.record-figure,.progress-plate,.turn-cover) a:focus-visible {outline-color:#245890}
-.ap-sub .ap-continue {padding-bottom:clamp(40px,5vw,80px)}
-.ap-continue a {
-  min-height:130px;display:flex;align-items:center;gap:30px;justify-content:space-between;
-  font-family:var(--display); color:var(--ink);padding:25px 0 0;border-top:1px solid var(--line);text-decoration:none;
+/* The last spread of each story. Copy, artwork and the alternate path
+   share one reading order in both themes and at larger text sizes. */
+.ap-sub .ap-continue {
+  border-top:1px solid var(--ink);
+  padding-bottom:clamp(20px,3.2vw,48px);
 }
-.ap-continue small {display:block;font:550 14px/1.5 var(--sans);color:var(--accent);margin-bottom:9px}
-.ap-continue strong {font-size:clamp(20px,1.7vw,27px);font-weight:630;line-height:1.55;text-wrap:pretty}
-.ap-continue .ico {width:45px;height:45px;padding:10px;border-radius:50%;border:1px solid var(--line);transition:background .2s,color .2s}
-.ap-continue a:hover strong {color:var(--highlight)}
-.ap-continue a:hover .ico {background:var(--sun);color:#102348}
+.ap-continue a {text-decoration:none;color:var(--ink);display:grid;align-items:center;}
+.ap-continue a:focus-visible {outline-offset:4px}
+.ap-continue .ap-leaf {
+  grid-template-columns:minmax(0,1fr) minmax(0,43%);
+  column-gap:clamp(24px,5vw,68px);
+  padding-block:clamp(23px,3.5vw,50px);
+}
+.leaf-type {min-width:0}
+.ap-continue small {
+  display:block;color:var(--accent);font:620 clamp(14px,1vw,16px)/1.62 var(--sans);
+  text-wrap:pretty;
+}
+.ap-continue strong {
+  display:block;margin:.44em 0;
+  font:640 clamp(24px,2.45vw,40px)/1.44 var(--serif);
+  text-wrap:balance;letter-spacing:-.025em;
+}
+.ap-continue em {display:block;color:var(--highlight);font-style:normal}
+.ap-continue .ico {width:1.45em;height:1.45em;color:var(--accent)}
+.ap-continue .leaf-action {
+  display:inline-flex;align-items:center;gap:.7em;
+  font:620 clamp(15px,1.08vw,17px)/1.6 var(--sans);
+  color:var(--accent);
+}
+.leaf-also {
+  padding:19px 0 5px;gap:6px 1.8em;border-top:1px solid var(--line);
+  grid-template-columns:auto minmax(0,1fr) auto;min-height:62px;
+  font:610 clamp(17px,1.38vw,22px)/1.64 var(--serif);text-wrap:pretty;
+}
+.ap-leaf:is(:hover,:focus-visible) .leaf-action,.leaf-also:is(:hover,:focus-visible) span {
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.32em;
+}
+.leaf-picture {
+  display:block;isolation:isolate;position:relative;container-type:inline-size;
+  width:100%;overflow:hidden;aspect-ratio:2.18;
+  color:var(--imprint);background:var(--stock);
+}
+.leaf-picture :is(img,.leaf-still) {position:absolute;display:block;max-width:none}
+.leaf-picture img:not([data-printed]) {visibility:hidden}
+.leaf-picture .leaf-still {background-position:center;background-repeat:no-repeat}
+.leaf-picture .leaf-still.leaf-portrait {background-size:contain}
+.leaf-picture .leaf-still.leaf-wash {background-size:cover}
+.leaf-picture .leaf-land {
+  inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;
+  transform:scaleX(-1);mix-blend-mode:multiply;opacity:.62;
+  mask-image:linear-gradient(90deg,#0000 24%,#0006 51%,#000 79%)
+}
+.leaf-portrait {
+  inset:3% 1% 3% auto;width:52%;height:94%;
+  object-fit:contain;object-position:center;
+  filter:drop-shadow(0 2px 2px #261f201a)
+}
+.leaf-figure {
+  position:absolute;inset:0 50% 0 0;display:flex;align-items:center;justify-content:center;
+  font:540 6rem/1 var(--display);font-size:25cqw;letter-spacing:-.065em;white-space:nowrap;
+}
+.leaf-figure>span {
+  writing-mode:vertical-rl;font:650 5.9cqw/1.2 var(--serif);
+  letter-spacing:.13em;margin-left:1.4cqw;
+}
+.leaf-scene .leaf-figure,.leaf-picture:is([data-panel=post],[data-panel=swap],[data-panel=machine],[data-panel=kiss]) .leaf-figure {
+  font-family:var(--serif);font-size:12.5cqw;font-weight:650;letter-spacing:.03em;
+}
+.leaf-scene .leaf-figure {right:0}
+.leaf-wash {inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.leaf-picture[data-panel=valley] .leaf-wash {object-position:42% 86%;background-position:42% 86%}
+.leaf-picture[data-panel=drop] .leaf-wash {
+  left:auto;right:0;width:61%;height:100%;object-position:86% 52%;background-position:86% 52%;
+  mask-image:linear-gradient(90deg,transparent 3%,black 48%);
+}
+.leaf-picture[data-panel=drop] .leaf-figure {font-size:21cqw;left:4%;z-index:1}
+.leaf-picture:is([data-panel=roar],[data-panel=punch],[data-panel=visitor]) .leaf-figure {font-size:19cqw;left:4%}
+.leaf-picture[data-panel=gold] .leaf-figure {font-size:18.5cqw;left:3%}
+.leaf-picture:is([data-panel=select],[data-panel=wings]) .leaf-figure {font-size:23cqw}
+.leaf-picture:is([data-panel=machine],[data-panel=kiss]) .leaf-figure {font-size:9.3cqw;left:4%}
+.leaf-picture[data-panel=post] {background:linear-gradient(130deg,#fdf0ce,#f9c9a1 84%)}
+.leaf-picture[data-panel=post] .leaf-portrait {height:97%;top:1%;right:2%;width:52%;transform:scaleX(-1)}
+.leaf-picture[data-panel=post] .leaf-figure {font-weight:500;letter-spacing:.12em}
+.leaf-picture[data-panel=ice] {background:linear-gradient(118deg,#cde4ec,#f9e3ca 54%,#f5b681)}
+.leaf-picture[data-panel=ice] .leaf-portrait {right:3%;height:96%}
+.leaf-picture[data-panel=burn] .leaf-portrait {transform:scaleX(-1)}
+.leaf-picture[data-panel=ice] .leaf-land {opacity:.35}
+.leaf-picture[data-panel=post] .leaf-land {opacity:.73}
+.leaf-picture[data-panel=raven] .leaf-land {opacity:.48}
+.leaf-picture[data-panel=swap] .leaf-portrait {width:50%;height:98%;top:1%}
+.leaf-picture[data-panel]:has(:is(.leaf-portrait,.leaf-wash)[data-unavailable]) .leaf-figure {
+  left:0;right:0;
+}
+@media (max-width:890px) {
+  .ap-continue .ap-leaf {grid-template-columns:minmax(0,1fr) minmax(0,42%);gap:18px}
+  .leaf-picture {aspect-ratio:1.74}
+  .ap-continue strong {font-size:clamp(21px,2.86vw,26px)}
+}
+@media (max-width:700px) {
+  .ap-continue .ap-leaf {grid-template-columns:minmax(0,1fr);padding-block:23px 20px;gap:20px}
+  .leaf-picture {grid-row:1;aspect-ratio:2.42}
+  .ap-continue strong {font-size:clamp(22px,6.35vw,29px);margin:.36em 0 .48em}
+  .leaf-also {grid-template-columns:minmax(0,1fr) auto;gap:4px 15px;padding-top:18px}
+  .leaf-also small {grid-column:1}
+  .leaf-also .ico {grid-column:2;grid-row:1/3}
+  .leaf-also>span {grid-column:1}
+}
+@media (max-height:500px) and (min-width:531px) {
+  .ap-continue .ap-leaf {grid-template-columns:minmax(0,1fr) minmax(0,36%);padding-block:18px}
+  .leaf-picture {grid-column:2;aspect-ratio:1.6}
+  .ap-continue strong {font-size:clamp(20px,3vw,24px)}
+}
+@media (forced-colors:active) {
+  .ap-continue .leaf-picture {forced-color-adjust:none}
+  .ap-continue a:focus-visible {outline:3px solid Highlight}
+}
 
 /* Research journal and article navigation */
 .ap-sub .notes-grid .note-card {border-radius:14px}
@@ -154,9 +261,6 @@ html:lang(zh) .ap-sub main :is(.section-intro,.story-head) h1 {
   .ap-sub .film-tools {flex-wrap:wrap; margin:18px 0 22px}
   .film-search {order:3;flex:auto;width:100%;max-width:100%}
   .film-search input {font-size:16px}
-  .ap-sub .ap-continue a {gap:15px;padding-top:23px;min-height:100px}
-  .ap-continue strong {font-size:18px}
-  .ap-continue .ico {width:38px;height:38px;padding:8px}
 }
 
 
@@ -229,16 +333,14 @@ html:lang(zh) .ap-sub main :is(.story-head,.section-intro) h1{
 .ap-sub .eyebrow a{color:inherit}
 .ap-sub main :is(h2,h3,h4),.ap-sub .lead-item h2,.ap-sub .archive .entry-copy h3,
 .ap-sub .notes-grid .note-card h4,.ap-sub main .note-body .note-text h2,
-.ap-sub main .film-row h3,.ap-sub .ap-continue a{font-family:var(--serif);font-weight:600;letter-spacing:-.025em}
+.ap-sub main .film-row h3{font-family:var(--serif);font-weight:600;letter-spacing:-.025em}
 .ap-sub main .flow h2,.ap-sub main .note-body .note-text h2{font-size:clamp(23px,2.1vw,34px)}
 .ap-sub main .intro-plate :is(.turn-cover,.contact-note,.shortlist-figure,.study-figure,.dispatch-turns,.progress-plate,.note-figure),
 .ap-sub main .note-body .note-text .study-figure,.ap-sub main .spread .turn,.ap-sub main .ap-tabs,.ap-sub main .ap-tabs button,.ap-sub .film-search,
-.ap-sub .ap-continue .ico,.ap-sub .pill,.ap-sub .outline-pill{border-radius:3px}
+.ap-sub .pill,.ap-sub .outline-pill{border-radius:3px}
 .ap-sub main .ap-tabs button[aria-pressed=true],.ap-sub .pill,.ap-sub main .flow p a.pill{background:var(--ink);color:var(--paper);box-shadow:none}
 .ap-sub main .ap-tabs button:not([aria-pressed=true]){color:var(--muted)}
 .ap-sub main .ap-tabs{background:var(--surface)}
-.ap-sub .ap-continue .ico{border:0;padding:6px;color:var(--accent)}
-.ap-sub .ap-continue a:hover .ico{color:var(--highlight);background:none}
 .ap-sub .research-cover{margin:0}
 .ap-sub .research-cover img{width:100%;height:auto}
 .ap-sub .research-cover figcaption,.ledger-links{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 15px;color:var(--muted);font-size:14px;padding-block:12px 0}
@@ -374,4 +476,22 @@ html:lang(zh) .ap-sub main :is(.story-head,.section-intro) h1{
  .ap-sub .arena-ready .screen:not(:fullscreen){margin-inline:calc(7px - var(--pad));grid-template-columns:min(61%,calc((100dvh - var(--bar-height) - 80px)*16/9)) minmax(0,1fr)}
  .ap-sub .arena-ready .screen:not(:fullscreen) .replay-choice button{padding-inline:5px}
  .ap-sub .arena-ready .screen:not(:fullscreen) .replay-top{padding:4px;gap:0}
+}
+
+/* An image that fails to decode can keep its HTML width as the intrinsic
+   minimum of the grid track. Never let the crop resize the whole page. */
+.ap-sub .score-print {grid-template-columns:minmax(0,1fr)}
+.ap-sub .score-print>a {min-inline-size:0}
+.ap-sub :is(.score-print,.edition-crop)>a[data-missing-proof] {
+  display:grid;grid-template-columns:minmax(0,1fr);align-items:center;
+  max-width:100%;min-height:44px;box-shadow:inset 0 0 0 1px var(--line);
+  color:var(--accent);text-decoration:none;
+}
+.ap-sub :is(.score-print,.edition-crop)>a[data-missing-proof] img {
+  grid-area:1/1;visibility:hidden;min-width:0;
+}
+.ap-sub :is(.score-print,.edition-crop)>a[data-missing-proof]::after {
+  content:attr(aria-label) " ↗";grid-area:1/1;
+  padding:9px 14px;text-align:center;text-wrap:balance;
+  font:600 16px/1.55 var(--sans);text-decoration:underline;text-underline-offset:.27em;
 }

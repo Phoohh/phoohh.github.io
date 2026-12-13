@@ -46,6 +46,29 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+// A question may be in an inactive panel. Once the fragment has selected
+// it, pass the next Tab to that question instead of the rest of the bar.
+if (document.querySelector('.ap-home')) {
+  const jump = document.querySelector('.ap-pick-direct');
+  const tray = document.querySelector('.ap-pick');
+  if (jump && tray) {
+    jump.hidden = true;
+    tray.hidden = false;
+  }
+  const places = document.querySelectorAll('.ap-pick a');
+  for (const place of places) place.addEventListener('click', event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button !== 0) return;
+    const goal = document.getElementById(place.hash.slice(1));
+    if (!goal) return;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (location.hash !== place.hash || goal.hidden) return;
+      const first = goal.querySelector('button[data-guess]');
+      const target = !event.detail && first?.getClientRects().length ? first : goal.querySelector('h3');
+      target?.focus({preventScroll:true});
+    }));
+  });
+}
+
 const contents = [...document.querySelectorAll('.note-contents a[href^="#"]')]
   .map(link => ({link, section:document.getElementById(link.hash.slice(1))}))
   .filter(item => item.section);
@@ -101,7 +124,7 @@ if (!document.querySelector('battle-replay,#battle-index')) {
   group('third-guess third-result', 'intuition');
   group('target-study why-read choice-read', 'target-study');
   group('why-pivot why-loss countdown-study health-study choice-pivot choice-loss film-caption film-modal film-title', 'case-studies');
-  group('observation-heading return return-title no-move no-move-title caption-top caption-drop caption-fifth', 'evidence');
+  group('observation-heading return return-title morning-run no-move no-move-title caption-top caption-drop caption-fifth', 'evidence');
   group('proof-title', 'timestamp');
   group('result-title', 'official-record');
   group('news-title', 'archive-title');
@@ -152,4 +175,27 @@ if (desk) {
   for (const image of desk.querySelectorAll('img')) {
     if (image.complete && !image.naturalWidth) image.setAttribute('data-unavailable','');
   }
+}
+
+// A missing decorative layer should leave a clean, typeset illustration.
+// Only reveal decoded files. This also catches errors before the script ran.
+for (const layer of document.querySelectorAll('.leaf-picture img')) {
+  const inspect = () => {
+    if (!layer.complete) return;
+    layer.toggleAttribute('data-printed', layer.naturalWidth > 0);
+    layer.toggleAttribute('data-unavailable', !layer.naturalWidth);
+  };
+  layer.addEventListener('load', inspect);
+  layer.addEventListener('error', inspect);
+  inspect();
+}
+
+/* Keep a direct link to the original standings when a crop is unavailable. */
+for (const print of document.querySelectorAll('.score-print>a[aria-label]>img, .edition-crop>a[aria-label]>img')) {
+  const inspect = () => {
+    if (print.complete) print.parentElement.toggleAttribute('data-missing-proof', !print.naturalWidth);
+  };
+  print.addEventListener('error', inspect);
+  print.addEventListener('load', inspect);
+  inspect();
 }

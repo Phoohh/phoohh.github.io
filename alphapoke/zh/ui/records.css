@@ -413,55 +413,26 @@
 .chronicle .rain-tally .tally-lead p.record-kicker {margin:0 0 15px}
 .chronicle .tally-lead h2 + p {margin-top:1.05em}
 .chronicle .tally-lead strong {color:var(--highlight)}
-.chronicle .tally-figure, .chronicle .tally-figure dl {margin:0}
-.chronicle .tally-figure {align-self:center;min-width:0}
-.chronicle .tally-figure figcaption {
-  display:flex;align-items:baseline;justify-content:space-between;gap:5px 12px;
-  flex-wrap:wrap;margin:0 0 16px;color:var(--ink);font:570 1.05rem/1.5 var(--sans)
-}
-.chronicle .tally-figure figcaption span:last-child,
-.chronicle .tally-figure p {color:var(--muted);font:450 .9rem/1.65 var(--sans)}
-.chronicle .tally-figure p {margin-top:13px}
-.chronicle .tally-figure dl {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:0;
-  border-block:1px solid var(--line);
-  padding:1em 0;
-}
-.tally-figure dl>div {--dot:var(--accent);min-width:0;padding-inline-end:clamp(12px,2.4vw,38px)}
-.tally-figure dl>div+div {--dot:var(--highlight);padding-inline-end:0;padding-inline-start:clamp(12px,2.4vw,38px);border-inline-start:1px solid var(--line)}
-.tally-figure dt,.tally-figure dd {font:520 1rem/1.6 var(--sans);color:var(--ink);margin:0}
-.chronicle .tally-figure dd strong {display:inline-block;font:530 clamp(2.6rem,4vw,3.7rem)/.98 var(--serif);letter-spacing:-.025em;padding-top:.16em;color:var(--dot)}
-.tally-bits {display:grid;grid-template-columns:repeat(10,1fr);gap:5px clamp(3px,.48vw,8px);margin:12px 0;max-width:218px}
-.tally-bits i {display:block;width:100%;aspect-ratio:1;border-radius:50%;background:var(--dot);border:1.6px solid var(--dot)}
-.tally-bits i.open {background:transparent}
-.chronicle .tally-results {color:var(--muted);font-variant-numeric:tabular-nums}
+.chronicle .tally-figure {align-self:center;min-width:0;margin:0}
+.chronicle .tally-figure figcaption {color:var(--muted);font:450 .9rem/1.65 var(--sans)}
+.chronicle .tally-figure table {margin-block:0 .75em}
+.chronicle .tally-figure tbody tr:last-child :is(th,td) {color:var(--highlight);font-weight:650}
+.chronicle .rain-tally .tally-lead p+p {margin-top:.8em}
 .rain-tally details {grid-column:1/-1;margin-top:1.2em}
 .tally-scope {width:100%;max-width:31em;font:500 1rem/1.55 var(--sans);margin-top:1.2em;margin-bottom:1.4em;border-collapse:collapse;color:var(--ink)}
 .tally-scope caption {font-weight:580;text-align:left;padding-bottom:.5em}
 .tally-scope :is(td,th) {border-bottom:1px solid var(--line);padding:.65em .25em;text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
 .tally-scope :is(td,th):first-child {padding-left:0;text-align:left}
-.tally-scope tr:last-child td {font-weight:650}
-.rain-tally .record-link {margin-top:.6em}
+.rain-tally .record-link {margin-top:.6em;margin-right:1em}
+#morning-run {display:block;scroll-margin-top:calc(var(--bar-height) + 24px)}
 @media(max-width:880px) {
   .chronicle .rain-tally {display:block}
   .chronicle .tally-figure {margin:28px 0 0;max-width:555px}
   .tally-lead h2 br {display:none}
-  .tally-figure dl>div {padding-inline-end:clamp(14px,5vw,40px)}
-  .tally-figure dl>div+div {padding-inline-start:clamp(14px,5vw,40px)}
-  .tally-bits {gap:clamp(3px,1.4vw,8px)}
 }
 @media(max-width:500px) {
   .tally-lead h2 br {display:block}
   .tally-scope {font-size:.93rem}
-}
-@media(forced-colors:active) {
-  .tally-bits i {forced-color-adjust:none;background:CanvasText;border-color:CanvasText}
-  .tally-bits i.open {background:Canvas}
-}
-@media print {
-  .tally-bits i {print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 .chronicle .compare-rounded.record-more>div {max-width:50em}
 .score-math {
@@ -491,11 +462,6 @@
   .chronicle .weather .record-link {font-size:.87rem;gap:.35em}
   .chronicle .weather .record-link svg {width:1em}
 }
-.chronicle .two-endings {margin-top:20px;border-block:1.5px solid var(--highlight)}
-.chronicle .two-endings summary {color:var(--highlight);min-height:70px;font-size:1.07rem}
-.chronicle .two-endings>div {max-width:43em}
-.chronicle .two-endings h2 {line-height:1.58;margin-bottom:.52em}
-.chronicle .two-endings .record-link {margin-top:12px}
 .chronicle p.record-caption {text-wrap:pretty}
 .chronicle .score-print figcaption,.chronicle .race-art figcaption {text-wrap:balance}
 .chronicle .summit-trace .metric-choices label span {min-width:46px;justify-content:center}

@@ -876,13 +876,13 @@ html[data-theme=dark] .pursuit{--night:#092833}
 .day-source {margin-left:auto;width:calc((100% - var(--gap))*.56);color:var(--washed);margin-top:4px;font-size:14px}
 .day-track .below .rank-number{transform:translate(-50%,12px)}
 .day-track .below .rank-number::after{top:-12px}
-.day-source summary,.shared-ending summary{
+.day-source summary{
   display:flex;gap:9px;align-items:center;min-height:44px;cursor:pointer;
   list-style:none;width:fit-content;
 }
-.day-source summary::-webkit-details-marker,.shared-ending summary::-webkit-details-marker{display:none}
-.day-source .ico,.shared-ending summary .ico{flex:none;width:17px;height:17px}
-:is(.day-source,.shared-ending)[open]>summary .ico{transform:rotate(180deg)}
+.day-source summary::-webkit-details-marker{display:none}
+.day-source .ico{flex:none;width:17px;height:17px}
+.day-source[open]>summary .ico{transform:rotate(180deg)}
 .day-source>div{display:flex;gap:0 16px;flex-wrap:wrap}
 .day-source .under{color:var(--warm);min-height:44px;font-size:14px}
 .day-source .under:hover,.day-source summary:hover{color:var(--moon)}
@@ -949,40 +949,17 @@ html[data-theme=dark] .pursuit{--night:#092833}
  .pursuit .day-track{--room:62px}
 }
 
-/* The two first-place records and their shared ending. */
-.ap-home .shared-ending {margin-top:16px;border-block:1px solid var(--line)}
-.shared-ending summary{color:var(--highlight);font:650 clamp(17px,1.42vw,22px)/1.54 var(--serif);width:100%;justify-content:space-between;padding-block:18px}
-.shared-ending .ending-answer {padding-bottom:20px}
-.shared-ending .ending-answer strong{color:var(--ink)}
-.shared-ending .ending-answer p+p {margin-top:.8em}
-.shared-ending .ending-answer .under{margin-top:12px;min-height:44px}
+/* The two first-place records. */
 .ap-home .records.home-section{position:relative;padding:0;scroll-margin-top:-18px}
 .ap-home .double-first {grid-template-columns:1.02fr 1fr;align-items:start;gap:clamp(28px,5vw,76px);position:relative}
 .ap-home .double-first .sun-painting {grid-area:1/1/2/2;display:block;margin-left:min(calc(-1 * var(--pad)),calc((var(--content) - 100vw) / 2)); position:relative;width:auto;max-width:950px}
 .ap-home .double-first .sun-painting img{width:100%;height:100%;object-fit:cover;object-position:49% 50%}
 .ap-home .second-story .section-label {border:0;padding:0}
 .ap-home .records .double-first .second-story h3+p{text-wrap:balance}
-.ap-home .records .double-first .shared-ending summary{font-family:var(--sans);font-size:clamp(16px,1.22vw,19px)}
-.ap-home .records .double-first .shared-ending summary:focus-visible{outline-offset:1px}
-.ap-home .records .double-first .shared-ending summary:hover {color:var(--accent)}
-.ap-home .records .double-first .ending-answer {padding-top:8px}
 .ap-home .double-first .later {max-width:none}
 .ap-home .double-first p.handle{font-size:clamp(28px,2.6vw,44px);margin:17px 0 12px}
 .ap-home .double-first .second-story {position:relative;z-index:1}
 .ap-home .records .double-first .section-label {margin-bottom:clamp(16px,1.65vw,26px)}
-.ap-home .records .double-first .shared-ending summary {min-height:56px}
-.ap-home .records .double-first .no-turn {
-  display:flex;align-items:center;gap:clamp(16px,2vw,30px);
-  margin-block:3px 17px
-}
-.ap-home .records .double-first .no-turn strong{
-  display:inline-flex;flex:none;align-items:baseline;gap:6px;color:var(--highlight);
-  font:670 20px/1.05 var(--serif);letter-spacing:-.04em;
-}
-.ap-home .records .double-first .no-turn b {font:480 clamp(58px,5.5vw,88px)/.98 Newsreader,serif}
-.ap-home .records .double-first .ending-answer>p strong{white-space:nowrap}
-.no-turn-links {display:flex;flex-wrap:wrap;gap:0 clamp(18px,2vw,30px)}
-.ap-home .records .double-first .ending-answer .no-turn-links .under{margin-top:6px}
 .ap-home .records .double-first .evening-link{margin-top:12px}
 @media(min-width:961px){
  .ap-home .double-first .sun-painting,.ap-home.nearby-art .double-first .sun-painting:not(.in-range){
@@ -1017,9 +994,6 @@ html[data-theme=dark] .pursuit{--night:#092833}
  .ap-home .records .double-first h3{margin-top:6px;font-size:clamp(24px,6.6vw,32px)}
  .ap-home .records .double-first .section-label{margin-bottom:17px}
  .ap-home .records .double-first #champbot a{min-height:54px}
- .ap-home .records .double-first .no-turn p{font-size:16px;line-height:1.8}
- .ap-home .records .double-first .no-turn strong{font-size:17px}
- .ap-home .records .double-first .ending-answer{padding-bottom:12px}
 }
 /* Allow a landscape reader to see the two rankings next to the artwork. */
 @media(min-width:540px) and (max-width:960px) and (max-height:540px){
@@ -1048,12 +1022,6 @@ html[data-theme=dark] .pursuit{--night:#092833}
 }
 @media(min-width:1921px){
  .ap-home .double-first .sun-painting,.ap-home.nearby-art .double-first .sun-painting:not(.in-range){mask-image:linear-gradient(to top,transparent,black 18%),linear-gradient(to left,transparent 11%,#0002 17%,black 33%,black 85%,transparent)}
-}
-@media(max-width:380px){
- .no-turn-links .ico{width:15px;height:15px}
- .no-turn-links{gap:0 13px}
- .no-turn-links .under{font-size:13px;gap:5px}
- .ap-home .records .double-first .no-turn{align-items:start}
 }
 @media(min-width:540px) and (max-width:960px) and (min-height:520px){
  .pursuit .day-book,.ap-home .second-story{max-width:570px}
@@ -1177,7 +1145,6 @@ html[data-theme=dark] .pursuit{--night:#092833}
  }
  .ap-home main .pair img {display:none}
  .ap-home .pair::before{display:none}
- .ap-home .pair::after{content:attr(data-names);font:630 clamp(17px,1.7vw,26px)/1.68 var(--serif);color:var(--ink);padding-top:8px}
  .ap-home .atlas-surface {aspect-ratio:90/41;background:url(../../art/visitor-world.svg) center/contain no-repeat}
  .ap-home main .atlas-surface img {display:none!important}
  .ap-home .finale {
@@ -1352,8 +1319,28 @@ html[data-theme=dark] .pursuit{--night:#092833}
   .film-facts b {display:block;margin-bottom:.15em}
 }
 @media(scripting:none){
-  .ap-home .turn .turn-print .pair::after {color:var(--print);background:var(--wash);padding:10px;white-space:pre-line;text-align:center}
+  /* An individual name remains in the document even if a portrait fails. */
   .ap-home .turn .turn-print .pair {justify-content:center}
+  .turn-print noscript {
+    position:absolute;inset:2% 4% 5%;display:grid;grid-template-columns:1fr 1fr;
+    gap:2%;align-items:stretch;
+  }
+  .turn-print noscript span {
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font:640 clamp(14px,4.4cqw,19px)/1.55 var(--serif);
+    letter-spacing:0;color:var(--print);text-align:center;
+    background:var(--wash);border-radius:3px;
+  }
+  .turn-print noscript span::before {
+    content:'';width:100%;height:calc(100% - 1.74em);
+    background:var(--figure) no-repeat center bottom/contain;
+  }
+  .turn-print noscript span:first-child::before,
+  .turn[data-story=loss] .turn-print noscript span+span::before {transform:scaleX(-1)}
+  @media(max-width:850px){
+    .turn-print noscript {inset:5% 2%}
+    .turn-print noscript span {font-size:clamp(13px,4.3cqw,17px)}
+  }
 }
 @media(forced-colors:active){
   .ap-home .turn-print {forced-color-adjust:none}
