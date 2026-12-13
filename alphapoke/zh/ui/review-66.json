@@ -1,0 +1,105 @@
+{
+  "study": "雨天队第 66 场 · 第 8 回合的换人顺序",
+  "format": "gen9doublesou",
+  "measure": "下一次选招前，古剑豹的体力与气势披带的满血条件",
+  "recorded": {
+    "first": "Chien-Pao",
+    "afterUpkeep": "Raging Bolt",
+    "hpAtEntry": 301,
+    "hpAtNextChoice": 264,
+    "layers": 1
+  },
+  "retest": {
+    "model": "GPT-6.2 Sol",
+    "change": "当同回合搭档已经倒下，另一侧随后用招式退场时，补上两种换入时机的比较。",
+    "firstChoices": [
+      "Scizor",
+      "Scizor"
+    ],
+    "independentRuns": 2
+  },
+  "replayCoverage": {
+    "matches": 66,
+    "replacementRequests": 166,
+    "modelRequests": 146,
+    "addedComparisons": 1,
+    "controlChecks": 18
+  },
+  "localComparison": {
+    "engine": "Pokémon Showdown",
+    "seedsPerSetting": 4,
+    "branches": 36,
+    "fields": [
+      "toxicSpikesLayers",
+      "first",
+      "afterUpkeep",
+      "hpAtNextChoice",
+      "fullForFocusSash"
+    ],
+    "rows": [
+      [
+        0,
+        "Chien-Pao",
+        "Raging Bolt",
+        301,
+        true
+      ],
+      [
+        0,
+        "Chien-Pao",
+        "Scizor",
+        301,
+        true
+      ],
+      [
+        0,
+        "Scizor",
+        "Chien-Pao",
+        301,
+        true
+      ],
+      [
+        1,
+        "Chien-Pao",
+        "Raging Bolt",
+        264,
+        false
+      ],
+      [
+        1,
+        "Chien-Pao",
+        "Scizor",
+        264,
+        false
+      ],
+      [
+        1,
+        "Scizor",
+        "Chien-Pao",
+        301,
+        true
+      ],
+      [
+        2,
+        "Chien-Pao",
+        "Raging Bolt",
+        283,
+        false
+      ],
+      [
+        2,
+        "Chien-Pao",
+        "Scizor",
+        283,
+        false
+      ],
+      [
+        2,
+        "Scizor",
+        "Chien-Pao",
+        301,
+        true
+      ]
+    ]
+  }
+}

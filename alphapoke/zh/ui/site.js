@@ -10,7 +10,7 @@ function syncTheme() {
   themeButton.title = label;
   themeButton.setAttribute('aria-label', label);
   document.querySelector('meta[name="theme-color"]').content =
-    isLight ? '#f8f5eb' : '#141d20';
+    isLight ? '#fff9ec' : '#101829';
 }
 themeButton.hidden = false;
 document.querySelector('.ap-sep').hidden = false;
@@ -55,7 +55,7 @@ if (document.querySelector('.ap-home')) {
     jump.hidden = true;
     tray.hidden = false;
   }
-  const places = document.querySelectorAll('.ap-pick a');
+  const places = document.querySelectorAll('.ap-pick a,.ap-mobile-turns a');
   for (const place of places) place.addEventListener('click', event => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button !== 0) return;
     const goal = document.getElementById(place.hash.slice(1));
@@ -121,6 +121,9 @@ if (!document.querySelector('battle-replay,#battle-index')) {
   }
   group('ap-fill chart-alt chart-desc chart-value pursuit chase-title day-02 day-03 day-04 day-05 day-title-2 day-title-3 day-title-4 day-title-5', 'ladder-climb');
   group('same-ending','results');
+  group('four-days rating-history','ladder-climb');
+  group('first-error first-question first-outcome first-order first-field first-trial home-method', 'rsi-diagram');
+  group('how-it-works training-loop training-title training-heading new-prompt prompt-heading evidence-title research-method method-summary step-review step-revise step-rerun example-swap study-order study-field study-outcome study-evidence change-test evidence-table', 'evolution');
   group('third-guess third-result', 'intuition');
   group('target-study why-read choice-read', 'target-study');
   group('why-pivot why-loss countdown-study health-study choice-pivot choice-loss film-caption film-modal film-title', 'case-studies');
@@ -152,7 +155,7 @@ if (!document.querySelector('battle-replay,#battle-index')) {
 
 // If the source fails, show an alternate typeset plate. A successful
 // request can still replace the text after a change of image size.
-const desk = document.querySelector('.desk,.ap-home main');
+const desk = document.querySelector('.desk,.ap-home main,.method-paper');
 if (desk) {
   // On a short landscape phone the cue is below the picture. Flip to
   // the salutation when the top of the letter would land behind the bar.

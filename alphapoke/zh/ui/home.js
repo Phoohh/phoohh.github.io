@@ -55,6 +55,11 @@ function restoreFragment() {
   if (!id) return;
   const item = document.getElementById(id);
   if (!item) return;
+  // The timelines are secondary to the worked example. Expose their exact
+  // location to readers coming in through a dated bookmark or old link.
+  const historySection = item.closest('details.rank-read');
+  const revealHistory = historySection && !historySection.open && item!==historySection;
+  if (revealHistory) historySection.open=true;
   const parent = item.closest('details.fold');
   const target = item.closest('[data-story]');
   if (parent) parent.open = true;
@@ -63,7 +68,7 @@ function restoreFragment() {
     showStory(target.dataset.story);
     if (id.startsWith('why-') || item.matches('.turn-answer')) target.querySelector('details').open = true;
   }
-  if (parent || target) requestAnimationFrame(() => item.scrollIntoView({block: 'start', behavior: 'instant'}));
+  if (parent || target || revealHistory) requestAnimationFrame(() => item.scrollIntoView({block: 'start', behavior: 'instant'}));
 }
 window.addEventListener('hashchange', restoreFragment);
 restoreFragment();
@@ -230,7 +235,7 @@ function position() {
   return {turn,fraction,play:!video.paused};
 }
 let mode='auto';
-// The optional 540p stream uses the same video samples as the MP4. Its two-second
+// The lightweight stream uses the same video samples as the MP4. Its two-second
 // fragments can start with the action the reader chose, even on a slow connection.
 const opening = modal.querySelector('[data-opening]');
 const automatic = quality.querySelector('[value=auto]');
@@ -425,6 +430,7 @@ function loadFilm(hd, at, allowStream=true) {
   high = hd;
   stopBuffer();
   video.hidden = false;
+  modal.style.removeProperty('--film-ratio');
   automatic.textContent=(mode==='auto')?(hd?'自动 · 高清':'自动 · 省流'):'自动';
   quality.value=mode==='auto'?'auto':(hd?'high':'low');
   const cue = Number(hd ? still.dataset.hd : still.dataset.time);
@@ -565,6 +571,11 @@ function playFilm() {
 }
 if (typeof modal.showModal === 'function') {
   video.textTracks.addEventListener('change', updateCommentary);
+  // Some original, smaller recordings are 960 × 664 rather than 16:9.
+  video.addEventListener('loadedmetadata', () => {
+    if(video.videoWidth && video.videoHeight)
+      modal.style.setProperty('--film-ratio', String(video.videoWidth / video.videoHeight));
+  });
   video.addEventListener('timeupdate', updateCommentary);
   video.addEventListener('seeked', updateCommentary);
   document.addEventListener('fullscreenchange', () => onFullscreen(document.fullscreenElement === video));
