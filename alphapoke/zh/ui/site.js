@@ -99,8 +99,8 @@ if (!document.querySelector('battle-replay,#battle-index')) {
   group('ap-fill chart-alt chart-desc chart-value pursuit chase-title day-02 day-03 day-04 day-05 day-title-2 day-title-3 day-title-4 day-title-5', 'ladder-climb');
   group('same-ending','results');
   group('third-guess third-result', 'intuition');
-  group('why-read', 'target-study');
-  group('why-pivot why-loss film-caption film-modal film-title', 'case-studies');
+  group('target-study why-read choice-read', 'target-study');
+  group('why-pivot why-loss countdown-study health-study choice-pivot choice-loss film-caption film-modal film-title', 'case-studies');
   group('observation-heading return return-title no-move no-move-title caption-top caption-drop caption-fifth', 'evidence');
   group('proof-title', 'timestamp');
   group('result-title', 'official-record');
@@ -120,7 +120,7 @@ if (!document.querySelector('battle-replay,#battle-index')) {
     }
   }
   // Run after the common three-language script synchronises the URL.
-  for (const event of ['pageshow', 'hashchange', 'popstate', 'ap:date'])
+  for (const event of ['pageshow', 'hashchange', 'popstate', 'ap:date', 'ap:story'])
     window.addEventListener(event, () => requestAnimationFrame(alignTranslations));
   document.querySelector('.ap-language')?.addEventListener('toggle', alignTranslations);
   document.querySelector('.ap-language')?.addEventListener('focusin', alignTranslations);

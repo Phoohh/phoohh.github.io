@@ -6,14 +6,41 @@ function showStory(id) {
   for (const story of stories) story.hidden = story.dataset.story !== id;
   for (const button of switches) button.setAttribute('aria-pressed', String(button.dataset.case === id));
 }
-switches.forEach(button => button.addEventListener('click', () => showStory(button.dataset.case)));
+// Let the back button and a copied URL lead to the same unsolved puzzle.
+// A link never includes the reader's own choice.
+function chooseStory(id) {
+  const scene = stories.find(item=>item.dataset.story===id);
+  if (!scene) return;
+  showStory(id);
+  const hash = '#'+scene.id;
+  if (hash === location.hash) return;
+  const inside = stories.some(node => node.contains(document.getElementById(location.hash.slice(1))));
+  try {
+    if (inside || ['#case-studies','#turn-study','#featured-replays','#quickplay'].includes(location.hash)) {
+      history.replaceState(history.state,'',hash);
+    } else history.pushState(history.state,'',hash);
+  } catch { location.hash=hash; }
+  window.dispatchEvent(new Event('ap:story'));
+}
+switches.forEach((button,i) => {
+  button.addEventListener('click', () => chooseStory(button.dataset.case));
+  button.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const n=switches.length;
+    const dest={ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1}[event.key];
+    if (!Number.isInteger(dest)) return;
+    event.preventDefault();
+    switches[dest].focus({preventScroll:true});
+    chooseStory(switches[dest].dataset.case);
+  });
+});
 for (const next of document.querySelectorAll('[data-next]')) {
   next.hidden = false;
   next.addEventListener('click', () => {
     const id = next.dataset.next;
     const tab = switches.find(item => item.dataset.case === id);
     if (!tab) return;
-    showStory(id);
+    chooseStory(id);
     tab.focus({preventScroll: true});
     document.getElementById('turn-study').scrollIntoView({block:'start', behavior:'instant'});
   });
@@ -24,6 +51,7 @@ showStory(location.hash === '#target-study' ? 'read' : 'pivot');
 // A direct URL or a saved bookmark may refer to an item inside a disclosure.
 function restoreFragment() {
   const id = location.hash.slice(1);
+  if (['case-studies','turn-study','featured-replays','quickplay'].includes(id)) showStory('pivot');
   if (!id) return;
   const item = document.getElementById(id);
   if (!item) return;
@@ -33,7 +61,7 @@ function restoreFragment() {
   if (id === 'same-ending' || id === 'third-result') item.open = true;
   if (target) {
     showStory(target.dataset.story);
-    if (id.startsWith('why-')) target.querySelector('details').open = true;
+    if (id.startsWith('why-') || item.matches('.turn-answer')) target.querySelector('details').open = true;
   }
   if (parent || target) requestAnimationFrame(() => item.scrollIntoView({block: 'start', behavior: 'instant'}));
 }
@@ -91,6 +119,48 @@ function enhancePrediction() {
   for (const button of buttons) button.hidden = false;
 }
 enhancePrediction();
+
+// The recording stays the same for both choices. Keep the reader's pick
+// only in this page, and always leave a native disclosure for direct reading.
+for (const story of stories) {
+  const group = story.querySelector('.read-choice');
+  const panel = story.querySelector('.turn-answer');
+  if (!group || !panel) continue;
+  const buttons = [...group.querySelectorAll('[data-guess]')];
+  const replies = [...panel.querySelectorAll('[data-reply]')];
+  const voice = story.querySelector('[data-choice-status]');
+  function mark(pick) {
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.guess === pick));
+    for (const line of replies) line.hidden = line.dataset.reply !== pick;
+    voice.textContent = pick ? replies.find(line=>!line.hidden).textContent : '';
+  }
+  function fitAnswer(from) {
+    requestAnimationFrame(()=>{
+      if (!panel.open || story.hidden || !from.isConnected) return;
+      const top = (document.querySelector('.ap-header')?.getBoundingClientRect().bottom || 0) + 12;
+      const anchor = from.getBoundingClientRect();
+      const first = panel.querySelector('.answer-copy p + p').getBoundingClientRect();
+      const spare = document.documentElement.clientHeight - 16;
+      const offset = Math.min(first.bottom - spare, anchor.top - top);
+      if (offset > 0) window.scrollBy({top:offset,behavior:'instant'});
+    });
+  }
+  for (const button of buttons) button.addEventListener('click',()=>{
+    mark(button.dataset.guess);
+    panel.open = true;
+    fitAnswer(button);
+  });
+  const summary = panel.querySelector('summary');
+  summary.addEventListener('click',()=>{ if (!panel.open) fitAnswer(summary); });
+  panel.addEventListener('toggle',()=>{ if (!panel.open) mark(''); });
+  story.addEventListener('keydown',e=>{
+    if (e.key!=='Escape' || !panel.open) return;
+    const back = group.querySelector('[aria-pressed="true"]') || summary;
+    panel.open = false;
+    back.focus();
+  });
+  group.hidden = false;
+}
 
 // Video and captions are only requested when the visitor opens a highlight.
 const modal = document.getElementById('film-modal');
@@ -502,9 +572,10 @@ if (typeof modal.showModal === 'function') {
   video.addEventListener('webkitendfullscreen', () => onFullscreen(false));
   jump.addEventListener('click', () => { video.currentTime = Number(jump.dataset.start); playFilm(); video.focus(); });
   for (const link of document.querySelectorAll('[data-film]')) {
+    link.hidden = false;
     link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', event => {
-      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (event.button) return;
       const article = stories.find(item => item.dataset.story === link.dataset.film);
       const still = article.querySelector('[data-video]');
       if (!still) return;
@@ -910,4 +981,73 @@ for(const fold of document.querySelectorAll('.shared-ending,.day-source')){
     if(rect.bottom+140>innerHeight||rect.top<bar)
       fold.scrollIntoView({behavior:'instant',block:'start'});
   });
+}
+
+// The map is the single source of locations. Give its small red dots an
+// equivalent, larger target without a second data request or a visitor total.
+function indexLocations() {
+  const section=document.getElementById('visitor-map');
+  const map=section?.querySelector('visitor-atlas[data-ready]');
+  const layer=map?.querySelector('[data-points]');
+  const list=section?.querySelector('[data-atlas-index]');
+  if (!map || !layer || !list || !window.MutationObserver) return;
+  const pin=code=>layer.querySelector('[data-code="'+code+'"]');
+  function attach(button) {
+    const code=button.dataset.regionKey;
+    const hover=on=>pin(code)?.dispatchEvent(new Event(on?'pointerenter':'pointerleave'));
+    button.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') hover(true); });
+    button.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') hover(false); });
+    button.addEventListener('focus',()=>{ if(button.matches(':focus-visible')) hover(true); });
+    button.addEventListener('blur',()=>hover(false));
+    button.addEventListener('click',()=>pin(code)?.dispatchEvent(new MouseEvent('click',{bubbles:true})));
+    button.addEventListener('keydown',e=>{
+      if (e.key==='Escape') pin(code)?.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));
+    });
+  }
+  function reflect() {
+    for(const item of list.querySelectorAll('button')) {
+      const mark=pin(item.dataset.regionKey);
+      item.setAttribute('aria-pressed',mark?.getAttribute('aria-pressed') || 'false');
+      item.toggleAttribute('data-pointed',!!mark?.hasAttribute('data-active'));
+    }
+  }
+  function reconcile() {
+    const old=[...list.querySelectorAll('[data-region-key]')];
+    const focused=old.indexOf(document.activeElement);
+    for (const item of old) if (!pin(item.dataset.regionKey)) item.parentNode.remove();
+    const marks=[...layer.querySelectorAll('[data-code]')];
+    list.hidden=!marks.length;
+    for (const mark of marks) {
+      const code=mark.getAttribute('data-code');
+      if (!/^[A-Z]{2}$/.test(code)) continue;
+      const item=list.querySelector('[data-region-key="'+code+'"]');
+      if (item?.tagName==='BUTTON') continue;
+      const target=document.createElement('button');
+      target.type='button';
+      target.dataset.regionKey=code;
+      target.textContent=mark.getAttribute('aria-label');
+      attach(target);
+      if (item) item.replaceWith(target);
+      else {
+        const row=document.createElement('li');
+        row.append(target);list.append(row);
+      }
+    }
+    reflect();
+    // A fresh list may remove the region a keyboard reader was on.
+    if(focused>=0&&!old[focused].isConnected) {
+      const items=list.querySelectorAll('button');
+      const next=items[Math.min(focused,items.length-1)]||section.querySelector('h2');
+      if(!items.length) next.tabIndex=-1;
+      next.focus({preventScroll:true});
+    }
+  }
+  reconcile();
+  new MutationObserver(changes=>{
+    if(changes.some(c=>c.type==='childList'))reconcile();
+    else reflect();
+  }).observe(layer,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed','data-active']});
+}
+if ('customElements' in window && document.querySelector('[data-atlas-index]')) {
+  customElements.whenDefined('visitor-atlas').then(indexLocations);
 }
