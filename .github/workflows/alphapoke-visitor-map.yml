@@ -20,19 +20,17 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       COUNTER: https://pokeharness-doubles-journal.softpersimmon128.chatgpt.site/api/visitor-map
     steps:
-      - name: Refresh the public region codes
+      - name: Refresh the public dot illustration
         shell: bash
         run: |
           set -euo pipefail
           resource="repos/$GITHUB_REPOSITORY/contents/alphapoke/data/visitor-map.json"
           curl --fail --silent --show-error --retry 2 --max-time 20 "$COUNTER" |
             jq -ce --arg today "$(date -u +%F)" '
-              if .days == 30 and .through == $today and (.regions | type == "array") and
-                 all(.regions[]; (.code | type == "string" and test("^[A-Z]{2}$")) and
-                                  (.count | type == "number" and . > 0 and . == floor))
-              then {days, through, regions: ([.regions[].code | select(. != "ZZ")] | unique),
-                    counts: (.regions | map({key: .code, value: .count}) | sort_by(.key) | from_entries)}
-              else error("Invalid 30-day region summary") end' > fresh.json
+              if .days == 30 and .through == $today and
+                 (.image | type == "string" and test("^data:image/svg[+]xml;base64,[A-Za-z0-9+/]+=*$"))
+              then {days, through, image}
+              else error("Expected map artwork without numerical statistics") end' > fresh.json
           gh api "$resource?ref=main" > current.json
           jq -r '.content' current.json | base64 --decode > previous.json
           if ! cmp -s fresh.json previous.json; then
