@@ -1,0 +1,17 @@
+@font-face {
+  font-family: 'Noto Serif SC';
+  font-style: normal;
+  font-weight: 380 700;
+  font-display: swap;
+  src: url('./noto-serif-sc-extra.woff2?v=eb4206d67d66') format('woff2');
+  unicode-range: U+554F, U+56F3, U+5BFE, U+5E55, U+5F02, U+5F8C, U+6226, U+623B, U+62E1, U+7EC6, U+88D5, U+8A2A, U+8AB2, U+9593, U+984C;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./noto-sans-sc-extra.woff2?v=7f7ac4a337ea') format('woff2');
+  unicode-range: U+554F, U+56F3, U+5BFE, U+5E55, U+5F02, U+5F8C, U+6226, U+623B, U+62E1, U+7EC6, U+88D5, U+8A2A, U+8AB2, U+9593, U+984C;
+}
